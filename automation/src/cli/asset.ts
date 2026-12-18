@@ -5,7 +5,7 @@
  *   npm run asset:render   -- [--env] [--preset <id>] [--samples N] [--engine eevee|cycles]
  *                                    posters + thumbnails (EEVEE + baked lightmaps by default)
  *   npm run asset:export   -- [--env]                   Blender: raw GLB per scene
- *   node automation/src/cli/asset.ts bake       -- [--env] [--samples N]   Cycles lightmaps (day/night)
+ *   node automation/src/cli/asset.ts bake       -- [--env] [--samples N] [--force day|night]   Cycles lightmaps
  *   node automation/src/cli/asset.ts flythrough -- [--env]                 EEVEE loop → WebM + MP4
  *   npm run asset:optimize -- [--env]                   light / mobile / high / ultra GLBs
  *   npm run asset:validate -- [--env]                   Khronos + naming/scale/camera/budget rules
@@ -66,6 +66,7 @@ const { positionals, values } = parseArgs({
     env: { type: 'string', multiple: true },
     preset: { type: 'string', multiple: true },
     samples: { type: 'string' },
+    force: { type: 'string', multiple: true },
     camera: { type: 'string' },
     engine: { type: 'string' },
     'skip-build': { type: 'boolean', default: false },
@@ -147,6 +148,9 @@ async function bake(envs: EnvironmentDefinition[]): Promise<void> {
   const result = await blender().bake({
     envIds: envs.map((e) => e.id),
     ...(samples ? { samples } : {}),
+    ...(values.force
+      ? { force: values.force.filter((p): p is 'day' | 'night' => p === 'day' || p === 'night') }
+      : {}),
   });
   const data = jobData<{
     environments: Record<string, { intensity: number; lightmaps: Array<{ file: string }> }>;

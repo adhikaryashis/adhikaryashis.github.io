@@ -3,7 +3,7 @@
   "assetId": "living-pavilion",
   "version": "1.0.0",
   "kind": "gallery",
-  "state": "approved",
+  "state": "published",
   "source": {
     "blendFile": "assets/blender/studio.blend",
     "scene": "SCN_living-pavilion",
@@ -104,7 +104,11 @@
       "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
     }
   },
-  "published": null,
+  "published": {
+    "version": "1.0.0",
+    "at": "2026-12-18T12:14:19.338Z",
+    "publicDir": "/environments/living-pavilion/1.0.0/"
+  },
   "history": [
     {
       "at": "2026-12-18T10:41:50.799Z",
@@ -176,6 +180,15 @@
       "from": "validated",
       "to": "approved",
       "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    },
+    {
+      "at": "2026-12-18T12:14:19.338Z",
+      "actor": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "event": "publish",
+      "from": "approved",
+      "to": "published",
+      "notes": "",
       "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
     }
   ]

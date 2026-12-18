@@ -62,6 +62,8 @@ export interface BakeOptions extends EnvSelection {
   largeResolution?: number;
   /** Reuse finished layers from assets/.work/bake (default true). */
   resume?: boolean;
+  /** Re-bake these presets even when cached (e.g. ["day"] after a lighting fix). */
+  force?: Array<'day' | 'night'>;
 }
 
 export interface FlythroughOptions extends EnvSelection {

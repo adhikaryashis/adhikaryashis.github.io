@@ -580,6 +580,43 @@ function lightOf(params: Params, power: number, kelvin: number): { power: number
 }
 
 export const BUILDERS: Readonly<Record<string, Builder>> = {
+  // Signature bench: a stone slab cantilevered from the wall on a concealed steel flat (no legs).
+  'cantilever-bench': (p, [w, h, d], m, params) => {
+    const t = num(params.thickness, 0.11);
+    p.box(pick(m, 'body', 'body'), [w, d, t], [0, -0.01, h - t / 2], 0.008);
+    p.box(pick(m, 'fixing', 'body'), [w * 0.86, 0.04, 0.012], [0, d / 2, h - t - 0.006]);
+  },
+  // Signature ceiling: timber ribs across the span, repeated along the length, on two ledges.
+  // A faceted preview of the Blender elliptical vault (size = span, rise, length).
+  'ribbed-vault': (p, [w, rise, d], m, params) => {
+    const ribs = pick(m, 'ribs', 'ribs');
+    const pitch = Math.max(0.1, num(params.pitch, 0.4));
+    const ribW = num(params.ribWidth, 0.05);
+    const ribD = num(params.ribDepth, 0.16);
+    const half = w / 2 - 0.3;
+    const segments = 8;
+    const count = Math.max(2, Math.floor(d / pitch));
+    for (let r = 0; r <= count; r++) {
+      const y = -d / 2 + (d * r) / count;
+      for (let k = 0; k < segments; k++) {
+        const a0 = (Math.PI * k) / segments;
+        const a1 = (Math.PI * (k + 1)) / segments;
+        const x0 = -Math.cos(a0) * half;
+        const x1 = -Math.cos(a1) * half;
+        const z0 = Math.sin(a0) * rise;
+        const z1 = Math.sin(a1) * rise;
+        p.box(
+          ribs,
+          [Math.abs(x1 - x0) + ribW, ribW, Math.abs(z1 - z0) + ribD * 0.5],
+          [(x0 + x1) / 2, y, (z0 + z1) / 2],
+        );
+      }
+    }
+    p.box(pick(m, 'shell', 'ribs'), [w - 0.6, d, 0.02], [0, 0, rise + 0.01]);
+    for (const side of [-1, 1]) {
+      p.box(pick(m, 'ledge', 'ribs'), [0.18, d, 0.06], [side * (w / 2 - 0.12), 0, -0.03]);
+    }
+  },
   box: (p, [w, h, d], m, params) =>
     p.box(pick(m, 'body', 'body'), [w, d, h], [0, 0, h / 2], num(params.bevel, 0)),
   cylinder: (p, [w, h], m, params) => {

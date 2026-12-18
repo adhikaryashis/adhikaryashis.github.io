@@ -87,6 +87,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- **First published photoreal room** (`living-pavilion@1.0.0`): baked lightmaps with window daylight, EEVEE stills, a 60 fps fly-through and four tiers. New `asset:bake` (with `--force day|night`) and `asset:flythrough` scripts. The web preview gains the cantilever-bench and ribbed-vault pieces, layout params accept any JSON, and model and lightmaps share one KTX2 loader. Baked lightmap PNGs are tracked in Git LFS. Handoff notes are in `docs/handoff/`.
 - Asset pipeline: tier budgets are now reported targets (info), and the only hard validation error is the 45 MiB per-file hosting limit (`FILE_TOO_LARGE`). The light tier drops normal maps, uses 512 px colour textures and simplifies harder, so the first 3D view is about half the size. Baked lightmaps are sRGB-encoded UASTC KTX2, so dark interiors keep their precision. Texture and lightmap encodes run three at a time. Environments stay at 1.0.0 until launch.
 - **Theme and motion controls** read `<html data-theme / data-motion>` through `useSyncExternalStore` instead of copying localStorage into state in an effect. The enquiry form attaches the Custom Studio summary during render, after hydration, instead of in an effect.
 - **Navigation**: Approach · Services · Projects · Materials · 3D Gallery · Custom Studio. "Virtual Gallery" is renamed "3D Gallery".

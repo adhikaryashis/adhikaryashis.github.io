@@ -1,0 +1,8 @@
+- [Zero cost, static only](zero-cost-static-only.md) — no external services/servers/paid tiers; everything on GitHub Pages free
+- [Web optimized everything](web-optimized-everything.md) — every task gated by web-optimization budgets, not a final pass
+- [Keep dev server running](keep-dev-server-running.md) — keep `npm run dev` (localhost:3000) alive with hot reload while working
+- [Site scope decisions](site-scope-decisions.md) — two studios (custom three.js vs gallery), textures-only catalogue, loader, author credit, SEO
+- [Quality & token feedback](quality-and-token-feedback.md) — photoreal visuals, adaptive tiers, no perf hit, lean tokens; agent approval delegated
+- [Pre-launch versioning](prelaunch-versioning.md) — environments stay 1.0.0 until launch; rebuild in place, no history
+- [Smoke-test before long runs](smoke-test-before-long-runs.md) — tiny end-to-end check before any multi-hour bake/render
+- [Commit to main](commit-to-main.md) — commit directly on main, no feature branches

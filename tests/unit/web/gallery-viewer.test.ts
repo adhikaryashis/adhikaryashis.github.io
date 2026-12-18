@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { MeshBasicMaterial, type Mesh } from 'three';
 import { describe, expect, it } from 'vitest';
 import { viewerEnvironment } from '@/content/environment-viewer';
-import { galleryEnvironments } from '@/content/environments';
+import { galleryEnvironments, publishedEnvironment } from '@/content/environments';
 import {
   BUILDERS,
   Parts,
@@ -15,13 +15,18 @@ const material = new MeshBasicMaterial();
 
 describe('gallery viewer data', () => {
   it.each(galleryEnvironments.map((environment) => [environment.id, environment] as const))(
-    '%s: carries a layout, every finish it can show, and no unpublished model',
+    '%s: carries a layout, every finish it can show, and a model only when published',
     (_id, environment) => {
       const viewer = viewerEnvironment(environment);
       expect(viewer.layout.shell).not.toBeNull();
       expect(viewer.layout.items.length).toBeGreaterThan(10);
-      // Unapproved environments never reference a GLB.
-      expect(viewer.glb).toBeNull();
+      // Only approved, published environments reference a GLB (light tier first when present).
+      if (publishedEnvironment(environment.id)) {
+        expect(viewer.glb?.balanced.url).toMatch(/\.glb$/);
+        expect(viewer.lightmaps.length).toBeGreaterThan(0);
+      } else {
+        expect(viewer.glb).toBeNull();
+      }
       const available = new Set(viewer.materials.map((entry) => entry.id));
       for (const slot of viewer.materialSlots) {
         for (const option of slot.options)

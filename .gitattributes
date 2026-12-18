@@ -38,3 +38,4 @@ apps/web/public/**/*.exr -filter -diff -merge binary
 *.ktx2 binary
 *.woff2 binary
 *.ico binary
+assets/exports/**/lightmaps/*.png filter=lfs diff=lfs merge=lfs -text

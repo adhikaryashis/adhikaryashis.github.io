@@ -1,5 +1,6 @@
 'use client';
 
+import type { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
 import { Canvas, useFrame, useThree } from '@react-three/fiber/legacy';
 import { TIER_SETTINGS, type QualityTier } from '@studio/three-engine/capabilities';
 import { disposeObject3D } from '@studio/three-engine/disposal';
@@ -95,6 +96,34 @@ interface LoadedScene {
   source: 'published' | 'preview';
 }
 
+type SharedKtx2 = KTX2Loader;
+
+let ktx2Shared: { loader: SharedKtx2; users: number } | null = null;
+
+/** One KTX2 transcoder worker pool for the model and its lightmaps (three warns about several). */
+async function acquireKtx2(renderer: WebGLRenderer): Promise<SharedKtx2> {
+  const { KTX2Loader } = await import('three/examples/jsm/loaders/KTX2Loader.js');
+  if (!ktx2Shared) {
+    ktx2Shared = {
+      loader: new KTX2Loader()
+        .setTranscoderPath(withBasePath('/vendor/three-0.187.0/basis/'))
+        .detectSupport(renderer),
+      users: 0,
+    };
+  }
+  ktx2Shared.users++;
+  return ktx2Shared.loader;
+}
+
+function releaseKtx2(): void {
+  if (!ktx2Shared) return;
+  ktx2Shared.users--;
+  if (ktx2Shared.users <= 0) {
+    ktx2Shared.loader.dispose();
+    ktx2Shared = null;
+  }
+}
+
 async function loadPublished(
   url: string,
   bytes: number,
@@ -102,14 +131,11 @@ async function loadPublished(
   shadows: boolean,
   onProgress: (fraction: number) => void,
 ): Promise<LoadedScene> {
-  const [{ GLTFLoader }, { KTX2Loader }, { MeshoptDecoder }] = await Promise.all([
+  const [{ GLTFLoader }, { MeshoptDecoder }, ktx2] = await Promise.all([
     import('three/examples/jsm/loaders/GLTFLoader.js'),
-    import('three/examples/jsm/loaders/KTX2Loader.js'),
     import('three/examples/jsm/libs/meshopt_decoder.module.js'),
+    acquireKtx2(renderer),
   ]);
-  const ktx2 = new KTX2Loader()
-    .setTranscoderPath(withBasePath('/vendor/three-0.187.0/basis/'))
-    .detectSupport(renderer);
   const loader = new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
   try {
     const gltf = await loader.loadAsync(url, (event) => {
@@ -166,7 +192,7 @@ async function loadPublished(
       source: 'published',
     };
   } finally {
-    ktx2.dispose();
+    releaseKtx2();
   }
 }
 
@@ -249,9 +275,7 @@ function useBakedLighting(
 ) {
   const { renderer, invalidate } = useThree();
   const cache = useRef(new Map<string, Promise<Texture>>());
-  const loaders = useRef<{
-    ktx2: { dispose(): void; loadAsync(url: string): Promise<Texture> };
-  } | null>(null);
+  const ktx2 = useRef<SharedKtx2 | null>(null);
 
   useEffect(() => {
     if (!enabled) return;
@@ -259,15 +283,8 @@ function useBakedLighting(
     const { anchor, strength } = BAKED_PRESETS[presetId] ?? { anchor: 'day', strength: 1 };
     const load = async (url: string): Promise<Texture> => {
       if (url.endsWith('.ktx2')) {
-        if (!loaders.current) {
-          const { KTX2Loader } = await import('three/examples/jsm/loaders/KTX2Loader.js');
-          loaders.current = {
-            ktx2: new KTX2Loader()
-              .setTranscoderPath(withBasePath('/vendor/three-0.187.0/basis/'))
-              .detectSupport(renderer),
-          };
-        }
-        return loaders.current.ktx2.loadAsync(url);
+        ktx2.current ??= await acquireKtx2(renderer);
+        return ktx2.current.loadAsync(url);
       }
       const texture = await new TextureLoader().loadAsync(url);
       texture.flipY = false;
@@ -318,7 +335,10 @@ function useBakedLighting(
       for (const pending of cache.current.values())
         void pending.then((texture) => texture.dispose());
       cache.current.clear();
-      loaders.current?.ktx2.dispose();
+      if (ktx2.current) {
+        ktx2.current = null;
+        releaseKtx2();
+      }
     },
     [],
   );

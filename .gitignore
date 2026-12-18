@@ -51,6 +51,7 @@ Thumbs.db
 # Playwright MCP session artifacts
 .playwright-mcp/
 
-# Rebuildable pipeline intermediates (studio.blend + npm run asset:* recreate them)
-assets/exports/
+# Rebuildable pipeline intermediates (studio.blend + npm run asset:* recreate them).
+# Baked lightmaps (assets/exports/**/lightmaps) are NOT ignored: they cost hours of CPU (LFS).
+assets/exports/*/*/*.glb
 assets/optimized/

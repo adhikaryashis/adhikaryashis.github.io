@@ -1,4 +1,765 @@
 {
   "schemaVersion": 1,
-  "environments": []
+  "environments": [
+    {
+      "id": "hospitality-lounge",
+      "version": "1.0.0",
+      "kind": "gallery",
+      "title": "Hospitality Lounge",
+      "summary": "A hotel lounge and bar: travertine columns, a black marble bar with a fluted walnut front, bronze back-bar shelving and intimate seating clusters.",
+      "disclosure": "Sample concept environment modelled procedurally, furnished with CC0 models, for demonstration. Not a completed client project.",
+      "category": "hospitality",
+      "files": {
+        "high": {
+          "url": "/environments/hospitality-lounge/1.0.0/high.glb",
+          "bytes": 22725304
+        },
+        "mobile": {
+          "url": "/environments/hospitality-lounge/1.0.0/mobile.glb",
+          "bytes": 10511756
+        },
+        "light": {
+          "url": "/environments/hospitality-lounge/1.0.0/light.glb",
+          "bytes": 6026512
+        },
+        "ultra": {
+          "url": "/environments/hospitality-lounge/1.0.0/ultra.glb",
+          "bytes": 43497796
+        }
+      },
+      "lightmaps": [
+        {
+          "layer": "ceiling",
+          "preset": "day",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/ceiling-day.ktx2"
+        },
+        {
+          "layer": "ceiling",
+          "preset": "night",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/ceiling-night.ktx2"
+        },
+        {
+          "layer": "decor",
+          "preset": "day",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/decor-day.ktx2"
+        },
+        {
+          "layer": "decor",
+          "preset": "night",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/decor-night.ktx2"
+        },
+        {
+          "layer": "floor",
+          "preset": "day",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/floor-day.ktx2"
+        },
+        {
+          "layer": "floor",
+          "preset": "night",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/floor-night.ktx2"
+        },
+        {
+          "layer": "furniture",
+          "preset": "day",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/furniture-day.ktx2"
+        },
+        {
+          "layer": "furniture",
+          "preset": "night",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/furniture-night.ktx2"
+        },
+        {
+          "layer": "lighting",
+          "preset": "day",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/lighting-day.ktx2"
+        },
+        {
+          "layer": "lighting",
+          "preset": "night",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/lighting-night.ktx2"
+        },
+        {
+          "layer": "structure",
+          "preset": "day",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/structure-day.ktx2"
+        },
+        {
+          "layer": "structure",
+          "preset": "night",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/structure-night.ktx2"
+        },
+        {
+          "layer": "walls",
+          "preset": "day",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/walls-day.ktx2"
+        },
+        {
+          "layer": "walls",
+          "preset": "night",
+          "url": "/environments/hospitality-lounge/1.0.0/lightmaps/walls-night.ktx2"
+        }
+      ],
+      "media": [
+        {
+          "url": "/environments/hospitality-lounge/1.0.0/flythrough-480.mp4",
+          "bytes": 2481290,
+          "kind": "flythrough",
+          "type": "video/mp4",
+          "width": 853
+        },
+        {
+          "url": "/environments/hospitality-lounge/1.0.0/flythrough-480.webm",
+          "bytes": 2360623,
+          "kind": "flythrough",
+          "type": "video/webm",
+          "width": 853
+        },
+        {
+          "url": "/environments/hospitality-lounge/1.0.0/flythrough-720.mp4",
+          "bytes": 5249002,
+          "kind": "flythrough",
+          "type": "video/mp4",
+          "width": 1280
+        },
+        {
+          "url": "/environments/hospitality-lounge/1.0.0/flythrough-720.webm",
+          "bytes": 5130681,
+          "kind": "flythrough",
+          "type": "video/webm",
+          "width": 1280
+        }
+      ],
+      "dimensions": {
+        "width": 14,
+        "depth": 10,
+        "height": 4.2
+      },
+      "layers": [
+        {
+          "id": "floor",
+          "label": "Floor",
+          "explodeOffset": [0, -1.6, 0],
+          "order": 0
+        },
+        {
+          "id": "structure",
+          "label": "Columns & glazing",
+          "explodeOffset": [0, -0.5, 0],
+          "order": 1
+        },
+        {
+          "id": "walls",
+          "label": "Wall finishes",
+          "explodeOffset": [0, 0, 0],
+          "order": 2
+        },
+        {
+          "id": "furniture",
+          "label": "Bar & furniture",
+          "explodeOffset": [0, 1, 0],
+          "order": 3
+        },
+        {
+          "id": "decor",
+          "label": "Decorative objects",
+          "explodeOffset": [0, 1.9, 0],
+          "order": 4
+        },
+        {
+          "id": "lighting",
+          "label": "Lighting",
+          "explodeOffset": [0, 3.2, 0],
+          "order": 5
+        },
+        {
+          "id": "ceiling",
+          "label": "Ceiling",
+          "explodeOffset": [0, 4.4, 0],
+          "order": 6
+        }
+      ],
+      "materialSlots": [
+        {
+          "id": "floor",
+          "label": "Floor",
+          "options": ["travertine", "carrara-marble", "natural-oak"],
+          "default": "travertine"
+        },
+        {
+          "id": "bar",
+          "label": "Bar top",
+          "options": ["nero-marquina", "carrara-marble", "travertine"],
+          "default": "nero-marquina"
+        },
+        {
+          "id": "joinery",
+          "label": "Joinery",
+          "options": ["walnut", "natural-oak"],
+          "default": "walnut"
+        },
+        {
+          "id": "upholstery",
+          "label": "Upholstery",
+          "options": ["boucle", "linen"],
+          "default": "boucle"
+        },
+        {
+          "id": "metal",
+          "label": "Metalwork",
+          "options": ["bronze", "brushed-brass"],
+          "default": "bronze"
+        },
+        {
+          "id": "walls",
+          "label": "Walls",
+          "options": ["lime-plaster", "microcement"],
+          "default": "microcement"
+        }
+      ],
+      "lighting": {
+        "presets": ["morning", "afternoon", "golden-hour", "evening", "night"],
+        "default": "evening",
+        "assets": [
+          {
+            "presetId": "morning",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/hospitality-lounge/1.0.0/morning.jpg"
+          },
+          {
+            "presetId": "afternoon",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/hospitality-lounge/1.0.0/afternoon.jpg"
+          },
+          {
+            "presetId": "golden-hour",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/hospitality-lounge/1.0.0/golden-hour.jpg"
+          },
+          {
+            "presetId": "evening",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/hospitality-lounge/1.0.0/evening.jpg"
+          },
+          {
+            "presetId": "night",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/hospitality-lounge/1.0.0/night.jpg"
+          }
+        ]
+      },
+      "viewpoints": [
+        {
+          "id": "arrival",
+          "label": "Arrival",
+          "position": [5.2, 1.65, 4.2],
+          "target": [-1.5, 1.2, -2.5],
+          "focalLengthMm": 24
+        },
+        {
+          "id": "bar",
+          "label": "The bar",
+          "position": [0.6, 1.5, 0.6],
+          "target": [0, 1.1, -4.2],
+          "focalLengthMm": 30
+        },
+        {
+          "id": "lounge",
+          "label": "Conversation pit",
+          "position": [-1.8, 1.3, 3.6],
+          "target": [-4.3, -0.4, 2.75],
+          "focalLengthMm": 32
+        }
+      ],
+      "defaultViewpoint": "lounge",
+      "orbit": {
+        "target": [0, 1.1, -0.5],
+        "minDistance": 1.5,
+        "maxDistance": 8,
+        "minPolarDeg": 35,
+        "maxPolarDeg": 92,
+        "bounds": {
+          "min": [-6.6, 0.5, -4.6],
+          "max": [6.6, 3.8, 4.6]
+        }
+      },
+      "hotspots": [
+        {
+          "id": "bar",
+          "title": "Marble bar",
+          "description": "A 7-metre bar with a book-matched black marble top over a fluted walnut front and a bronze foot rail.",
+          "position": [0, 1.15, -3.6],
+          "materialSlot": "bar",
+          "viewpoint": "bar"
+        },
+        {
+          "id": "back-bar",
+          "title": "Bronze back bar",
+          "description": "Open bronze shelving with integrated linear lighting displays bottles without visual clutter.",
+          "position": [0, 2, -4.8],
+          "materialSlot": "metal"
+        },
+        {
+          "id": "columns",
+          "title": "Travertine columns",
+          "description": "Structural columns clad in honed travertine give the room rhythm and a sense of permanence.",
+          "position": [3.5, 2, 0],
+          "materialSlot": "floor"
+        },
+        {
+          "id": "lounge",
+          "title": "Sunken onyx conversation pit",
+          "description": "An 80 cm deep pit lined in backlit honey onyx, with piped bouclé benches on three sides and steps up to the bar.",
+          "position": [-4.3, -0.25, 2.75],
+          "materialSlot": "upholstery",
+          "viewpoint": "lounge"
+        },
+        {
+          "id": "banquette",
+          "title": "Walnut banquette",
+          "description": "A long upholstered banquette with a walnut base runs the length of the side wall.",
+          "position": [-6.4, 0.8, -1],
+          "materialSlot": "joinery"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "authored",
+          "label": "Authored scheme",
+          "description": "Travertine, black marble, walnut and bronze.",
+          "hide": [],
+          "show": [],
+          "materials": {}
+        },
+        {
+          "id": "light-and-brass",
+          "label": "Light & brass",
+          "description": "Carrara marble bar, oak joinery and brushed brass for a lighter daytime character.",
+          "hide": [],
+          "show": [],
+          "materials": {
+            "bar": "carrara-marble",
+            "joinery": "natural-oak",
+            "metal": "brushed-brass"
+          }
+        }
+      ],
+      "connections": []
+    },
+    {
+      "id": "living-pavilion",
+      "version": "1.0.0",
+      "kind": "gallery",
+      "title": "Living Pavilion",
+      "summary": "A double-aspect living room opening onto a planted courtyard: travertine underfoot, lime-plaster walls, walnut joinery and low, deep seating.",
+      "disclosure": "Sample concept environment modelled procedurally, furnished with CC0 models, for demonstration. Not a completed client project.",
+      "category": "residential",
+      "files": {
+        "high": {
+          "url": "/environments/living-pavilion/1.0.0/high.glb",
+          "bytes": 19812140
+        },
+        "mobile": {
+          "url": "/environments/living-pavilion/1.0.0/mobile.glb",
+          "bytes": 7292852
+        },
+        "light": {
+          "url": "/environments/living-pavilion/1.0.0/light.glb",
+          "bytes": 3104340
+        },
+        "ultra": {
+          "url": "/environments/living-pavilion/1.0.0/ultra.glb",
+          "bytes": 45805464
+        }
+      },
+      "lightmaps": [
+        {
+          "layer": "ceiling",
+          "preset": "day",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/ceiling-day.ktx2"
+        },
+        {
+          "layer": "ceiling",
+          "preset": "night",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/ceiling-night.ktx2"
+        },
+        {
+          "layer": "decor",
+          "preset": "day",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/decor-day.ktx2"
+        },
+        {
+          "layer": "decor",
+          "preset": "night",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/decor-night.ktx2"
+        },
+        {
+          "layer": "floor",
+          "preset": "day",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/floor-day.ktx2"
+        },
+        {
+          "layer": "floor",
+          "preset": "night",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/floor-night.ktx2"
+        },
+        {
+          "layer": "furniture",
+          "preset": "day",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/furniture-day.ktx2"
+        },
+        {
+          "layer": "furniture",
+          "preset": "night",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/furniture-night.ktx2"
+        },
+        {
+          "layer": "lighting",
+          "preset": "day",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/lighting-day.ktx2"
+        },
+        {
+          "layer": "lighting",
+          "preset": "night",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/lighting-night.ktx2"
+        },
+        {
+          "layer": "structure",
+          "preset": "day",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/structure-day.ktx2"
+        },
+        {
+          "layer": "structure",
+          "preset": "night",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/structure-night.ktx2"
+        },
+        {
+          "layer": "walls",
+          "preset": "day",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/walls-day.ktx2"
+        },
+        {
+          "layer": "walls",
+          "preset": "night",
+          "url": "/environments/living-pavilion/1.0.0/lightmaps/walls-night.ktx2"
+        }
+      ],
+      "media": [
+        {
+          "url": "/environments/living-pavilion/1.0.0/flythrough-480.mp4",
+          "bytes": 2575518,
+          "kind": "flythrough",
+          "type": "video/mp4",
+          "width": 853
+        },
+        {
+          "url": "/environments/living-pavilion/1.0.0/flythrough-480.webm",
+          "bytes": 2365312,
+          "kind": "flythrough",
+          "type": "video/webm",
+          "width": 853
+        },
+        {
+          "url": "/environments/living-pavilion/1.0.0/flythrough-720.mp4",
+          "bytes": 5477616,
+          "kind": "flythrough",
+          "type": "video/mp4",
+          "width": 1280
+        },
+        {
+          "url": "/environments/living-pavilion/1.0.0/flythrough-720.webm",
+          "bytes": 5223849,
+          "kind": "flythrough",
+          "type": "video/webm",
+          "width": 1280
+        }
+      ],
+      "dimensions": {
+        "width": 9,
+        "depth": 7,
+        "height": 3.4
+      },
+      "layers": [
+        {
+          "id": "floor",
+          "label": "Floor",
+          "explodeOffset": [0, -1.4, 0],
+          "order": 0
+        },
+        {
+          "id": "structure",
+          "label": "Structure & glazing",
+          "explodeOffset": [0, -0.4, 0],
+          "order": 1
+        },
+        {
+          "id": "walls",
+          "label": "Wall finishes",
+          "explodeOffset": [0, 0, 0],
+          "order": 2
+        },
+        {
+          "id": "furniture",
+          "label": "Furniture",
+          "explodeOffset": [0, 0.9, 0],
+          "order": 3
+        },
+        {
+          "id": "decor",
+          "label": "Decorative objects",
+          "explodeOffset": [0, 1.7, 0],
+          "order": 4
+        },
+        {
+          "id": "lighting",
+          "label": "Lighting",
+          "explodeOffset": [0, 2.8, 0],
+          "order": 5
+        },
+        {
+          "id": "ceiling",
+          "label": "Ceiling",
+          "explodeOffset": [0, 3.8, 0],
+          "order": 6
+        }
+      ],
+      "materialSlots": [
+        {
+          "id": "floor",
+          "label": "Floor",
+          "options": ["travertine", "natural-oak", "microcement"],
+          "default": "travertine"
+        },
+        {
+          "id": "walls",
+          "label": "Walls",
+          "options": ["lime-plaster", "microcement"],
+          "default": "lime-plaster"
+        },
+        {
+          "id": "joinery",
+          "label": "Joinery",
+          "options": ["walnut", "natural-oak"],
+          "default": "walnut"
+        },
+        {
+          "id": "upholstery",
+          "label": "Upholstery",
+          "options": ["boucle", "linen"],
+          "default": "boucle"
+        },
+        {
+          "id": "metal",
+          "label": "Metal details",
+          "options": ["brushed-brass", "bronze"],
+          "default": "brushed-brass"
+        },
+        {
+          "id": "stone",
+          "label": "Stone pieces",
+          "options": ["travertine", "carrara-marble", "nero-marquina"],
+          "default": "carrara-marble"
+        }
+      ],
+      "lighting": {
+        "presets": ["morning", "afternoon", "golden-hour", "evening", "night"],
+        "default": "afternoon",
+        "assets": [
+          {
+            "presetId": "morning",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/living-pavilion/1.0.0/morning.jpg"
+          },
+          {
+            "presetId": "afternoon",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/living-pavilion/1.0.0/afternoon.jpg"
+          },
+          {
+            "presetId": "golden-hour",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/living-pavilion/1.0.0/golden-hour.jpg"
+          },
+          {
+            "presetId": "evening",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/living-pavilion/1.0.0/evening.jpg"
+          },
+          {
+            "presetId": "night",
+            "hdr": null,
+            "lightmap": null,
+            "poster": "/environments/living-pavilion/1.0.0/night.jpg"
+          }
+        ]
+      },
+      "viewpoints": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "position": [3.2, 1.6, 3],
+          "target": [-0.6, 0.9, -1.4],
+          "focalLengthMm": 24
+        },
+        {
+          "id": "courtyard",
+          "label": "Towards the courtyard",
+          "position": [0.2, 1.5, 2.6],
+          "target": [0, 1.3, -5],
+          "focalLengthMm": 28
+        },
+        {
+          "id": "seating",
+          "label": "Seating group",
+          "position": [-2.9, 1.25, 2.1],
+          "target": [0.3, 0.55, -0.9],
+          "focalLengthMm": 32
+        },
+        {
+          "id": "joinery",
+          "label": "Walnut joinery",
+          "position": [1.8, 1.4, 0.4],
+          "target": [-4.5, 1, -0.2],
+          "focalLengthMm": 30
+        },
+        {
+          "id": "light-well",
+          "label": "Light-well and stone bench",
+          "position": [-1.5, 1.45, 1.6],
+          "target": [4.2, 1.3, -1.6],
+          "focalLengthMm": 26
+        }
+      ],
+      "defaultViewpoint": "overview",
+      "orbit": {
+        "target": [0, 0.9, -0.6],
+        "minDistance": 1.2,
+        "maxDistance": 5.6,
+        "minPolarDeg": 35,
+        "maxPolarDeg": 92,
+        "bounds": {
+          "min": [-4.2, 0.5, -3.2],
+          "max": [4.2, 3, 3.2]
+        }
+      },
+      "hotspots": [
+        {
+          "id": "sofa",
+          "title": "Low modular sofa",
+          "description": "A deep, low seat upholstered in wool bouclé, scaled to keep sightlines to the courtyard open.",
+          "position": [-0.4, 0.75, -0.2],
+          "materialSlot": "upholstery",
+          "viewpoint": "seating"
+        },
+        {
+          "id": "floor",
+          "title": "Travertine floor",
+          "description": "Large-format honed travertine laid in a running bond, continuing visually into the courtyard.",
+          "position": [1.6, 0.05, 1.2],
+          "materialSlot": "floor"
+        },
+        {
+          "id": "credenza",
+          "title": "Walnut credenza",
+          "description": "A full-width built-in credenza with flush push-to-open doors conceals media and storage.",
+          "position": [-4, 0.9, -0.2],
+          "materialSlot": "joinery",
+          "viewpoint": "joinery"
+        },
+        {
+          "id": "coffee-table",
+          "title": "Monolithic coffee table",
+          "description": "A solid stone block with softened arrises — a quiet anchor for the seating group.",
+          "position": [-0.4, 0.45, 1],
+          "materialSlot": "stone"
+        },
+        {
+          "id": "floor-lamp",
+          "title": "Brass reading lamp",
+          "description": "A slender brushed-brass floor lamp providing warm, low task light in the evening.",
+          "position": [1.6, 1.55, -1.6],
+          "materialSlot": "metal"
+        },
+        {
+          "id": "glazing",
+          "title": "Courtyard glazing",
+          "description": "Full-height glazing with slim bronze-finish frames brings daylight deep into the plan.",
+          "position": [0, 1.9, -3.45],
+          "viewpoint": "courtyard"
+        },
+        {
+          "id": "light-well",
+          "title": "Travertine light-well",
+          "description": "A glazed shaft lined in honed travertine brings top light down the east wall, so the room changes with the sun.",
+          "position": [3.95, 3.1, -1.6],
+          "viewpoint": "light-well"
+        },
+        {
+          "id": "stone-bench",
+          "title": "Cantilevered stone bench",
+          "description": "A thick travertine slab fixed into the wall on a concealed steel flat: no legs, just a shadow gap.",
+          "position": [4.2, 0.48, -1.6],
+          "viewpoint": "light-well"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "authored",
+          "label": "Authored scheme",
+          "description": "Travertine, lime plaster and walnut with bouclé upholstery.",
+          "hide": [],
+          "show": [],
+          "materials": {}
+        },
+        {
+          "id": "warm-minimal",
+          "label": "Warm minimal",
+          "description": "Oak floor and joinery with linen upholstery for a lighter, softer room.",
+          "hide": [],
+          "show": [],
+          "materials": {
+            "floor": "natural-oak",
+            "joinery": "natural-oak",
+            "upholstery": "linen",
+            "metal": "bronze"
+          }
+        },
+        {
+          "id": "gallery-mineral",
+          "label": "Gallery mineral",
+          "description": "Seamless microcement surfaces and a black marble table for a gallery-like calm.",
+          "hide": [],
+          "show": [],
+          "materials": {
+            "floor": "microcement",
+            "walls": "microcement",
+            "stone": "nero-marquina"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "target": "dining-gallery",
+          "label": "Continue to the dining gallery",
+          "path": [
+            [2.6, 1.6, 2.2],
+            [3.9, 1.55, 1.2],
+            [4.9, 1.55, 1.1]
+          ],
+          "arrival": {
+            "position": [-3, 1.55, 1.1],
+            "target": [0.4, 1, -0.2]
+          }
+        }
+      ]
+    }
+  ]
 }

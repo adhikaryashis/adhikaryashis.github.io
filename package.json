@@ -64,6 +64,8 @@
     "asset:source": "node automation/src/sourcing/run.ts",
     "asset:build": "node automation/src/cli/asset.ts build",
     "asset:render": "node automation/src/cli/asset.ts render",
+    "asset:bake": "node automation/src/cli/asset.ts bake",
+    "asset:flythrough": "node automation/src/cli/asset.ts flythrough",
     "asset:export": "node automation/src/cli/asset.ts export",
     "asset:optimize": "node automation/src/cli/asset.ts optimize",
     "asset:validate": "node automation/src/cli/asset.ts validate",
