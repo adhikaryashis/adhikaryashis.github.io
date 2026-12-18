@@ -1,0 +1,314 @@
+{
+  "reportSchemaVersion": 1,
+  "generatedAt": "2026-12-16T11:18:41.380Z",
+  "generator": "studio-automation asset:report",
+  "asset": {
+    "id": "hero-portal",
+    "version": "1.0.0",
+    "tier": "mobile",
+    "file": "assets/optimized/hero-portal/1.0.0/mobile.glb",
+    "sha256": "7e087cb7ce9031cf5a3d5ae1e01d59b19e608dcb2e5920be9cc751eb2b8f1385",
+    "bytes": 348244
+  },
+  "validation": {
+    "status": "passed",
+    "issues": [
+      {
+        "severity": "info",
+        "code": "KHRONOS_KNOWN",
+        "message": "VALUE_NOT_IN_LIST: Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png'). (×3)"
+      },
+      {
+        "severity": "info",
+        "code": "KHRONOS_KNOWN",
+        "message": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations. (×19)"
+      },
+      {
+        "severity": "info",
+        "code": "KHRONOS_KNOWN",
+        "message": "IMAGE_UNRECOGNIZED_FORMAT: Image format not recognized. (×3)"
+      }
+    ],
+    "khronos": {
+      "errors": 0,
+      "warnings": 25,
+      "infos": 30,
+      "hints": 0
+    }
+  },
+  "geometry": {
+    "scenes": 1,
+    "nodes": 37,
+    "meshes": 21,
+    "primitives": 23,
+    "vertices": 7738,
+    "triangles": 4650,
+    "instancedNodes": 4,
+    "drawCallsEstimate": 23,
+    "hierarchyDepth": 2,
+    "bounds": {
+      "min": [
+        -7.2,
+        -0.718467,
+        -43.900397
+      ],
+      "max": [
+        7.2,
+        8.799231,
+        7
+      ],
+      "size": [
+        14.4,
+        9.517698,
+        50.900397
+      ]
+    },
+    "layers": {
+      "ceiling": {
+        "nodes": 1,
+        "triangles": 120
+      },
+      "decor": {
+        "nodes": 7,
+        "triangles": 1842
+      },
+      "floor": {
+        "nodes": 2,
+        "triangles": 24
+      },
+      "structure": {
+        "nodes": 18,
+        "triangles": 2640
+      },
+      "walls": {
+        "nodes": 1,
+        "triangles": 24
+      }
+    },
+    "cameras": [
+      "CAM_portal-end",
+      "CAM_portal-mid",
+      "CAM_portal-start"
+    ],
+    "lights": [
+      "LGT_uplight_portal-01-east",
+      "LGT_uplight_portal-01-west",
+      "LGT_uplight_portal-04-east",
+      "LGT_uplight_portal-04-west",
+      "LGT_uplight_portal-07-east",
+      "LGT_uplight_portal-07-west",
+      "LGT_uplight_portal-10-east",
+      "LGT_uplight_portal-10-west"
+    ],
+    "hotspots": [],
+    "doors": []
+  },
+  "materials": {
+    "count": 4,
+    "items": [
+      {
+        "name": "MAT_stone__travertine",
+        "model": "metallic-roughness",
+        "baseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "baseColor:baseColor",
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
+        "missingTextures": [],
+        "extensions": [],
+        "slot": "stone",
+        "variant": "travertine",
+        "usedByPrimitives": 19
+      },
+      {
+        "name": "MAT_bark__olive",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.14702726900577545,
+          0.109461709856987,
+          0.07227185368537903,
+          1
+        ],
+        "roughness": 0.8500000238418579,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [],
+        "slot": "bark",
+        "variant": "olive",
+        "usedByPrimitives": 1
+      },
+      {
+        "name": "MAT_planting__foliage",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.07818742096424103,
+          0.11443537473678589,
+          0.0423114113509655,
+          1
+        ],
+        "roughness": 0.6499999761581421,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_sheen"
+        ],
+        "slot": "planting",
+        "variant": "foliage",
+        "usedByPrimitives": 2
+      },
+      {
+        "name": "MAT_water__still",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.011612244881689548,
+          0.019382361322641373,
+          0.017641954123973846,
+          1
+        ],
+        "roughness": 0.03999999910593033,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [],
+        "slot": "water",
+        "variant": "still",
+        "usedByPrimitives": 1
+      }
+    ],
+    "unsupportedFeatures": []
+  },
+  "textures": {
+    "count": 3,
+    "items": [
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 512,
+        "height": 512,
+        "bytes": 54546,
+        "estimatedGpuBytes": 349525,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_stone__travertine.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 512,
+        "height": 512,
+        "bytes": 21191,
+        "estimatedGpuBytes": 349525,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_stone__travertine.occlusion",
+          "MAT_stone__travertine.metallicRoughness"
+        ]
+      },
+      {
+        "name": "baseColor",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 152654,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_stone__travertine.baseColor"
+        ]
+      }
+    ],
+    "totalBytes": 228391,
+    "totalEstimatedGpuBytes": 2097151
+  },
+  "lods": {
+    "levels": [
+      {
+        "level": 1,
+        "nodes": 21,
+        "triangles": 4650
+      }
+    ],
+    "missingLevels": []
+  },
+  "performance": {
+    "fileBytes": 348244,
+    "geometryBytes": 118932,
+    "textureBytes": 228391,
+    "materialCount": 4,
+    "complexityScore": 22.2,
+    "measured": null
+  },
+  "budget": {
+    "tier": "mobile",
+    "checks": [
+      {
+        "metric": "fileBytes",
+        "value": 348244,
+        "limit": 1258291.2,
+        "status": "ok",
+        "unit": "bytes"
+      },
+      {
+        "metric": "triangles",
+        "value": 4650,
+        "limit": 80000,
+        "status": "ok",
+        "unit": "triangles"
+      },
+      {
+        "metric": "drawCalls",
+        "value": 23,
+        "limit": 40,
+        "status": "ok",
+        "unit": "draw calls (estimate)"
+      },
+      {
+        "metric": "materials",
+        "value": 4,
+        "limit": 32,
+        "status": "ok",
+        "unit": "materials"
+      },
+      {
+        "metric": "maxTextureDimension",
+        "value": 1024,
+        "limit": 1024,
+        "status": "warn",
+        "unit": "px"
+      },
+      {
+        "metric": "estimatedTextureBytes",
+        "value": 2097151,
+        "limit": 100663296,
+        "status": "ok",
+        "unit": "bytes (estimate)"
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "severity": "warning",
+      "message": "Near budget: maxTextureDimension is 1,024 px (limit 1,024) — downscale the largest textures for this tier."
+    }
+  ],
+  "screenshots": [],
+  "approval": {
+    "technical": "pending",
+    "visual": "pending"
+  }
+}

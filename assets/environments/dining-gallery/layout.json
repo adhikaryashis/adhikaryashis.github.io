@@ -1,0 +1,300 @@
+{
+  "$comment": "Scene template input for studio_bpy (build-scene). glTF axes: metres, Y up, -Z north. Items are placed by base centre; rotation in degrees about +Y (0 = front faces +Z).",
+  "glazingBearingDeg": 90,
+  "shell": {
+    "wallThickness": 0.25,
+    "floorThickness": 0.2,
+    "materials": {
+      "floor": "floor",
+      "walls": "walls",
+      "ceiling": "walls",
+      "frames": "metal"
+    },
+    "openings": [
+      {
+        "wall": "west",
+        "type": "door",
+        "target": "living-pavilion",
+        "center": -1.1,
+        "width": 1.5,
+        "sill": 0,
+        "head": 2.7
+      },
+      {
+        "wall": "east",
+        "type": "window",
+        "center": 0.3,
+        "width": 3.6,
+        "sill": 0.9,
+        "head": 2.9,
+        "panes": 3
+      },
+      {
+        "wall": "south",
+        "type": "window",
+        "center": 1,
+        "width": 3,
+        "sill": 0,
+        "head": 2.9,
+        "panes": 2
+      }
+    ],
+    "floorPattern": {
+      "module": [1.8, 0.19],
+      "bond": "third",
+      "joint": 0.002
+    },
+    "skirting": "joinery"
+  },
+  "items": [
+    {
+      "id": "rug",
+      "kind": "rug",
+      "layer": "decor",
+      "position": [-0.8, 0, 0],
+      "size": [4.4, 0.012, 2.7],
+      "slot": "upholstery"
+    },
+    {
+      "id": "table",
+      "kind": "table",
+      "layer": "furniture",
+      "position": [-0.8, 0, 0],
+      "size": [3.2, 0.75, 1.05],
+      "slots": {
+        "top": "table",
+        "legs": "table"
+      },
+      "params": {
+        "base": "slab"
+      }
+    },
+    {
+      "id": "chair-n1",
+      "kind": "chair",
+      "layer": "furniture",
+      "position": [-2, 0, -0.78],
+      "rotation": 0,
+      "size": [0.5, 0.82, 0.52],
+      "slots": {
+        "frame": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "chair-n2",
+      "kind": "chair",
+      "layer": "furniture",
+      "position": [-1.2, 0, -0.78],
+      "rotation": 0,
+      "size": [0.5, 0.82, 0.52],
+      "slots": {
+        "frame": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "chair-n3",
+      "kind": "chair",
+      "layer": "furniture",
+      "position": [-0.4, 0, -0.78],
+      "rotation": 0,
+      "size": [0.5, 0.82, 0.52],
+      "slots": {
+        "frame": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "chair-n4",
+      "kind": "chair",
+      "layer": "furniture",
+      "position": [0.4, 0, -0.78],
+      "rotation": 0,
+      "size": [0.5, 0.82, 0.52],
+      "slots": {
+        "frame": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "chair-s1",
+      "kind": "chair",
+      "layer": "furniture",
+      "position": [-2, 0, 0.78],
+      "rotation": 180,
+      "size": [0.5, 0.82, 0.52],
+      "slots": {
+        "frame": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "chair-s2",
+      "kind": "chair",
+      "layer": "furniture",
+      "position": [-1.2, 0, 0.78],
+      "rotation": 180,
+      "size": [0.5, 0.82, 0.52],
+      "slots": {
+        "frame": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "chair-s3",
+      "kind": "chair",
+      "layer": "furniture",
+      "position": [-0.4, 0, 0.78],
+      "rotation": 180,
+      "size": [0.5, 0.82, 0.52],
+      "slots": {
+        "frame": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "chair-s4",
+      "kind": "chair",
+      "layer": "furniture",
+      "position": [0.4, 0, 0.78],
+      "rotation": 180,
+      "size": [0.5, 0.82, 0.52],
+      "slots": {
+        "frame": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "island",
+      "kind": "island",
+      "layer": "furniture",
+      "position": [2.35, 0, -0.5],
+      "rotation": -90,
+      "size": [2.6, 0.92, 1],
+      "slots": {
+        "base": "joinery",
+        "top": "worktop"
+      }
+    },
+    {
+      "id": "stool-1",
+      "kind": "stool",
+      "layer": "furniture",
+      "position": [1.55, 0, -1.05],
+      "size": [0.4, 0.66, 0.4],
+      "slots": {
+        "seat": "upholstery",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "stool-2",
+      "kind": "stool",
+      "layer": "furniture",
+      "position": [1.55, 0, 0.05],
+      "size": [0.4, 0.66, 0.4],
+      "slots": {
+        "seat": "upholstery",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "storage-wall",
+      "kind": "storage-wall",
+      "layer": "walls",
+      "position": [0.4, 0, -2.69],
+      "size": [7.2, 3.4, 0.62],
+      "slots": {
+        "body": "joinery",
+        "niche": "metal"
+      }
+    },
+    {
+      "id": "artwork",
+      "kind": "artwork",
+      "layer": "decor",
+      "position": [-3.95, 1.15, -1.5],
+      "rotation": 90,
+      "size": [1.1, 1.3, 0.04],
+      "slots": {
+        "canvas": "art",
+        "frame": "joinery"
+      }
+    },
+    {
+      "id": "pendant-1",
+      "kind": "pendant-linear",
+      "layer": "lighting",
+      "position": [-1.55, 2.1, 0],
+      "size": [1.3, 0.05, 0.07],
+      "slots": {
+        "body": "metal",
+        "diffuser": "light"
+      },
+      "light": {
+        "power": 40,
+        "kelvin": 2700
+      }
+    },
+    {
+      "id": "pendant-2",
+      "kind": "pendant-linear",
+      "layer": "lighting",
+      "position": [-0.05, 2.1, 0],
+      "size": [1.3, 0.05, 0.07],
+      "slots": {
+        "body": "metal",
+        "diffuser": "light"
+      },
+      "light": {
+        "power": 40,
+        "kelvin": 2700
+      }
+    },
+    {
+      "id": "vase-table",
+      "kind": "vase",
+      "layer": "decor",
+      "position": [-0.8, 0.75, 0.05],
+      "size": [0.2, 0.36, 0.2],
+      "slot": "ceramic"
+    },
+    {
+      "id": "bowl-island",
+      "kind": "bowl",
+      "layer": "decor",
+      "position": [2.3, 0.92, -1.1],
+      "size": [0.38, 0.1, 0.38],
+      "slot": "ceramic"
+    },
+    {
+      "id": "plant",
+      "kind": "plant",
+      "layer": "decor",
+      "position": [3.45, 0, 2.45],
+      "size": [0.7, 1.5, 0.7],
+      "slots": {
+        "pot": "ceramic",
+        "foliage": "planting",
+        "soil": "soil"
+      }
+    },
+    {
+      "id": "ribbed-vault",
+      "kind": "ribbed-vault",
+      "layer": "ceiling",
+      "size": [8, 0.24, 5.3],
+      "position": [0, 2.95, 0.35],
+      "slots": {
+        "ribs": "joinery",
+        "shell": "walls",
+        "ledge": "joinery",
+        "glow": "light"
+      },
+      "params": {
+        "pitch": 0.38
+      }
+    }
+  ]
+}

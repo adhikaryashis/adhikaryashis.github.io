@@ -1,0 +1,189 @@
+@layer components {
+  /* ── Card ───────────────────────────────────────────────────────── */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .cardMedia {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cardMedia > :first-child {
+    transition: transform var(--duration-slow) var(--ease-architectural);
+  }
+
+  .card:hover .cardMedia > :first-child,
+  .card:focus-within .cardMedia > :first-child {
+    transform: scale(1.025);
+  }
+
+  .cardBadge {
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+  }
+
+  .cardBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .cardMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: var(--color-ink-subtle);
+  }
+
+  .cardTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-regular);
+    letter-spacing: -0.01em;
+  }
+
+  .cardLarge .cardTitle {
+    font-size: var(--text-2xl);
+  }
+
+  .cardLink {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Whole card is clickable; the link stays the single accessible target. */
+  .cardLink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .cardLink:focus-visible {
+    outline: none;
+  }
+
+  .card:has(.cardLink:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 6px;
+  }
+
+  .cardSummary {
+    color: var(--color-ink-muted);
+    max-inline-size: 46ch;
+  }
+
+  /* ── Grid ───────────────────────────────────────────────────────── */
+  .grid {
+    display: grid;
+    gap: var(--space-8) var(--grid-gutter);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (width >= 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Editorial rhythm: every third card drops, breaking the row line. */
+    .grid > :nth-child(3n + 2) {
+      margin-block-start: var(--space-8);
+    }
+
+    .grid[data-filter] > :nth-child(3n + 2) {
+      margin-block-start: 0;
+    }
+  }
+
+  .grid[data-filter='residential'] > :not([data-category='residential']),
+  .grid[data-filter='hospitality'] > :not([data-category='hospitality']),
+  .grid[data-filter='commercial'] > :not([data-category='commercial']) {
+    display: none;
+  }
+
+  .grid > * {
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  /* ── Filter bar ─────────────────────────────────────────────────── */
+  .filterBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-end: var(--space-8);
+    padding-block: var(--space-4);
+    border-block: var(--rule);
+  }
+
+  .filterList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .filterChip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      color var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out),
+      background-color var(--duration-quick) var(--ease-out);
+  }
+
+  .filterChip:hover {
+    border-color: var(--color-line-strong);
+    color: var(--color-ink);
+  }
+
+  .filterChip[aria-current='true'] {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-ink-inverse);
+  }
+
+  .filterCount {
+    /* 0.85 keeps the count secondary while meeting 4.5:1 in both themes and on the active chip. */
+    opacity: 0.85;
+  }
+
+  .filterStatus {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-ink-subtle);
+  }
+}

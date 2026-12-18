@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+apps/web/out/
+apps/web/out-*/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Generated at build time (reproducible)
+apps/web/public/vendor/
+apps/web/public/sw.js
+
+# Test & report output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+tests/support/fixtures/generated/
+
+# Environment & secrets — never commit
+.env
+.env.local
+.env.*.local
+.env.agent
+
+# Asset pipeline scratch space (jobs, backups, logs)
+assets/.work/
+
+# Blender autosaves
+*.blend1
+*.blend2
+*.blend@
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+.vite/
+.idea/
+*.swp
+
+# Playwright MCP session artifacts
+.playwright-mcp/
+
+# Rebuildable pipeline intermediates (studio.blend + npm run asset:* recreate them)
+assets/exports/
+assets/optimized/

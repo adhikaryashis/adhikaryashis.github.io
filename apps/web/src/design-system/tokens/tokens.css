@@ -1,0 +1,143 @@
+/*
+ * Design tokens — Quiet Futurism × Architectural Luxury.
+ *
+ * One source for both palettes via light-dark():
+ *   Stone (light)    — warm mineral paper, graphite ink, bronze detail
+ *   Graphite (dark)  — deep charcoal, mineral ink, warm bronze light
+ * Theme selection: <html data-theme="stone|graphite"> forces a scheme;
+ * without it the visitor's system preference applies.
+ *
+ * Brand colours (--brand-primary / --brand-secondary) are injected from
+ * src/brand/theme.ts in the root layout.
+ */
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* ── Brand (overridden at runtime from brand/theme.ts) ─────────────── */
+    --brand-primary: #8a6a46;
+    --brand-secondary: #3d4b47;
+
+    /* ── Surfaces ──────────────────────────────────────────────────────── */
+    --color-canvas: light-dark(#f2efe9, #0e0e0d);
+    --color-surface: light-dark(#e9e4dc, #161513);
+    --color-surface-raised: light-dark(#f8f6f2, #1d1c19);
+    --color-surface-sunken: light-dark(#e2dcd2, #0a0a09);
+    --color-overlay: light-dark(rgb(242 239 233 / 96%), rgb(14 14 13 / 96%));
+    --color-scrim: rgb(10 10 9 / 55%);
+
+    /* ── Ink (all ≥ 4.5:1 on canvas and surface) ───────────────────────── */
+    --color-ink: light-dark(#161513, #ece8e1);
+    --color-ink-muted: light-dark(#48433c, #bdb6ab);
+    --color-ink-subtle: light-dark(#625b51, #968f84);
+    --color-ink-inverse: light-dark(#f2efe9, #161513);
+
+    /* ── Lines ─────────────────────────────────────────────────────────── */
+    --color-line: light-dark(rgb(22 21 19 / 13%), rgb(236 232 225 / 12%));
+    --color-line-strong: light-dark(rgb(22 21 19 / 34%), rgb(236 232 225 / 32%));
+    --color-construction: light-dark(rgb(110 82 54 / 16%), rgb(201 165 122 / 14%));
+
+    /* ── Accent (bronze). Text-safe variant meets 4.5:1. ───────────────── */
+    --color-accent: light-dark(var(--brand-primary), #c9a57a);
+    --color-accent-ink: light-dark(#6a4f33, #d4b48c);
+    --color-accent-wash: light-dark(rgb(138 106 70 / 10%), rgb(201 165 122 / 10%));
+    --color-on-accent: light-dark(#fff, #161513);
+    --color-secondary: light-dark(var(--brand-secondary), #9fb3ac);
+
+    /* ── States ────────────────────────────────────────────────────────── */
+    --color-focus: light-dark(#5c4329, #e2c39b);
+    --color-danger: light-dark(#9b2c22, #f19a8f);
+    --color-danger-wash: light-dark(rgb(155 44 34 / 8%), rgb(241 154 143 / 10%));
+    --color-success: light-dark(#2f5a3c, #9fd0ab);
+    --color-blueprint: light-dark(#21405e, #8fb4d6);
+    --color-blueprint-paper: light-dark(#e6ebee, #0d1620);
+
+    /* ── Typography ────────────────────────────────────────────────────── */
+    --font-display: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
+    --font-body: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
+    --font-accent: var(--font-serif), Georgia, 'Times New Roman', serif;
+    --font-annotation: var(--font-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    --text-2xs: 0.6875rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+    --text-lg: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+    --text-xl: clamp(1.375rem, 1.22rem + 0.65vw, 1.75rem);
+    --text-2xl: clamp(1.75rem, 1.45rem + 1.3vw, 2.625rem);
+    --text-3xl: clamp(2.25rem, 1.7rem + 2.4vw, 4rem);
+    --text-4xl: clamp(2.75rem, 1.9rem + 3.9vw, 6rem);
+    --text-display: clamp(3.25rem, 1.6rem + 7.4vw, 9.5rem);
+
+    --leading-tight: 0.98;
+    --leading-snug: 1.12;
+    --leading-normal: 1.55;
+    --leading-relaxed: 1.7;
+
+    --tracking-display: -0.035em;
+    --tracking-heading: -0.02em;
+    --tracking-label: 0.14em;
+
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 500;
+
+    --measure: 62ch;
+    --measure-narrow: 44ch;
+
+    /* ── Space (4px base, fluid at section scale) ──────────────────────── */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+    --space-section: clamp(5rem, 3rem + 9vw, 12rem);
+    --space-section-tight: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+
+    /* ── Architectural grid ────────────────────────────────────────────── */
+    --grid-columns: 12;
+    --grid-gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+    --page-margin: clamp(1.25rem, 0.5rem + 3.6vw, 4.5rem);
+    --page-max: 1680px;
+    --header-height: clamp(4rem, 3.4rem + 1.6vw, 5.25rem);
+
+    /* ── Geometry ──────────────────────────────────────────────────────── */
+    --radius-none: 0;
+    --radius-control: 2px;
+    --hairline: 1px;
+    --rule: 1px solid var(--color-line);
+    --rule-strong: 1px solid var(--color-line-strong);
+
+    /* ── Motion ────────────────────────────────────────────────────────── */
+    --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-instant: 120ms;
+    --duration-quick: 220ms;
+    --duration-base: 420ms;
+    --duration-slow: 900ms;
+    --duration-cinematic: 1600ms;
+
+    /* ── Layers ────────────────────────────────────────────────────────── */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-sticky: 50;
+    --z-header: 100;
+    --z-overlay: 200;
+    --z-dialog: 300;
+    --z-skip: 400;
+  }
+
+  :root[data-theme='stone'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='graphite'] {
+    color-scheme: dark;
+  }
+}

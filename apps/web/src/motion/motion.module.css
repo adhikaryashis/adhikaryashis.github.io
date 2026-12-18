@@ -1,0 +1,6 @@
+@layer components {
+  /* Wrapper that adds behaviour without adding a layout box. */
+  .contents {
+    display: contents;
+  }
+}

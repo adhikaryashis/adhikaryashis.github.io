@@ -1,0 +1,31 @@
+{
+  "name": "@studio/three-engine",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Reusable React Three Fiber runtime: loaders, PBR materials, lighting presets, camera rigs, hotspots, exploded views, room transitions, quality tiers and GPU resource disposal.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./math": "./src/math/index.ts",
+    "./capabilities": "./src/capabilities/index.ts",
+    "./lighting": "./src/lighting/presets.ts",
+    "./materials": "./src/materials/pbr.ts",
+    "./disposal": "./src/disposal/index.ts",
+    "./portal": "./src/portal/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@studio/asset-schema": "0.1.0",
+    "zustand": "5.1.0"
+  },
+  "peerDependencies": {
+    "@react-three/fiber": "10.0.0-beta.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  }
+}

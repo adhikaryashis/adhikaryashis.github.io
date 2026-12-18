@@ -1,0 +1,358 @@
+@layer components {
+  /* ── Environment cards ──────────────────────────────────────────── */
+  .cards {
+    display: grid;
+    gap: var(--space-9) var(--grid-gutter);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (width >= 64rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards > :nth-child(even) {
+      margin-block-start: var(--space-9);
+    }
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .cardMedia {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cardMedia > :first-child {
+    transition: transform var(--duration-slow) var(--ease-architectural);
+  }
+
+  .card:hover .cardMedia > :first-child {
+    transform: scale(1.02);
+  }
+
+  .stageMedia {
+    position: relative;
+  }
+
+  /* Rendered fly-through over the still poster; fades in once frames are playing. */
+  .flythrough {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-architectural);
+    pointer-events: none;
+  }
+
+  .flythrough[data-playing='true'] {
+    opacity: 1;
+  }
+
+  .cardBadge {
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+  }
+
+  .cardBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cardMeta {
+    display: flex;
+    gap: var(--space-2);
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: var(--color-ink-subtle);
+  }
+
+  .cardTitle {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-light);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .cardLink {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .cardLink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .card:has(.cardLink:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 6px;
+  }
+
+  .cardLink:focus-visible {
+    outline: none;
+  }
+
+  .cardSummary {
+    color: var(--color-ink-muted);
+    max-inline-size: 52ch;
+  }
+
+  .cardFeatures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-ink-subtle);
+  }
+
+  .cardFeatures li::before {
+    content: '+ ';
+    color: var(--color-accent-ink);
+  }
+
+  /* ── Viewer stage (poster until 3D is published) ────────────────── */
+  .stage {
+    position: relative;
+  }
+
+  .stageNote {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    margin-block-start: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-line);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .stageNote svg {
+    flex: none;
+    color: var(--color-accent-ink);
+    margin-block-start: 0.1em;
+  }
+
+  /* ── Lighting studies ───────────────────────────────────────────── */
+  .lightingGrid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lightingItem {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .lightingFrame {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Each preset tints the same study, approximating the light's colour and level. */
+  .lightingFrame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  .lightingFrame[data-preset='morning']::after {
+    background: linear-gradient(160deg, rgb(214 228 240 / 45%), rgb(240 236 226 / 10%));
+  }
+
+  .lightingFrame[data-preset='afternoon']::after {
+    background: linear-gradient(160deg, rgb(255 250 240 / 10%), rgb(240 232 214 / 10%));
+  }
+
+  .lightingFrame[data-preset='golden-hour']::after {
+    background: linear-gradient(160deg, rgb(255 190 120 / 55%), rgb(230 150 90 / 35%));
+  }
+
+  .lightingFrame[data-preset='evening']::after {
+    background: linear-gradient(160deg, rgb(120 110 150 / 60%), rgb(200 140 90 / 45%));
+  }
+
+  .lightingFrame[data-preset='night']::after {
+    background: radial-gradient(circle at 60% 40%, rgb(255 200 140 / 40%), rgb(20 22 34 / 88%) 70%);
+  }
+
+  .lightingLabel {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+  }
+
+  .lightingTime {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-ink-subtle);
+  }
+
+  /* ── Material slots ─────────────────────────────────────────────── */
+  .slots {
+    display: grid;
+    gap: var(--space-5) var(--grid-gutter);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    margin: 0;
+  }
+
+  .slot {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--rule);
+  }
+
+  .slotLabel {
+    margin-block-end: var(--space-3);
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-ink-subtle);
+  }
+
+  .slotOptions {
+    margin: 0;
+  }
+
+  .slotOptions ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .slotOption {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .slotSwatch {
+    flex: none;
+    inline-size: 2.25rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .slotSwatch[data-default] {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .slotDefault {
+    color: var(--color-ink-subtle);
+  }
+
+  /* ── Design notes ───────────────────────────────────────────────── */
+  .notes {
+    display: grid;
+    gap: var(--space-5) var(--grid-gutter);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .note {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--space-3);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--rule);
+  }
+
+  .note h3 {
+    margin-block-end: var(--space-2);
+  }
+
+  .noteIndex {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-accent-ink);
+  }
+
+  /* ── Anatomy (static exploded diagram) ──────────────────────────── */
+  .anatomy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    perspective: 60rem;
+  }
+
+  .anatomyLayer {
+    display: grid;
+    grid-template-columns: minmax(6rem, 14rem) 1fr;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .anatomyPlane {
+    display: block;
+    block-size: 2.75rem;
+    border: 1px solid var(--color-line-strong);
+    background: color-mix(
+      in srgb,
+      var(--color-accent) calc(6% + var(--layer-i) * 3%),
+      var(--color-surface)
+    );
+    transform: rotateX(58deg) rotateZ(-8deg);
+  }
+
+  .anatomyLabel {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding-block: var(--space-2);
+    border-block-end: var(--rule);
+  }
+
+  .sectionTitle {
+    margin-block: var(--space-4) var(--space-5);
+    max-inline-size: 24ch;
+  }
+
+  .block {
+    margin-block-start: var(--space-6);
+  }
+
+  .blockLarge {
+    margin-block-start: var(--space-7);
+  }
+
+  /* ── Connections ────────────────────────────────────────────────── */
+  .connections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+}

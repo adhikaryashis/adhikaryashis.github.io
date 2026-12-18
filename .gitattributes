@@ -1,0 +1,40 @@
+# Normalise text to LF in the repository
+* text=auto eol=lf
+
+# Windows scripts keep CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# ---------------------------------------------------------------------------
+# Git LFS — SOURCE material only (never needed by the public build/CI).
+# Budget guarded by `npm run lfs:budget` (free quota: 10 GiB storage).
+# ---------------------------------------------------------------------------
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+assets/source/** filter=lfs diff=lfs merge=lfs -text
+assets/renders/** filter=lfs diff=lfs merge=lfs -text
+apps/web/content-media/** filter=lfs diff=lfs merge=lfs -text
+
+# Text metadata inside LFS-tracked folders stays in normal git
+assets/source/**/*.json -filter -diff -merge text
+assets/source/**/*.md -filter -diff -merge text
+assets/renders/**/*.json -filter -diff -merge text
+apps/web/content-media/**/*.json -filter -diff -merge text
+apps/web/content-media/**/*.md -filter -diff -merge text
+
+# Published, optimized web assets are committed normally (CI never pulls LFS)
+apps/web/public/**/*.hdr -filter -diff -merge binary
+apps/web/public/**/*.exr -filter -diff -merge binary
+
+# Binary types (normal git)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.glb binary
+*.ktx2 binary
+*.woff2 binary
+*.ico binary

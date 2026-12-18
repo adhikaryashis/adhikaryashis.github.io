@@ -1,0 +1,62 @@
+@layer components {
+  .layout {
+    display: grid;
+    gap: var(--space-9);
+  }
+
+  @media (width >= 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      column-gap: calc(var(--grid-gutter) * 3);
+    }
+
+    .aside {
+      position: sticky;
+      inset-block-start: calc(var(--header-height) + var(--space-5));
+      align-self: start;
+    }
+  }
+
+  .aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .aside a {
+    color: var(--color-ink);
+    text-underline-offset: 0.2em;
+  }
+
+  .placeholder {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-ink-subtle);
+  }
+
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block-start: var(--space-5);
+    border-block-start: var(--rule);
+  }
+
+  .next ol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding-inline-start: var(--space-5);
+    color: var(--color-ink-muted);
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "assetId": "dining-gallery",
+  "version": "1.0.0",
+  "kind": "gallery",
+  "state": "validated",
+  "source": {
+    "blendFile": "assets/blender/studio.blend",
+    "scene": "SCN_dining-gallery",
+    "definition": "assets/environments/dining-gallery/environment.json"
+  },
+  "exported": {
+    "path": "assets/exports/dining-gallery/1.0.0/dining-gallery.glb",
+    "sha256": "942d2058ca92651c9d99b99b2c94f6ceace47a371be27b5782e87774c4528f56",
+    "bytes": 54980392
+  },
+  "optimized": {
+    "high": {
+      "path": "assets/optimized/dining-gallery/1.0.0/high.glb",
+      "sha256": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e",
+      "bytes": 15898532
+    },
+    "mobile": {
+      "path": "assets/optimized/dining-gallery/1.0.0/mobile.glb",
+      "sha256": "dcea88ba6d23e89a779f381d4ebd6d30151f8351bfcb7fcdc39c2dc5d64c8468",
+      "bytes": 6003772
+    },
+    "light": {
+      "path": "assets/optimized/dining-gallery/1.0.0/light.glb",
+      "sha256": "d4f8711e1ea8575b702dd579ebd1c53a7f5c64dc8be36d2b70c8df5afdbf92fa",
+      "bytes": 2833916
+    },
+    "ultra": {
+      "path": "assets/optimized/dining-gallery/1.0.0/ultra.glb",
+      "sha256": "2c502c174528553703bebc2a0116100209de66b13d720385726646a7e1fe70e9",
+      "bytes": 36909508
+    },
+    "ktx2": true,
+    "geometryCompression": "meshopt"
+  },
+  "posters": [
+    {
+      "presetId": "afternoon",
+      "file": {
+        "path": "assets/renders/dining-gallery/1.0.0/afternoon.jpg",
+        "sha256": "7e20474bd5444252a723655ad07583dc214ab6069f0f3c0de82db89bdd00abe1",
+        "bytes": 187337
+      }
+    },
+    {
+      "presetId": "evening",
+      "file": {
+        "path": "assets/renders/dining-gallery/1.0.0/evening.jpg",
+        "sha256": "19fa750e73ec9daa87bb7d72479ab9b7172dd62a22bd8b8a88370bf53ff0a325",
+        "bytes": 214096
+      }
+    },
+    {
+      "presetId": "golden-hour",
+      "file": {
+        "path": "assets/renders/dining-gallery/1.0.0/golden-hour.jpg",
+        "sha256": "4ae0a17d817cb27011efbee2ac788ecc79b904a929d1a0cca062ee142038cab7",
+        "bytes": 204598
+      }
+    },
+    {
+      "presetId": "morning",
+      "file": {
+        "path": "assets/renders/dining-gallery/1.0.0/morning.jpg",
+        "sha256": "451bad3717782f17a3921638d30ee2b98fbe17752a338152296f49f828867277",
+        "bytes": 187278
+      }
+    },
+    {
+      "presetId": "night",
+      "file": {
+        "path": "assets/renders/dining-gallery/1.0.0/night.jpg",
+        "sha256": "87dfcf380e155883fe08f0159aeb2807b17ef48b489769a95a036bb9d4dbd56c",
+        "bytes": 241592
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "errors": 0,
+    "warnings": 0,
+    "report": "assets/reports/dining-gallery/1.0.0/validation.json",
+    "at": "2026-12-18T11:05:43.017Z",
+    "checksum": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e"
+  },
+  "approvals": {
+    "technical": {
+      "status": "pending",
+      "reviewer": null,
+      "at": null,
+      "notes": "",
+      "checksum": null
+    },
+    "visual": {
+      "status": "pending",
+      "reviewer": null,
+      "at": null,
+      "notes": "",
+      "checksum": null
+    }
+  },
+  "published": null,
+  "history": [
+    {
+      "at": "2026-12-18T10:41:50.657Z",
+      "actor": "automation",
+      "event": "export",
+      "from": "source",
+      "to": "exported",
+      "notes": "",
+      "checksum": "942d2058ca92651c9d99b99b2c94f6ceace47a371be27b5782e87774c4528f56"
+    },
+    {
+      "at": "2026-12-18T10:46:40.985Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "exported",
+      "to": "optimized",
+      "notes": "tiers light 5593284 B · mobile 6003772 B · high 15898532 B · ultra 36909508 B",
+      "checksum": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e"
+    },
+    {
+      "at": "2026-12-18T10:57:42.088Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "optimized",
+      "to": "optimized",
+      "notes": "tiers light 2833916 B · mobile 6003772 B · high 15898532 B · ultra 36909508 B",
+      "checksum": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e"
+    },
+    {
+      "at": "2026-12-18T11:04:42.383Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "optimized",
+      "to": "needs-changes",
+      "notes": "",
+      "checksum": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e"
+    },
+    {
+      "at": "2026-12-18T11:05:43.017Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "needs-changes",
+      "to": "validated",
+      "notes": "",
+      "checksum": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e"
+    }
+  ]
+}

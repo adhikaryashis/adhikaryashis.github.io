@@ -1,0 +1,174 @@
+# Quality gate for the public site and the shared packages.
+#
+# Runs on pull requests and on pushes to branches other than main. Pushes to
+# main run this same workflow through deploy-pages.yml (workflow_call), so the
+# gate runs exactly once before every deployment.
+#
+# No secrets are used. Checkouts never pull Git LFS content (lfs: false).
+name: CI · web
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-web-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  static-checks:
+    name: Format, lint, types, docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run docs:check
+      - name: Brand placeholders (warning only)
+        run: npm run brand:check
+      - name: Unused files, exports and dependencies (advisory)
+        # Advisory while the motion system, gallery viewer and Asset Lab are
+        # still being wired in; findings show as a failed, non-blocking step.
+        continue-on-error: true
+        run: npm run knip
+
+  unit:
+    name: Unit and integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:coverage
+      - name: Upload coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  python:
+    name: Blender helpers (ruff, pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: automation/blender/uv.lock
+      - run: npm run lint:py
+      # Blender is not installed on the runner: bpy-dependent tests report as skipped.
+      - run: npm run test:py -- -ra
+
+  build-system:
+    name: Static build, output and system tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build (root base path)
+        run: npm run build
+      - name: Build (/interior-design-website subpath)
+        run: npm run build:subpath
+      - run: npm run test:output
+      - name: Web budgets and third-party audit
+        run: |
+          npm run audit:web -- apps/web/out
+          npm run audit:web -- apps/web/out-subpath
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:system
+      - name: Upload Playwright report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-system
+          path: playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  e2e:
+    name: End-to-end, accessibility, visual
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build (E2E brand fixture)
+        run: npm run build:e2e
+      - run: npx playwright install --with-deps
+      - run: npm run test:e2e
+      - run: npm run test:a11y
+      - name: Visual regression (pinned Playwright container)
+        # Baselines are reviewed and committed by a person; until the first set
+        # exists there is nothing to compare against.
+        if: ${{ hashFiles('tests/visual/__screenshots__/**') != '' }}
+        run: npm run test:visual:docker
+      - name: Upload Playwright report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-e2e
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore

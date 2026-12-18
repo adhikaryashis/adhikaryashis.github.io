@@ -1,0 +1,51 @@
+# Weekly, grouped dependency updates. Dependabot is free on GitHub.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm-development:
+        dependency-type: development
+        update-types: [minor, patch]
+      npm-production:
+        dependency-type: production
+        update-types: [minor, patch]
+    ignore:
+      # Pins that matter (AGENTS.md §6): check peers before moving these.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']
+      - dependency-name: eslint
+        versions: ['>=10.0.0']
+      - dependency-name: '@eslint/js'
+        versions: ['>=10.0.0']
+      # React Three Fiber requires React < 19.4.
+      - dependency-name: react
+        versions: ['>=19.4.0']
+      - dependency-name: react-dom
+        versions: ['>=19.4.0']
+      - dependency-name: '@types/react'
+        versions: ['>=19.4.0']
+      - dependency-name: '@types/react-dom'
+        versions: ['>=19.4.0']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns: ['*']
+
+  - package-ecosystem: uv
+    directory: /automation/blender
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      python-dev-tools:
+        patterns: ['*']

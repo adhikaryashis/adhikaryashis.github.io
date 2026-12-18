@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "environments": [
+    {
+      "id": "living-pavilion",
+      "version": "1.0.0",
+      "kind": "gallery",
+      "title": "Living Pavilion",
+      "summary": "A double-aspect living room opening onto a planted courtyard: travertine underfoot, lime-plaster walls, walnut joinery and low, deep seating.",
+      "disclosure": "Sample concept environment produced procedurally for demonstration. Not a completed client project.",
+      "category": "residential",
+      "files": {
+        "high": {
+          "url": "/environments/living-pavilion/1.0.0/high.glb",
+          "bytes": 6088
+        },
+        "mobile": {
+          "url": "/environments/living-pavilion/1.0.0/mobile.glb",
+          "bytes": 6088
+        }
+      },
+      "dimensions": {
+        "width": 9,
+        "depth": 7,
+        "height": 3.4
+      },
+      "layers": [
+        {
+          "id": "floor",
+          "label": "Floor",
+          "explodeOffset": [0, -1.4, 0],
+          "order": 0
+        },
+        {
+          "id": "structure",
+          "label": "Structure & glazing",
+          "explodeOffset": [0, -0.4, 0],
+          "order": 1
+        },
+        {
+          "id": "walls",
+          "label": "Wall finishes",
+          "explodeOffset": [0, 0, 0],
+          "order": 2
+        },
+        {
+          "id": "furniture",
+          "label": "Furniture",
+          "explodeOffset": [0, 0.9, 0],
+          "order": 3
+        },
+        {
+          "id": "decor",
+          "label": "Decorative objects",
+          "explodeOffset": [0, 1.7, 0],
+          "order": 4
+        },
+        {
+          "id": "lighting",
+          "label": "Lighting",
+          "explodeOffset": [0, 2.8, 0],
+          "order": 5
+        },
+        {
+          "id": "ceiling",
+          "label": "Ceiling",
+          "explodeOffset": [0, 3.8, 0],
+          "order": 6
+        }
+      ],
+      "materialSlots": [
+        {
+          "id": "floor",
+          "label": "Floor",
+          "options": ["travertine", "natural-oak", "microcement"],
+          "default": "travertine"
+        },
+        {
+          "id": "walls",
+          "label": "Walls",
+          "options": ["lime-plaster", "microcement"],
+          "default": "lime-plaster"
+        },
+        {
+          "id": "joinery",
+          "label": "Joinery",
+          "options": ["walnut", "natural-oak"],
+          "default": "walnut"
+        },
+        {
+          "id": "upholstery",
+          "label": "Upholstery",
+          "options": ["boucle", "linen"],
+          "default": "boucle"
+        },
+        {
+          "id": "metal",
+          "label": "Metal details",
+          "options": ["brushed-brass", "bronze"],
+          "default": "brushed-brass"
+        },
+        {
+          "id": "stone",
+          "label": "Stone pieces",
+          "options": ["travertine", "carrara-marble", "nero-marquina"],
+          "default": "carrara-marble"
+        }
+      ],
+      "lighting": {
+        "presets": ["morning", "afternoon", "golden-hour", "evening", "night"],
+        "default": "afternoon",
+        "assets": []
+      },
+      "viewpoints": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "position": [3.2, 1.6, 3],
+          "target": [-0.6, 0.9, -1.4],
+          "focalLengthMm": 24
+        },
+        {
+          "id": "courtyard",
+          "label": "Towards the courtyard",
+          "position": [0.2, 1.5, 2.6],
+          "target": [0, 1.3, -5],
+          "focalLengthMm": 28
+        },
+        {
+          "id": "seating",
+          "label": "Seating group",
+          "position": [-2.9, 1.25, 2.1],
+          "target": [0.3, 0.55, -0.9],
+          "focalLengthMm": 32
+        },
+        {
+          "id": "joinery",
+          "label": "Walnut joinery",
+          "position": [1.8, 1.4, 0.4],
+          "target": [-4.5, 1, -0.2],
+          "focalLengthMm": 30
+        }
+      ],
+      "defaultViewpoint": "overview",
+      "orbit": {
+        "target": [0, 0.9, -0.6],
+        "minDistance": 1.2,
+        "maxDistance": 5.6,
+        "minPolarDeg": 35,
+        "maxPolarDeg": 92,
+        "bounds": {
+          "min": [-4.2, 0.5, -3.2],
+          "max": [4.2, 3, 3.2]
+        }
+      },
+      "hotspots": [
+        {
+          "id": "sofa",
+          "title": "Low modular sofa",
+          "description": "A deep, low seat upholstered in wool bouclé, scaled to keep sightlines to the courtyard open.",
+          "position": [-0.4, 0.75, -0.2],
+          "materialSlot": "upholstery",
+          "viewpoint": "seating"
+        },
+        {
+          "id": "floor",
+          "title": "Travertine floor",
+          "description": "Large-format honed travertine laid in a running bond, continuing visually into the courtyard.",
+          "position": [1.6, 0.05, 1.2],
+          "materialSlot": "floor"
+        },
+        {
+          "id": "credenza",
+          "title": "Walnut credenza",
+          "description": "A full-width built-in credenza with flush push-to-open doors conceals media and storage.",
+          "position": [-4, 0.9, -0.2],
+          "materialSlot": "joinery",
+          "viewpoint": "joinery"
+        },
+        {
+          "id": "coffee-table",
+          "title": "Monolithic coffee table",
+          "description": "A solid stone block with softened arrises — a quiet anchor for the seating group.",
+          "position": [-0.4, 0.45, 1],
+          "materialSlot": "stone"
+        },
+        {
+          "id": "floor-lamp",
+          "title": "Brass reading lamp",
+          "description": "A slender brushed-brass floor lamp providing warm, low task light in the evening.",
+          "position": [1.6, 1.55, -1.6],
+          "materialSlot": "metal"
+        },
+        {
+          "id": "glazing",
+          "title": "Courtyard glazing",
+          "description": "Full-height glazing with slim bronze-finish frames brings daylight deep into the plan.",
+          "position": [0, 1.9, -3.45],
+          "viewpoint": "courtyard"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "authored",
+          "label": "Authored scheme",
+          "description": "Travertine, lime plaster and walnut with bouclé upholstery.",
+          "hide": [],
+          "show": [],
+          "materials": {}
+        },
+        {
+          "id": "warm-minimal",
+          "label": "Warm minimal",
+          "description": "Oak floor and joinery with linen upholstery for a lighter, softer room.",
+          "hide": [],
+          "show": [],
+          "materials": {
+            "floor": "natural-oak",
+            "joinery": "natural-oak",
+            "upholstery": "linen",
+            "metal": "bronze"
+          }
+        },
+        {
+          "id": "gallery-mineral",
+          "label": "Gallery mineral",
+          "description": "Seamless microcement surfaces and a black marble table for a gallery-like calm.",
+          "hide": [],
+          "show": [],
+          "materials": {
+            "floor": "microcement",
+            "walls": "microcement",
+            "stone": "nero-marquina"
+          }
+        }
+      ],
+      "connections": [
+        {
+          "target": "dining-gallery",
+          "label": "Continue to the dining gallery",
+          "path": [
+            [2.6, 1.6, 2.2],
+            [3.9, 1.55, 1.2],
+            [4.9, 1.55, 1.1]
+          ],
+          "arrival": {
+            "position": [-3, 1.55, 1.1],
+            "target": [0.4, 1, -0.2]
+          }
+        }
+      ]
+    }
+  ]
+}

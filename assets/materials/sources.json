@@ -1,0 +1,158 @@
+{
+  "$comment": "Texture sources for the material library. Every source must be CC0; `npm run asset:source` downloads, verifies and packs them into assets/source/textures/<material>/ (baseColor.jpg, normal.png, orm.png) and records provenance in assets/source/LICENSES.json. Metals reuse a brushed-metal map for normal/roughness; their colour comes from PBR parameters. HDRIs (Poly Haven, CC0) are stored at assets/source/hdri/<preset>/{2k,1k}.hdr — 2k for Cycles posters, 1k for runtime image-based lighting. Fixed (non-library) textured materials: olive-bark, leaf-card (alpha-masked baseColor.png) and honey-onyx. Models (Poly Haven, CC0) are stored unmodified as glTF in assets/source/models/<key>/ and mapped to layout kinds in automation/blender/studio_bpy/sourced.py.",
+  "resolution": "2k",
+  "sources": [
+    {
+      "material": "travertine",
+      "provider": "ambientcg",
+      "assetId": "Travertine009"
+    },
+    {
+      "material": "carrara-marble",
+      "provider": "polyhaven",
+      "assetId": "marble_01"
+    },
+    {
+      "material": "nero-marquina",
+      "provider": "ambientcg",
+      "assetId": "Marble016"
+    },
+    {
+      "material": "natural-oak",
+      "provider": "polyhaven",
+      "assetId": "oak_veneer_01"
+    },
+    {
+      "material": "walnut",
+      "provider": "polyhaven",
+      "assetId": "american_walnut_veneer"
+    },
+    {
+      "material": "microcement",
+      "provider": "polyhaven",
+      "assetId": "plaster_grey_04"
+    },
+    {
+      "material": "lime-plaster",
+      "provider": "polyhaven",
+      "assetId": "white_plaster_02"
+    },
+    {
+      "material": "boucle",
+      "provider": "polyhaven",
+      "assetId": "wool_boucle"
+    },
+    {
+      "material": "linen",
+      "provider": "polyhaven",
+      "assetId": "rough_linen"
+    },
+    {
+      "material": "brushed-brass",
+      "provider": "ambientcg",
+      "assetId": "Metal009",
+      "maps": ["normal", "orm"],
+      "metalness": 1
+    },
+    {
+      "material": "bronze",
+      "provider": "ambientcg",
+      "assetId": "Metal009",
+      "maps": ["normal", "orm"],
+      "metalness": 1
+    },
+    {
+      "material": "olive-bark",
+      "provider": "polyhaven",
+      "assetId": "bark_brown_02"
+    },
+    {
+      "material": "leaf-card",
+      "provider": "ambientcg",
+      "assetId": "LeafSet022",
+      "alpha": true
+    },
+    {
+      "material": "honey-onyx",
+      "provider": "ambientcg",
+      "assetId": "Onyx007"
+    }
+  ],
+  "hdris": [
+    {
+      "preset": "morning",
+      "provider": "polyhaven",
+      "assetId": "spruit_sunrise"
+    },
+    {
+      "preset": "afternoon",
+      "provider": "polyhaven",
+      "assetId": "kloofendal_48d_partly_cloudy_puresky"
+    },
+    {
+      "preset": "golden-hour",
+      "provider": "polyhaven",
+      "assetId": "rooitou_park"
+    },
+    {
+      "preset": "evening",
+      "provider": "polyhaven",
+      "assetId": "belfast_sunset_puresky"
+    },
+    {
+      "preset": "night",
+      "provider": "polyhaven",
+      "assetId": "satara_night_no_lamps"
+    }
+  ],
+  "models": [
+    {
+      "key": "armchair",
+      "provider": "polyhaven",
+      "assetId": "modern_arm_chair_01",
+      "resolution": "2k"
+    },
+    {
+      "key": "dining-chair",
+      "provider": "polyhaven",
+      "assetId": "dining_chair_02",
+      "resolution": "2k"
+    },
+    {
+      "key": "bar-stool",
+      "provider": "polyhaven",
+      "assetId": "bar_chair_round_01",
+      "resolution": "1k"
+    },
+    {
+      "key": "bistro-table",
+      "provider": "polyhaven",
+      "assetId": "round_wooden_table_02",
+      "resolution": "1k"
+    },
+    {
+      "key": "vase",
+      "provider": "polyhaven",
+      "assetId": "ceramic_vase_01",
+      "resolution": "1k"
+    },
+    {
+      "key": "bowl",
+      "provider": "polyhaven",
+      "assetId": "wooden_bowl_01",
+      "resolution": "1k"
+    },
+    {
+      "key": "books",
+      "provider": "polyhaven",
+      "assetId": "book_encyclopedia_set_01",
+      "resolution": "1k"
+    },
+    {
+      "key": "potted-plant",
+      "provider": "polyhaven",
+      "assetId": "potted_plant_01",
+      "resolution": "2k"
+    }
+  ]
+}

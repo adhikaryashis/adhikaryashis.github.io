@@ -1,0 +1,47 @@
+{
+  "environments/living-pavilion/poster": {
+    "width": 1600,
+    "height": 900,
+    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAABQAwCdASoYAA0APu1orU6ppiSiMAgBMB2JZwDCgBWA/aknwAD9FHx5hHwBYRXxRLl8K4Mhq2cVb1cG1HbABruwPgyC6/yXpeNzWAAA",
+    "avif": [
+      {
+        "src": "/media/environments/living-pavilion/poster-8887460150-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/media/environments/living-pavilion/poster-8887460150-800.avif",
+        "width": 800
+      },
+      {
+        "src": "/media/environments/living-pavilion/poster-8887460150-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/media/environments/living-pavilion/poster-8887460150-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "/media/environments/living-pavilion/poster-8887460150-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/environments/living-pavilion/poster-8887460150-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/environments/living-pavilion/poster-8887460150-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/media/environments/living-pavilion/poster-8887460150-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": {
+      "src": "/media/environments/living-pavilion/poster-8887460150-1600.jpg",
+      "width": 1600
+    }
+  }
+}

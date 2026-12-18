@@ -1,0 +1,188 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@import url('../tokens/tokens.css');
+
+/* ── Reset ─────────────────────────────────────────────────────────────── */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    hanging-punctuation: first last;
+    scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  }
+
+  body {
+    min-height: 100svh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizelegibility;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ul[role='list'],
+  ol[role='list'] {
+    list-style: none;
+    padding: 0;
+  }
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 100%;
+    line-height: var(--leading-normal);
+    font-feature-settings: 'ss01', 'kern';
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='reduced']) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-size: var(--text-base);
+    background: var(--color-canvas);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: var(--hairline);
+    text-underline-offset: 0.22em;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink-inverse);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-control);
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--rule);
+  }
+
+  /* Visitor-selected reduced motion (footer toggle) mirrors the OS setting. */
+  html[data-motion='reduced'] *,
+  html[data-motion='reduced'] *::before,
+  html[data-motion='reduced'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────── */
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /*
+   * Content that animates in only when JS is running — never hidden without JS,
+   * never hidden with reduced motion, and revealed by a failsafe after 4 s even
+   * if the observer never runs.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js:not([data-motion='reduced']) [data-reveal] {
+      transition:
+        opacity var(--duration-slow) var(--ease-out),
+        translate var(--duration-slow) var(--ease-architectural);
+    }
+
+    html.js:not([data-motion='reduced']) [data-reveal]:not([data-revealed]) {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+
+    /* Failsafe only while the observer has not started (script failed or slow). */
+    html.js:not([data-motion='reduced'], [data-reveal-ready]) [data-reveal]:not([data-revealed]) {
+      animation: reveal-failsafe 1ms 4s forwards;
+    }
+  }
+
+  @keyframes reveal-failsafe {
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

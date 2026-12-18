@@ -1,0 +1,136 @@
+@layer components {
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    place-items: center;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  :global(html.is-loading) .loader,
+  :global(html.is-loaded) .loader {
+    display: grid;
+  }
+
+  :global(html.is-loading) .loader {
+    /* Failsafe: never trap the page if the loader script fails to run. */
+    animation: loader-failsafe 0.4s ease 5s forwards;
+  }
+
+  :global(html.is-loaded) .loader {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s var(--ease-out, ease),
+      visibility 0s linear 0.5s;
+  }
+
+  .inner {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    inline-size: min(18rem, 80vw);
+  }
+
+  .portal {
+    inline-size: clamp(5rem, 18vw, 7.5rem);
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .frame {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.25;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: loader-draw 1.6s var(--ease-out, ease) forwards;
+
+    &:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    &:nth-child(4) {
+      animation-delay: 0.45s;
+      stroke: var(--color-accent);
+    }
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .track {
+    position: relative;
+    inline-size: 100%;
+    block-size: 1px;
+    background: var(--color-line);
+    overflow: hidden;
+  }
+
+  .bar {
+    position: absolute;
+    inset: 0;
+    background: var(--color-accent);
+    transform: scaleX(var(--load, 0.04));
+    transform-origin: left center;
+    transition: transform 0.35s var(--ease-out, ease);
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    inline-size: 100%;
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-ink-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pct {
+    counter-reset: load-pct var(--load-pct, 0);
+
+    &::after {
+      content: counter(load-pct) '%';
+    }
+  }
+
+  :global(html[data-motion='reduced']) .frame {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frame {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+
+    .bar,
+    :global(html.is-loaded) .loader {
+      transition: none;
+    }
+  }
+
+  @keyframes loader-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes loader-failsafe {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}

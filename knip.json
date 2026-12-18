@@ -1,0 +1,44 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": [
+    "**/*.generated.ts",
+    "**/next-env.d.ts",
+    "tests/support/fixtures/generated/**",
+    "apps/*/public/**"
+  ],
+  "ignoreBinaries": ["uv"],
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    ".": {
+      "entry": [
+        "tests/**/*.{test,spec}.{ts,tsx}",
+        "tests/support/**/*.ts",
+        "{*.config.{ts,mjs,cjs},lighthouserc.cjs}"
+      ],
+      "project": ["tests/**/*.{ts,tsx}", "*.{ts,mjs,cjs}"],
+      "paths": {
+        "@/*": ["apps/web/src/*"],
+        "@brand-config": ["apps/web/src/brand/brand.config.ts"],
+        "@lab/*": ["apps/asset-lab/src/*"]
+      }
+    },
+    "apps/web": {
+      "entry": ["src/sw/sw.template.js"],
+      "project": ["src/**/*.{ts,tsx,js}", "scripts/**/*.ts"]
+    },
+    "packages/*": {
+      "project": ["src/**/*.{ts,tsx}"]
+    },
+    "automation": {
+      "entry": [
+        "src/**/run.ts",
+        "src/cli/*.ts",
+        "src/**/build-*.ts",
+        "src/**/inject-*.ts",
+        "src/**/copy-*.ts",
+        "src/**/flatten-*.ts"
+      ],
+      "project": ["src/**/*.ts"]
+    }
+  }
+}

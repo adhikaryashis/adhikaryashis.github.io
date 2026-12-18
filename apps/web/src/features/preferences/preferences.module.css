@@ -1,0 +1,118 @@
+@layer components {
+  .fieldset,
+  .fieldsetCompact {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .legend {
+    float: inline-start;
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-ink-subtle);
+    padding: 0;
+    margin-inline-end: var(--space-4);
+  }
+
+  .options {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+  }
+
+  .option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    padding-inline: var(--space-3);
+    justify-content: center;
+    color: var(--color-ink-subtle);
+    cursor: pointer;
+    transition:
+      color var(--duration-quick) var(--ease-out),
+      background-color var(--duration-quick) var(--ease-out);
+  }
+
+  .option + .option {
+    border-inline-start: 1px solid var(--color-line);
+  }
+
+  .option:hover {
+    color: var(--color-ink);
+  }
+
+  .option:has(.radio:checked) {
+    color: var(--color-ink);
+    background: var(--color-accent-wash);
+  }
+
+  .option:has(.radio:focus-visible) {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .radio {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .optionLabel {
+    font-size: var(--text-sm);
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    cursor: pointer;
+  }
+
+  .toggleTrack {
+    position: relative;
+    width: 2.5rem;
+    height: 1.25rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 1rem;
+    transition: background-color var(--duration-quick) var(--ease-out);
+  }
+
+  .toggleThumb {
+    position: absolute;
+    inset-block: 2px;
+    inset-inline-start: 2px;
+    width: calc(1.25rem - 6px);
+    border-radius: 50%;
+    background: var(--color-ink-subtle);
+    transition: transform var(--duration-quick) var(--ease-architectural);
+  }
+
+  .toggle[aria-checked='true'] .toggleTrack {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .toggle[aria-checked='true'] .toggleThumb {
+    background: var(--color-ink-inverse);
+    transform: translateX(1.25rem);
+  }
+}

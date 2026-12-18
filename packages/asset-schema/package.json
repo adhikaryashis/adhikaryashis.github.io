@@ -1,0 +1,19 @@
+{
+  "name": "@studio/asset-schema",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Typed contracts (zod) for environments, asset records, lifecycle, published manifests, budgets and quality reports.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./lighting-ids": "./src/lighting-ids.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

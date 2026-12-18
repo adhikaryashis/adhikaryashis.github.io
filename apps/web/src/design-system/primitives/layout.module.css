@@ -1,0 +1,50 @@
+@layer layout {
+  .container {
+    width: 100%;
+    max-width: calc(var(--page-max) + 2 * var(--page-margin));
+    margin-inline: auto;
+    padding-inline: var(--page-margin);
+  }
+
+  .containerBleed {
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+
+  .section {
+    position: relative;
+    padding-block: var(--space-section);
+  }
+
+  .sectionTight {
+    padding-block: var(--space-section-tight);
+  }
+
+  .sectionFlush {
+    padding-block: 0;
+  }
+
+  .sectionRule {
+    border-top: var(--rule);
+  }
+
+  .sunken {
+    background: var(--color-surface-sunken);
+  }
+
+  .surface {
+    background: var(--color-surface);
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--space-5));
+  }
+}

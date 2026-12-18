@@ -1,0 +1,78 @@
+@layer components {
+  .drawing {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    color: var(--color-ink);
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+
+  .withGrid {
+    background-image:
+      linear-gradient(var(--color-construction) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-construction) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    background-position: -1px -1px;
+  }
+
+  .heavy {
+    stroke: currentcolor;
+    stroke-width: 2;
+  }
+
+  .medium {
+    stroke: currentcolor;
+    stroke-width: 1.25;
+  }
+
+  .light {
+    stroke: var(--color-ink-subtle);
+    stroke-width: 0.75;
+  }
+
+  .accent {
+    stroke: var(--color-accent);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 4;
+  }
+
+  /*
+   * Draw-in on reveal. Paths use pathLength=1, so dasharray 1 / offset 1 hides
+   * them until RevealObserver sets [data-drawn]. Never applies without JS
+   * (html.js), with reduced motion (OS or site toggle), and a failsafe
+   * animation completes the drawing after 4 s if the observer never starts.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js:not([data-motion='reduced'])) .drawing path:not(.accent) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset var(--duration-cinematic) var(--ease-architectural);
+    }
+
+    :global(html.js:not([data-motion='reduced'])) .drawing:not([data-drawn]) path:not(.accent) {
+      stroke-dashoffset: 1;
+    }
+
+    /* Failsafe only while the observer has not started (script failed or slow). */
+    :global(html.js:not([data-motion='reduced'], [data-reveal-ready]))
+      .drawing:not([data-drawn])
+      path:not(.accent) {
+      animation: drawFailsafe 1ms 4s forwards;
+    }
+
+    :global(html.js:not([data-motion='reduced'])) .drawing path.medium {
+      transition-delay: 200ms;
+    }
+
+    :global(html.js:not([data-motion='reduced'])) .drawing path.light {
+      transition-delay: 400ms;
+    }
+  }
+
+  @keyframes drawFailsafe {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

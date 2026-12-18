@@ -1,0 +1,111 @@
+{
+  "id": "hero-portal",
+  "kind": "hero",
+  "version": "1.0.0",
+  "title": "Architectural Portal",
+  "summary": "A monumental sequence of nested travertine apertures receding towards a sunlit courtyard — the homepage's opening scene.",
+  "disclosure": "Concept architecture produced procedurally for the website's opening sequence.",
+  "category": "architectural",
+  "blender": {
+    "scene": "SCN_hero-portal"
+  },
+  "dimensions": {
+    "width": 7,
+    "depth": 44,
+    "height": 9
+  },
+  "layers": [
+    {
+      "id": "floor",
+      "label": "Floor",
+      "explodeOffset": [0, -2, 0],
+      "order": 0
+    },
+    {
+      "id": "structure",
+      "label": "Portal frames",
+      "explodeOffset": [0, 0, 0],
+      "order": 1
+    },
+    {
+      "id": "walls",
+      "label": "Walls",
+      "explodeOffset": [0, 0, 0],
+      "order": 2
+    },
+    {
+      "id": "decor",
+      "label": "Courtyard",
+      "explodeOffset": [0, 0, 0],
+      "order": 3
+    },
+    {
+      "id": "ceiling",
+      "label": "Ceiling",
+      "explodeOffset": [0, 3, 0],
+      "order": 4
+    }
+  ],
+  "materialSlots": [
+    {
+      "id": "stone",
+      "label": "Portal stone",
+      "options": ["travertine", "carrara-marble", "microcement"],
+      "default": "travertine"
+    },
+    {
+      "id": "floor",
+      "label": "Floor",
+      "options": ["travertine", "nero-marquina", "microcement"],
+      "default": "travertine"
+    }
+  ],
+  "lighting": {
+    "presets": ["morning", "afternoon", "golden-hour", "evening", "night"],
+    "default": "golden-hour"
+  },
+  "viewpoints": [
+    {
+      "id": "portal-start",
+      "label": "Threshold",
+      "position": [0, 1.7, 6],
+      "target": [0, 2.4, -30],
+      "focalLengthMm": 28
+    },
+    {
+      "id": "portal-mid",
+      "label": "Within the sequence",
+      "position": [0, 1.7, -9.5],
+      "target": [0, 2.2, -32],
+      "focalLengthMm": 28
+    },
+    {
+      "id": "portal-end",
+      "label": "Courtyard",
+      "position": [0, 1.7, -26],
+      "target": [0, 2, -40],
+      "focalLengthMm": 32
+    }
+  ],
+  "defaultViewpoint": "portal-start",
+  "orbit": {
+    "target": [0, 2.2, -12],
+    "minDistance": 2,
+    "maxDistance": 20,
+    "minPolarDeg": 60,
+    "maxPolarDeg": 95,
+    "bounds": {
+      "min": [-3, 0.8, -38],
+      "max": [3, 7.5, 7]
+    }
+  },
+  "hotspots": [],
+  "alternatives": [],
+  "connections": [],
+  "designBrief": {
+    "signature": "Travertine colonnade at photoreal fidelity",
+    "description": "Ten nested travertine portals step down a long processional axis under slotted roof slabs, ending in a walled courtyard with a reflecting pool and a single olive tree whose branches and leaves are modelled individually.",
+    "elements": ["portal-01", "olive-tree", "pool"],
+    "originality": "An original composition for this sample; not a reproduction of any known building."
+  }
+}

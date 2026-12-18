@@ -1,0 +1,717 @@
+{
+  "reportSchemaVersion": 1,
+  "generatedAt": "2026-12-16T11:18:41.489Z",
+  "generator": "studio-automation asset:report",
+  "asset": {
+    "id": "living-pavilion",
+    "version": "1.0.0",
+    "tier": "high",
+    "file": "assets/optimized/living-pavilion/1.0.0/high.glb",
+    "sha256": "d9b68adfdf17eb0eb2af52a79a7e6504a672a0215ee7fe5fb561e11d0bb0c3a3",
+    "bytes": 7195136
+  },
+  "validation": {
+    "status": "passed",
+    "issues": [
+      {
+        "severity": "info",
+        "code": "KHRONOS_KNOWN",
+        "message": "VALUE_NOT_IN_LIST: Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png'). (×17)"
+      },
+      {
+        "severity": "info",
+        "code": "KHRONOS_KNOWN",
+        "message": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations. (×26)"
+      },
+      {
+        "severity": "info",
+        "code": "KHRONOS_KNOWN",
+        "message": "IMAGE_UNRECOGNIZED_FORMAT: Image format not recognized. (×17)"
+      }
+    ],
+    "khronos": {
+      "errors": 0,
+      "warnings": 60,
+      "infos": 39,
+      "hints": 0
+    }
+  },
+  "geometry": {
+    "scenes": 1,
+    "nodes": 54,
+    "meshes": 30,
+    "primitives": 40,
+    "vertices": 8243,
+    "triangles": 8076,
+    "instancedNodes": 2,
+    "drawCallsEstimate": 40,
+    "hierarchyDepth": 2,
+    "bounds": {
+      "min": [
+        -5.5,
+        -0.508011,
+        -10.349724
+      ],
+      "max": [
+        5.5,
+        4.604432,
+        3.750336
+      ],
+      "size": [
+        11,
+        5.112443,
+        14.10006
+      ]
+    },
+    "layers": {
+      "ceiling": {
+        "nodes": 1,
+        "triangles": 12
+      },
+      "decor": {
+        "nodes": 13,
+        "triangles": 2880
+      },
+      "floor": {
+        "nodes": 1,
+        "triangles": 12
+      },
+      "furniture": {
+        "nodes": 6,
+        "triangles": 3656
+      },
+      "lighting": {
+        "nodes": 9,
+        "triangles": 1180
+      },
+      "structure": {
+        "nodes": 2,
+        "triangles": 204
+      },
+      "walls": {
+        "nodes": 4,
+        "triangles": 132
+      }
+    },
+    "cameras": [
+      "CAM_courtyard",
+      "CAM_joinery",
+      "CAM_overview",
+      "CAM_seating"
+    ],
+    "lights": [
+      "LGT_downlight_downlight-1",
+      "LGT_downlight_downlight-2",
+      "LGT_downlight_downlight-3",
+      "LGT_downlight_downlight-4",
+      "LGT_lamp_floor-lamp",
+      "LGT_pendant_pendant"
+    ],
+    "hotspots": [
+      "HOT_coffee-table",
+      "HOT_credenza",
+      "HOT_floor",
+      "HOT_floor-lamp",
+      "HOT_glazing",
+      "HOT_sofa"
+    ],
+    "doors": [
+      "DOOR_dining-gallery"
+    ]
+  },
+  "materials": {
+    "count": 13,
+    "items": [
+      {
+        "name": "MAT_walls__lime-plaster",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.9046611785888672,
+          0.8631572127342224,
+          0.7991027235984802,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "baseColor:baseColor",
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
+        "missingTextures": [],
+        "extensions": [],
+        "slot": "walls",
+        "variant": "lime-plaster",
+        "usedByPrimitives": 7
+      },
+      {
+        "name": "MAT_art__canvas",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.48514994978904724,
+          0.3762621283531189,
+          0.2541520893573761,
+          1
+        ],
+        "roughness": 0.8999999761581421,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [],
+        "slot": "art",
+        "variant": "canvas",
+        "usedByPrimitives": 2
+      },
+      {
+        "name": "MAT_joinery__walnut",
+        "model": "metallic-roughness",
+        "baseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "baseColor:baseColor",
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ],
+        "slot": "joinery",
+        "variant": "walnut",
+        "usedByPrimitives": 5
+      },
+      {
+        "name": "MAT_ceramic__stoneware",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.6938717365264893,
+          0.6444796919822693,
+          0.5583403706550598,
+          1
+        ],
+        "roughness": 0.44999998807907104,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ],
+        "slot": "ceramic",
+        "variant": "stoneware",
+        "usedByPrimitives": 3
+      },
+      {
+        "name": "MAT_paving__travertine",
+        "model": "metallic-roughness",
+        "baseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "baseColor:baseColor",
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
+        "missingTextures": [],
+        "extensions": [],
+        "slot": "paving",
+        "variant": "travertine",
+        "usedByPrimitives": 4
+      },
+      {
+        "name": "MAT_planting__foliage",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.07818742096424103,
+          0.11443537473678589,
+          0.0423114113509655,
+          1
+        ],
+        "roughness": 0.6499999761581421,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_sheen"
+        ],
+        "slot": "planting",
+        "variant": "foliage",
+        "usedByPrimitives": 3
+      },
+      {
+        "name": "MAT_bark__olive",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.14702726900577545,
+          0.109461709856987,
+          0.07227185368537903,
+          1
+        ],
+        "roughness": 0.8500000238418579,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [],
+        "slot": "bark",
+        "variant": "olive",
+        "usedByPrimitives": 1
+      },
+      {
+        "name": "MAT_soil__earth",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.06847816705703735,
+          0.04666508734226227,
+          0.03071344457566738,
+          1
+        ],
+        "roughness": 0.949999988079071,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [],
+        "slot": "soil",
+        "variant": "earth",
+        "usedByPrimitives": 1
+      },
+      {
+        "name": "MAT_upholstery__boucle",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.8879231214523315,
+          0.838798999786377,
+          0.7605245113372803,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "baseColor:baseColor",
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_sheen"
+        ],
+        "slot": "upholstery",
+        "variant": "boucle",
+        "usedByPrimitives": 4
+      },
+      {
+        "name": "MAT_stone__carrara-marble",
+        "model": "metallic-roughness",
+        "baseColor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "baseColor:baseColor",
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_clearcoat"
+        ],
+        "slot": "stone",
+        "variant": "carrara-marble",
+        "usedByPrimitives": 1
+      },
+      {
+        "name": "MAT_metal__brushed-brass",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.672443151473999,
+          0.4564110338687897,
+          0.1946178376674652,
+          1
+        ],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_anisotropy"
+        ],
+        "slot": "metal",
+        "variant": "brushed-brass",
+        "usedByPrimitives": 5
+      },
+      {
+        "name": "MAT_light__warm",
+        "model": "metallic-roughness",
+        "baseColor": [
+          1,
+          0.9046611785888672,
+          0.7454041838645935,
+          1
+        ],
+        "roughness": 0.5,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_emissive_strength"
+        ],
+        "slot": "light",
+        "variant": "warm",
+        "usedByPrimitives": 3
+      },
+      {
+        "name": "MAT_glass__clear",
+        "model": "metallic-roughness",
+        "baseColor": [
+          0.9046611785888672,
+          0.9215818643569946,
+          0.9130986332893372,
+          1
+        ],
+        "roughness": 0.019999999552965164,
+        "metalness": 0,
+        "textures": [],
+        "missingTextures": [],
+        "extensions": [
+          "KHR_materials_transmission"
+        ],
+        "slot": "glass",
+        "variant": "clear",
+        "usedByPrimitives": 1
+      }
+    ],
+    "unsupportedFeatures": []
+  },
+  "textures": {
+    "count": 17,
+    "items": [
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 951025,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_walls__lime-plaster.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 192248,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_walls__lime-plaster.occlusion",
+          "MAT_walls__lime-plaster.metallicRoughness"
+        ]
+      },
+      {
+        "name": "baseColor",
+        "mimeType": "image/ktx2",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 630330,
+        "estimatedGpuBytes": 5592405,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_walls__lime-plaster.baseColor"
+        ]
+      },
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 350218,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_joinery__walnut.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 158641,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_joinery__walnut.occlusion",
+          "MAT_joinery__walnut.metallicRoughness"
+        ]
+      },
+      {
+        "name": "baseColor",
+        "mimeType": "image/ktx2",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 580464,
+        "estimatedGpuBytes": 5592405,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_joinery__walnut.baseColor"
+        ]
+      },
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 222214,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_paving__travertine.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 72699,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_paving__travertine.occlusion",
+          "MAT_paving__travertine.metallicRoughness"
+        ]
+      },
+      {
+        "name": "baseColor",
+        "mimeType": "image/ktx2",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 592015,
+        "estimatedGpuBytes": 5592405,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_paving__travertine.baseColor"
+        ]
+      },
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1060638,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_upholstery__boucle.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 231859,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_upholstery__boucle.occlusion",
+          "MAT_upholstery__boucle.metallicRoughness"
+        ]
+      },
+      {
+        "name": "baseColor",
+        "mimeType": "image/ktx2",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 601207,
+        "estimatedGpuBytes": 5592405,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_upholstery__boucle.baseColor"
+        ]
+      },
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 313977,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_stone__carrara-marble.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 86998,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_stone__carrara-marble.occlusion",
+          "MAT_stone__carrara-marble.metallicRoughness"
+        ]
+      },
+      {
+        "name": "baseColor",
+        "mimeType": "image/ktx2",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 513358,
+        "estimatedGpuBytes": 5592405,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_stone__carrara-marble.baseColor"
+        ]
+      },
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 327789,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_metal__brushed-brass.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 147714,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_metal__brushed-brass.occlusion",
+          "MAT_metal__brushed-brass.metallicRoughness"
+        ]
+      }
+    ],
+    "totalBytes": 7033394,
+    "totalEstimatedGpuBytes": 44739237
+  },
+  "lods": {
+    "levels": [
+      {
+        "level": 0,
+        "nodes": 30,
+        "triangles": 8076
+      }
+    ],
+    "missingLevels": []
+  },
+  "performance": {
+    "fileBytes": 7195136,
+    "geometryBytes": 161148,
+    "textureBytes": 7033394,
+    "materialCount": 13,
+    "complexityScore": 28.5,
+    "measured": null
+  },
+  "budget": {
+    "tier": "high",
+    "checks": [
+      {
+        "metric": "fileBytes",
+        "value": 7195136,
+        "limit": 8388608,
+        "status": "ok",
+        "unit": "bytes"
+      },
+      {
+        "metric": "triangles",
+        "value": 8076,
+        "limit": 500000,
+        "status": "ok",
+        "unit": "triangles"
+      },
+      {
+        "metric": "drawCalls",
+        "value": 40,
+        "limit": 150,
+        "status": "ok",
+        "unit": "draw calls (estimate)"
+      },
+      {
+        "metric": "materials",
+        "value": 13,
+        "limit": 48,
+        "status": "ok",
+        "unit": "materials"
+      },
+      {
+        "metric": "maxTextureDimension",
+        "value": 2048,
+        "limit": 2048,
+        "status": "warn",
+        "unit": "px"
+      },
+      {
+        "metric": "estimatedTextureBytes",
+        "value": 44739237,
+        "limit": 268435456,
+        "status": "ok",
+        "unit": "bytes (estimate)"
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "severity": "warning",
+      "message": "Near budget: maxTextureDimension is 2,048 px (limit 2,048) — downscale the largest textures for this tier."
+    }
+  ],
+  "screenshots": [],
+  "approval": {
+    "technical": "pending",
+    "visual": "pending"
+  }
+}

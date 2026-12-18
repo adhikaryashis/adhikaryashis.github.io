@@ -1,0 +1,311 @@
+[
+  {
+    "id": "travertine",
+    "label": "Roman travertine",
+    "category": "stone",
+    "description": "Honed, filled travertine with warm horizontal banding — calm and tactile underfoot.",
+    "swatch": "#d9ccb6",
+    "pbr": {
+      "color": "#ffffff",
+      "roughness": 0.62,
+      "metalness": 0,
+      "normalScale": 0.6,
+      "tileSizeMeters": 1.2,
+      "envMapIntensity": 0.9
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/travertine/high/baseColor.ktx2",
+        "normal": "/materials/travertine/high/normal.ktx2",
+        "orm": "/materials/travertine/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/travertine/mobile/baseColor.ktx2",
+        "normal": "/materials/travertine/mobile/normal.ktx2",
+        "orm": "/materials/travertine/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "carrara-marble",
+    "label": "Carrara marble",
+    "category": "stone",
+    "description": "Soft grey-veined white marble with a polished finish and a light lacquer-like sheen.",
+    "swatch": "#e9e7e2",
+    "pbr": {
+      "color": "#ffffff",
+      "roughness": 0.18,
+      "metalness": 0,
+      "normalScale": 0.3,
+      "tileSizeMeters": 1.6,
+      "clearcoat": 0.35,
+      "clearcoatRoughness": 0.12,
+      "envMapIntensity": 1.1
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/carrara-marble/high/baseColor.ktx2",
+        "normal": "/materials/carrara-marble/high/normal.ktx2",
+        "orm": "/materials/carrara-marble/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/carrara-marble/mobile/baseColor.ktx2",
+        "normal": "/materials/carrara-marble/mobile/normal.ktx2",
+        "orm": "/materials/carrara-marble/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "nero-marquina",
+    "label": "Nero Marquina marble",
+    "category": "stone",
+    "description": "Deep black marble with fine white veining, honed to a low sheen.",
+    "swatch": "#232220",
+    "pbr": {
+      "color": "#ffffff",
+      "roughness": 0.28,
+      "metalness": 0,
+      "normalScale": 0.3,
+      "tileSizeMeters": 1.4,
+      "clearcoat": 0.2,
+      "clearcoatRoughness": 0.2,
+      "envMapIntensity": 1.0
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/nero-marquina/high/baseColor.ktx2",
+        "normal": "/materials/nero-marquina/high/normal.ktx2",
+        "orm": "/materials/nero-marquina/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/nero-marquina/mobile/baseColor.ktx2",
+        "normal": "/materials/nero-marquina/mobile/normal.ktx2",
+        "orm": "/materials/nero-marquina/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "natural-oak",
+    "label": "Natural oak",
+    "category": "wood",
+    "description": "Rift-cut European oak with a matt oil finish and a straight, quiet grain.",
+    "swatch": "#b8936a",
+    "pbr": {
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0,
+      "normalScale": 0.5,
+      "tileSizeMeters": 1.0,
+      "envMapIntensity": 0.85
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/natural-oak/high/baseColor.ktx2",
+        "normal": "/materials/natural-oak/high/normal.ktx2",
+        "orm": "/materials/natural-oak/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/natural-oak/mobile/baseColor.ktx2",
+        "normal": "/materials/natural-oak/mobile/normal.ktx2",
+        "orm": "/materials/natural-oak/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "walnut",
+    "label": "American walnut",
+    "category": "wood",
+    "description": "Dark, chocolate-toned walnut veneer with a satin lacquer.",
+    "swatch": "#5b3f2c",
+    "pbr": {
+      "color": "#ffffff",
+      "roughness": 0.42,
+      "metalness": 0,
+      "normalScale": 0.5,
+      "tileSizeMeters": 1.0,
+      "clearcoat": 0.15,
+      "clearcoatRoughness": 0.35,
+      "envMapIntensity": 0.9
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/walnut/high/baseColor.ktx2",
+        "normal": "/materials/walnut/high/normal.ktx2",
+        "orm": "/materials/walnut/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/walnut/mobile/baseColor.ktx2",
+        "normal": "/materials/walnut/mobile/normal.ktx2",
+        "orm": "/materials/walnut/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "microcement",
+    "label": "Microcement",
+    "category": "mineral",
+    "description": "Seamless, hand-trowelled mineral finish in a warm grey.",
+    "swatch": "#a7a39b",
+    "pbr": {
+      "color": "#ffffff",
+      "roughness": 0.7,
+      "metalness": 0,
+      "normalScale": 0.4,
+      "tileSizeMeters": 2.0,
+      "envMapIntensity": 0.8
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/microcement/high/baseColor.ktx2",
+        "normal": "/materials/microcement/high/normal.ktx2",
+        "orm": "/materials/microcement/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/microcement/mobile/baseColor.ktx2",
+        "normal": "/materials/microcement/mobile/normal.ktx2",
+        "orm": "/materials/microcement/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "lime-plaster",
+    "label": "Lime plaster",
+    "category": "plaster",
+    "description": "Breathable lime plaster with a soft, cloudy movement and matt finish.",
+    "swatch": "#e6e0d6",
+    "pbr": {
+      "color": "#f4efe7",
+      "roughness": 0.88,
+      "metalness": 0,
+      "normalScale": 0.35,
+      "tileSizeMeters": 2.0,
+      "envMapIntensity": 0.7
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/lime-plaster/high/baseColor.ktx2",
+        "normal": "/materials/lime-plaster/high/normal.ktx2",
+        "orm": "/materials/lime-plaster/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/lime-plaster/mobile/baseColor.ktx2",
+        "normal": "/materials/lime-plaster/mobile/normal.ktx2",
+        "orm": "/materials/lime-plaster/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "boucle",
+    "label": "Wool bouclé",
+    "category": "textile",
+    "description": "Looped wool bouclé in natural ivory — soft sheen, deep texture.",
+    "swatch": "#e8e1d4",
+    "pbr": {
+      "color": "#f2ece2",
+      "roughness": 0.95,
+      "metalness": 0,
+      "normalScale": 0.8,
+      "tileSizeMeters": 0.35,
+      "sheen": 0.6,
+      "sheenColor": "#ffffff",
+      "sheenRoughness": 0.6,
+      "envMapIntensity": 0.6
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/boucle/high/baseColor.ktx2",
+        "normal": "/materials/boucle/high/normal.ktx2",
+        "orm": "/materials/boucle/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/boucle/mobile/baseColor.ktx2",
+        "normal": "/materials/boucle/mobile/normal.ktx2",
+        "orm": "/materials/boucle/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "linen",
+    "label": "Washed linen",
+    "category": "textile",
+    "description": "Heavy washed linen in a warm stone tone with a relaxed weave.",
+    "swatch": "#c9bda8",
+    "pbr": {
+      "color": "#d8cdb9",
+      "roughness": 0.9,
+      "metalness": 0,
+      "normalScale": 0.7,
+      "tileSizeMeters": 0.4,
+      "sheen": 0.35,
+      "sheenColor": "#ffffff",
+      "sheenRoughness": 0.7,
+      "envMapIntensity": 0.6
+    },
+    "textures": {
+      "high": {
+        "baseColor": "/materials/linen/high/baseColor.ktx2",
+        "normal": "/materials/linen/high/normal.ktx2",
+        "orm": "/materials/linen/high/orm.ktx2"
+      },
+      "mobile": {
+        "baseColor": "/materials/linen/mobile/baseColor.ktx2",
+        "normal": "/materials/linen/mobile/normal.ktx2",
+        "orm": "/materials/linen/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "brushed-brass",
+    "label": "Brushed brass",
+    "category": "metal",
+    "description": "Satin-brushed solid brass with a directional grain and warm reflections.",
+    "swatch": "#b8955a",
+    "pbr": {
+      "color": "#d6b47a",
+      "roughness": 0.32,
+      "metalness": 1,
+      "normalScale": 0.25,
+      "tileSizeMeters": 0.6,
+      "anisotropy": 0.6,
+      "anisotropyRotation": 0,
+      "envMapIntensity": 1.2
+    },
+    "textures": {
+      "high": {
+        "normal": "/materials/brushed-brass/high/normal.ktx2",
+        "orm": "/materials/brushed-brass/high/orm.ktx2"
+      },
+      "mobile": {
+        "normal": "/materials/brushed-brass/mobile/normal.ktx2",
+        "orm": "/materials/brushed-brass/mobile/orm.ktx2"
+      }
+    }
+  },
+  {
+    "id": "bronze",
+    "label": "Patinated bronze",
+    "category": "metal",
+    "description": "Dark, hand-patinated bronze — deep brown with warm highlights.",
+    "swatch": "#5a4632",
+    "pbr": {
+      "color": "#7a5e43",
+      "roughness": 0.4,
+      "metalness": 1,
+      "normalScale": 0.25,
+      "tileSizeMeters": 0.6,
+      "anisotropy": 0.3,
+      "anisotropyRotation": 0,
+      "envMapIntensity": 1.1
+    },
+    "textures": {
+      "high": {
+        "normal": "/materials/bronze/high/normal.ktx2",
+        "orm": "/materials/bronze/high/orm.ktx2"
+      },
+      "mobile": {
+        "normal": "/materials/bronze/mobile/normal.ktx2",
+        "orm": "/materials/bronze/mobile/orm.ktx2"
+      }
+    }
+  }
+]

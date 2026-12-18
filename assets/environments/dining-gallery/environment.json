@@ -1,0 +1,244 @@
+{
+  "id": "dining-gallery",
+  "kind": "gallery",
+  "version": "1.0.0",
+  "title": "Dining Gallery",
+  "summary": "A dining room and kitchen arranged as a gallery: a long walnut table under linear brass pendants, an oak-clad wall of storage and a marble-topped island.",
+  "disclosure": "Sample concept environment modelled procedurally, furnished with CC0 models, for demonstration. Not a completed client project.",
+  "category": "residential",
+  "blender": {
+    "scene": "SCN_dining-gallery"
+  },
+  "dimensions": {
+    "width": 8,
+    "depth": 6,
+    "height": 3.4
+  },
+  "layers": [
+    {
+      "id": "floor",
+      "label": "Floor",
+      "explodeOffset": [0, -1.4, 0],
+      "order": 0
+    },
+    {
+      "id": "structure",
+      "label": "Structure & glazing",
+      "explodeOffset": [0, -0.4, 0],
+      "order": 1
+    },
+    {
+      "id": "walls",
+      "label": "Wall finishes & joinery",
+      "explodeOffset": [0, 0, 0],
+      "order": 2
+    },
+    {
+      "id": "furniture",
+      "label": "Furniture",
+      "explodeOffset": [0, 0.9, 0],
+      "order": 3
+    },
+    {
+      "id": "decor",
+      "label": "Decorative objects",
+      "explodeOffset": [0, 1.7, 0],
+      "order": 4
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "explodeOffset": [0, 2.8, 0],
+      "order": 5
+    },
+    {
+      "id": "ceiling",
+      "label": "Ceiling",
+      "explodeOffset": [0, 3.8, 0],
+      "order": 6
+    }
+  ],
+  "materialSlots": [
+    {
+      "id": "floor",
+      "label": "Floor",
+      "options": ["natural-oak", "travertine", "microcement"],
+      "default": "natural-oak"
+    },
+    {
+      "id": "walls",
+      "label": "Walls",
+      "options": ["lime-plaster", "microcement"],
+      "default": "lime-plaster"
+    },
+    {
+      "id": "joinery",
+      "label": "Joinery",
+      "options": ["natural-oak", "walnut"],
+      "default": "natural-oak"
+    },
+    {
+      "id": "table",
+      "label": "Dining table",
+      "options": ["walnut", "natural-oak"],
+      "default": "walnut"
+    },
+    {
+      "id": "worktop",
+      "label": "Worktop",
+      "options": ["carrara-marble", "travertine", "nero-marquina"],
+      "default": "carrara-marble"
+    },
+    {
+      "id": "upholstery",
+      "label": "Chair seats",
+      "options": ["linen", "boucle"],
+      "default": "linen"
+    },
+    {
+      "id": "metal",
+      "label": "Metal details",
+      "options": ["brushed-brass", "bronze"],
+      "default": "brushed-brass"
+    }
+  ],
+  "lighting": {
+    "presets": ["morning", "afternoon", "golden-hour", "evening", "night"],
+    "default": "golden-hour"
+  },
+  "viewpoints": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "position": [-3.1, 1.6, 2.4],
+      "target": [0.6, 0.9, -0.8],
+      "focalLengthMm": 24
+    },
+    {
+      "id": "table",
+      "label": "Dining table",
+      "position": [0.9, 1.35, 2],
+      "target": [-0.8, 0.75, -0.2],
+      "focalLengthMm": 32
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen island",
+      "position": [-0.8, 1.55, 1.8],
+      "target": [2.4, 0.95, -0.9],
+      "focalLengthMm": 28
+    }
+  ],
+  "defaultViewpoint": "overview",
+  "orbit": {
+    "target": [0, 0.9, -0.4],
+    "minDistance": 1.2,
+    "maxDistance": 5,
+    "minPolarDeg": 35,
+    "maxPolarDeg": 92,
+    "bounds": {
+      "min": [-3.7, 0.5, -2.7],
+      "max": [3.7, 3, 2.7]
+    }
+  },
+  "hotspots": [
+    {
+      "id": "table",
+      "title": "Walnut dining table",
+      "description": "A 3.2-metre solid table with a softened edge profile, seating eight comfortably.",
+      "position": [-0.8, 0.8, 0],
+      "materialSlot": "table",
+      "viewpoint": "table"
+    },
+    {
+      "id": "island",
+      "title": "Marble island",
+      "description": "A thick marble worktop over oak cabinetry; the overhang doubles as an informal breakfast bar.",
+      "position": [2.3, 1, -0.6],
+      "materialSlot": "worktop",
+      "viewpoint": "kitchen"
+    },
+    {
+      "id": "pendants",
+      "title": "Linear pendants",
+      "description": "Two slim brushed-brass linear pendants give glare-free, dimmable light over the table.",
+      "position": [-0.8, 2.1, 0],
+      "materialSlot": "metal"
+    },
+    {
+      "id": "storage-wall",
+      "title": "Oak storage wall",
+      "description": "Floor-to-ceiling oak joinery hides pantry, appliances and display niches.",
+      "position": [0.5, 1.6, -2.8],
+      "materialSlot": "joinery"
+    },
+    {
+      "id": "chairs",
+      "title": "Upholstered chairs",
+      "description": "Oak-framed dining chairs with removable linen seat pads.",
+      "position": [-1.6, 0.5, 0.75],
+      "materialSlot": "upholstery"
+    },
+    {
+      "id": "vault",
+      "title": "Ribbed timber vault",
+      "description": "Oak ribs carry a shallow plaster vault; a light line hidden in the timber ledges washes it at night.",
+      "position": [0, 3.2, 0.4],
+      "materialSlot": "joinery"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "authored",
+      "label": "Authored scheme",
+      "description": "Oak floor and joinery, walnut table and Carrara marble.",
+      "hide": [],
+      "show": [],
+      "materials": {}
+    },
+    {
+      "id": "dark-stone",
+      "label": "Dark stone",
+      "description": "A dramatic black marble worktop with walnut joinery and bronze details.",
+      "hide": [],
+      "show": [],
+      "materials": {
+        "worktop": "nero-marquina",
+        "joinery": "walnut",
+        "metal": "bronze"
+      }
+    },
+    {
+      "id": "stone-floor",
+      "label": "Stone floor",
+      "description": "Travertine floor and worktop for a continuous mineral palette.",
+      "hide": [],
+      "show": [],
+      "materials": {
+        "floor": "travertine",
+        "worktop": "travertine"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "target": "living-pavilion",
+      "label": "Return to the living pavilion",
+      "path": [
+        [-2.4, 1.6, 1.8],
+        [-3.6, 1.55, 1.2],
+        [-4.6, 1.55, 1.1]
+      ],
+      "arrival": {
+        "position": [3.3, 1.55, 1.1],
+        "target": [-0.5, 1, -1]
+      }
+    }
+  ],
+  "designBrief": {
+    "signature": "Ribbed timber vault with a hidden linear glow",
+    "description": "A shallow elliptical plaster vault spans the room on closely spaced oak ribs. At each springing line a timber ledge hides a continuous warm light line that grazes up the ribs and the vault, so the ceiling glows without a visible fitting.",
+    "elements": ["ribbed-vault"],
+    "originality": "An original composition for this sample; not a reproduction of any known interior."
+  }
+}

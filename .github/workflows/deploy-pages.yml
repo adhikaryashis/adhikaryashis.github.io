@@ -1,0 +1,150 @@
+# Builds the static export and deploys it to GitHub Pages.
+#
+#   quality    → the full CI gate (ci-web.yml)
+#   build      → static export with the base path / URL GitHub Pages reports
+#   lighthouse → Lighthouse CI against the exact artifact being deployed
+#   deploy     → actions/deploy-pages (the only job with Pages write access)
+#
+# Repository settings: Settings → Pages → Source: "GitHub Actions".
+# See docs/deployment/github-pages.md. No secrets are used.
+name: Deploy · GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel a deployment that has started.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  quality:
+    name: Quality gate
+    uses: ./.github/workflows/ci-web.yml
+    permissions:
+      contents: read
+
+  build:
+    name: Build static export
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      base_path: ${{ steps.pages.outputs.base_path }}
+      base_url: ${{ steps.pages.outputs.base_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Read GitHub Pages configuration
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          # "" for a custom domain or user site, "/<repo>" for a project site.
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Web budgets and third-party audit
+        run: npm run audit:web -- apps/web/out --site-url "$SITE_URL"
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: apps/web/out
+          include-hidden-files: true
+
+  lighthouse:
+    name: Lighthouse CI
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      BASE_PATH: ${{ needs.build.outputs.base_path }}
+      PORT: '4180'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Download the Pages artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/pages
+      - name: Unpack and serve it like GitHub Pages
+        run: |
+          mkdir -p apps/web/out-pages
+          tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C apps/web/out-pages
+          node tests/support/gh-pages-server.ts --dir apps/web/out-pages --port "$PORT" --base "$BASE_PATH" &
+          for _ in $(seq 1 30); do
+            curl -fsS -o /dev/null "http://127.0.0.1:$PORT$BASE_PATH/" && exit 0
+            sleep 1
+          done
+          echo "::error::Static server did not start"
+          exit 1
+      - name: Run Lighthouse CI (assertions from lighthouserc.cjs)
+        run: |
+          site="http://127.0.0.1:$PORT$BASE_PATH"
+          npx lhci autorun --config=lighthouserc.cjs \
+            --collect.startServerCommand="" \
+            --collect.url="$site/" \
+            --collect.url="$site/about/" \
+            --collect.url="$site/services/" \
+            --collect.url="$site/projects/" \
+            --collect.url="$site/materials/" \
+            --collect.url="$site/gallery/" \
+            --collect.url="$site/studio/" \
+            --collect.url="$site/contact/" \
+            --upload.target=filesystem \
+            --upload.outputDir=.lighthouseci/reports
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+  deploy:
+    name: Deploy
+    needs: [build, lighthouse]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

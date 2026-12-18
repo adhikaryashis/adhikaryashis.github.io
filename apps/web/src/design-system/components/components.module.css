@@ -1,0 +1,217 @@
+@layer components {
+  /* ── Sample badge & tag ─────────────────────────────────────────── */
+  .sampleBadge,
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.3em 0.7em;
+    font-family: var(--font-annotation);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .sampleBadge {
+    align-self: flex-start;
+    inline-size: fit-content;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent-ink);
+    background: var(--color-canvas);
+  }
+
+  .sampleBadge::before {
+    content: '';
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    background: var(--color-accent);
+  }
+
+  .sampleBadgeOverlay {
+    border-color: rgb(255 255 255 / 70%);
+    background: rgb(20 19 17 / 55%);
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+
+  .tag {
+    border: 1px solid var(--color-line);
+    color: var(--color-ink-muted);
+  }
+
+  /* ── Breadcrumbs ────────────────────────────────────────────────── */
+  .breadcrumbs {
+    margin-block-end: var(--space-6);
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    color: var(--color-ink-subtle);
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .breadcrumbs li + li::before {
+    content: '/';
+    margin-inline-end: var(--space-2);
+    color: var(--color-line-strong);
+  }
+
+  .breadcrumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* ── Page intro ─────────────────────────────────────────────────── */
+  .pageIntro {
+    padding-block: calc(var(--header-height) + var(--space-8)) var(--space-section-tight);
+    border-block-end: var(--rule);
+  }
+
+  .pageIntroGrid {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .pageIntroText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .pageIntroTitle {
+    max-inline-size: 16ch;
+  }
+
+  .pageIntroLead {
+    max-inline-size: var(--measure);
+  }
+
+  @media (width >= 64rem) {
+    .pageIntroWithAside {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+  }
+
+  /* ── Section heading ────────────────────────────────────────────── */
+  .sectionHeading {
+    display: grid;
+    gap: var(--space-5);
+    margin-block-end: var(--space-8);
+  }
+
+  .sectionHeadingText {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-inline-size: 48rem;
+  }
+
+  @media (width >= 64rem) {
+    .sectionHeading {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+
+  /* ── CTA band ───────────────────────────────────────────────────── */
+  .ctaBand {
+    padding-block: var(--space-section);
+    background: var(--color-surface-sunken);
+    border-block-start: var(--rule);
+  }
+
+  .ctaBandInner {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .ctaBandTitle {
+    max-inline-size: 14ch;
+  }
+
+  .ctaBandBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    align-self: end;
+  }
+
+  @media (width >= 64rem) {
+    .ctaBandInner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  /* ── Spec list ──────────────────────────────────────────────────── */
+  .specList {
+    margin: 0;
+    border-block-start: var(--rule);
+  }
+
+  .specRow {
+    display: grid;
+    grid-template-columns: minmax(8rem, 2fr) 3fr;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-block-end: var(--rule);
+  }
+
+  .specRow dt {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-ink-subtle);
+  }
+
+  .specRow dd {
+    margin: 0;
+    color: var(--color-ink);
+  }
+
+  /* ── Indexed list ───────────────────────────────────────────────── */
+  .indexedList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: var(--rule);
+  }
+
+  .indexedList li {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-block-end: var(--rule);
+    color: var(--color-ink-muted);
+  }
+
+  .indexedListIndex {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-accent-ink);
+    padding-block-start: 0.2em;
+  }
+}

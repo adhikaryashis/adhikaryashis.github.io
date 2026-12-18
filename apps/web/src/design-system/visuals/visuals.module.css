@@ -1,0 +1,31 @@
+@layer components {
+  .plate {
+    position: relative;
+    overflow: hidden;
+    inline-size: 100%;
+    background: var(--color-surface-sunken);
+  }
+
+  .plateSvg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .plateCaption {
+    position: absolute;
+    inset-block-end: var(--space-3);
+    inset-inline-start: var(--space-3);
+    font-family: var(--font-annotation);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .swatch {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}

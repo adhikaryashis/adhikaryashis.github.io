@@ -1,0 +1,26 @@
+@layer components {
+  .picture {
+    display: block;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .visual {
+    position: relative;
+    overflow: hidden;
+    inline-size: 100%;
+    background: var(--color-surface-sunken);
+  }
+
+  .visual > * {
+    block-size: 100%;
+  }
+}

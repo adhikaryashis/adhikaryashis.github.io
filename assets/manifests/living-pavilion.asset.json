@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "assetId": "living-pavilion",
+  "version": "1.0.0",
+  "kind": "gallery",
+  "state": "approved",
+  "source": {
+    "blendFile": "assets/blender/studio.blend",
+    "scene": "SCN_living-pavilion",
+    "definition": "assets/environments/living-pavilion/environment.json"
+  },
+  "exported": {
+    "path": "assets/exports/living-pavilion/1.0.0/living-pavilion.glb",
+    "sha256": "cb9c6329d7a83bdf1296021ef40a391f1e67db2398f63d3e606aedb43581b49a",
+    "bytes": 66452484
+  },
+  "optimized": {
+    "high": {
+      "path": "assets/optimized/living-pavilion/1.0.0/high.glb",
+      "sha256": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67",
+      "bytes": 19812140
+    },
+    "mobile": {
+      "path": "assets/optimized/living-pavilion/1.0.0/mobile.glb",
+      "sha256": "f464d597cac61e5d6d99fcb0f01d7b506558d7f1d6cff2e9d6122804a87e21bf",
+      "bytes": 7292852
+    },
+    "light": {
+      "path": "assets/optimized/living-pavilion/1.0.0/light.glb",
+      "sha256": "e25e2f7a64178aabd2951d835b608e25c0445f298de490d3dbabd420ef119517",
+      "bytes": 3104340
+    },
+    "ultra": {
+      "path": "assets/optimized/living-pavilion/1.0.0/ultra.glb",
+      "sha256": "0931e450af8eddbcdc793d5e0ff2ad1e819d803721d9d9e9d5ee629aa9fbc1ea",
+      "bytes": 45805464
+    },
+    "ktx2": true,
+    "geometryCompression": "meshopt"
+  },
+  "posters": [
+    {
+      "presetId": "afternoon",
+      "file": {
+        "path": "assets/renders/living-pavilion/1.0.0/afternoon.jpg",
+        "sha256": "8887460150a7abc15599ab52d1e04faa42683ea9efbf78b934f7f067c18e88b7",
+        "bytes": 214605
+      }
+    },
+    {
+      "presetId": "evening",
+      "file": {
+        "path": "assets/renders/living-pavilion/1.0.0/evening.jpg",
+        "sha256": "5617bf6f62ef3c910819653eab18bd492d91aafaa43ad10f23648755c8954456",
+        "bytes": 204972
+      }
+    },
+    {
+      "presetId": "golden-hour",
+      "file": {
+        "path": "assets/renders/living-pavilion/1.0.0/golden-hour.jpg",
+        "sha256": "eacf1a0667b52dd838a83aa99005086c21e0630f61e28249abaecfb855ee7007",
+        "bytes": 210576
+      }
+    },
+    {
+      "presetId": "morning",
+      "file": {
+        "path": "assets/renders/living-pavilion/1.0.0/morning.jpg",
+        "sha256": "7b073ebb8671f87cce6bfe72f4f9fbada128f7518373074fd985bb65e3e0f7fb",
+        "bytes": 214392
+      }
+    },
+    {
+      "presetId": "night",
+      "file": {
+        "path": "assets/renders/living-pavilion/1.0.0/night.jpg",
+        "sha256": "258e864b15d2cc2d0895c326f9118edb93ea08e73e56cbdd24048552ba9db2dc",
+        "bytes": 179875
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "errors": 0,
+    "warnings": 0,
+    "report": "assets/reports/living-pavilion/1.0.0/validation.json",
+    "at": "2026-12-18T11:53:07.687Z",
+    "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+  },
+  "approvals": {
+    "technical": {
+      "status": "approved",
+      "reviewer": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "at": "2026-12-18T11:55:19.244Z",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    },
+    "visual": {
+      "status": "approved",
+      "reviewer": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "at": "2026-12-18T11:55:19.244Z",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    }
+  },
+  "published": null,
+  "history": [
+    {
+      "at": "2026-12-18T10:41:50.799Z",
+      "actor": "automation",
+      "event": "export",
+      "from": "source",
+      "to": "exported",
+      "notes": "",
+      "checksum": "cb9c6329d7a83bdf1296021ef40a391f1e67db2398f63d3e606aedb43581b49a"
+    },
+    {
+      "at": "2026-12-18T10:53:58.299Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "exported",
+      "to": "optimized",
+      "notes": "tiers light 6784728 B · mobile 7292852 B · high 19812140 B · ultra 45805464 B",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    },
+    {
+      "at": "2026-12-18T11:04:32.016Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "optimized",
+      "to": "optimized",
+      "notes": "tiers light 3104340 B · mobile 7292852 B · high 19812140 B · ultra 45805464 B",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    },
+    {
+      "at": "2026-12-18T11:04:42.811Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "optimized",
+      "to": "needs-changes",
+      "notes": "",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    },
+    {
+      "at": "2026-12-18T11:05:43.302Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "needs-changes",
+      "to": "validated",
+      "notes": "",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    },
+    {
+      "at": "2026-12-18T11:53:00.769Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "validated",
+      "to": "optimized",
+      "notes": "tiers light 3104340 B · mobile 7292852 B · high 19812140 B · ultra 45805464 B",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    },
+    {
+      "at": "2026-12-18T11:53:07.686Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "optimized",
+      "to": "validated",
+      "notes": "",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    },
+    {
+      "at": "2026-12-18T11:55:19.244Z",
+      "actor": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "event": "approve:both",
+      "from": "validated",
+      "to": "approved",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "a6994a728b19564ce68e19186c0b1766be6dac687440f3ba36e6a02d78d45f67"
+    }
+  ]
+}

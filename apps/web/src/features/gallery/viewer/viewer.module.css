@@ -1,0 +1,480 @@
+@layer components {
+  .viewer {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  /* ── Stage: poster → 3D ─────────────────────────────────────────────────── */
+  .stage {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-surface-sunken);
+    isolation: isolate;
+  }
+
+  .stage[data-phase='loading'],
+  .stage[data-phase='ready'] {
+    block-size: clamp(24rem, 72svh, 46rem);
+
+    & .poster {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+
+      & > * {
+        inline-size: 100%;
+      }
+    }
+  }
+
+  .poster {
+    transition: opacity var(--duration-slow, 600ms) var(--ease-out, ease-out);
+  }
+
+  .stage[data-phase='ready'] .poster {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--duration-slow, 600ms) var(--ease-out, ease-out),
+      visibility 0s linear var(--duration-slow, 600ms);
+  }
+
+  .canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity var(--duration-slow, 600ms) var(--ease-out, ease-out);
+    touch-action: none;
+  }
+
+  .stage[data-phase='ready'] .canvas {
+    opacity: 1;
+  }
+
+  .immersive {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    block-size: 100dvh !important;
+  }
+
+  .stage:fullscreen {
+    block-size: 100dvh;
+  }
+
+  /* ── Load button over the poster ────────────────────────────────────────── */
+  .loadOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: linear-gradient(to top, rgb(0 0 0 / 38%), rgb(0 0 0 / 8%) 55%, transparent);
+    text-align: center;
+  }
+
+  .loadButton {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: 3rem;
+    padding-inline: var(--space-5);
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-annotation);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 28%);
+    transition: transform 200ms var(--ease-out, ease-out);
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 3px;
+    }
+  }
+
+  .loadNote {
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    background: rgb(0 0 0 / 55%);
+    color: #fff;
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+  }
+
+  .errorText {
+    max-inline-size: 36rem;
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+  }
+
+  /* ── Progress ───────────────────────────────────────────────────────────── */
+  .progress {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 3;
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .progressTrack {
+    block-size: 3px;
+    overflow: hidden;
+    background: var(--color-line);
+  }
+
+  .progressBar {
+    display: block;
+    block-size: 100%;
+    background: var(--color-accent);
+    transform-origin: left center;
+    transition: transform 240ms linear;
+  }
+
+  .progressText {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin: 0;
+    color: var(--color-ink);
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .progressPct {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progressFile {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-xs);
+  }
+
+  /* ── Stage actions ──────────────────────────────────────────────────────── */
+  .stageActions {
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-end: var(--space-3);
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: flex-end;
+  }
+
+  .iconButton {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: 2.5rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+    color: var(--color-ink);
+    font-size: var(--text-xs);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-line-strong);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+
+    @media (width < 40rem) {
+      & span {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  }
+
+  /* ── Hotspots ───────────────────────────────────────────────────────────── */
+  .hotspots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hotspot {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin: -1rem 0 0 -1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    pointer-events: auto;
+    cursor: pointer;
+    will-change: transform;
+
+    &[data-visible='false'] {
+      visibility: hidden;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      & .hotspotIndex {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 3px;
+      }
+    }
+
+    &:hover .hotspotLabel,
+    &:focus-visible .hotspotLabel,
+    &[aria-pressed='true'] .hotspotLabel {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .hotspotIndex {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border: 1px solid rgb(255 255 255 / 90%);
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    box-shadow: 0 0 0 0.35rem rgb(0 0 0 / 16%);
+  }
+
+  .hotspot[aria-pressed='true'] .hotspotIndex {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .hotspotLabel {
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-surface);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-0.25rem);
+    transition:
+      opacity 160ms var(--ease-out, ease-out),
+      transform 160ms var(--ease-out, ease-out);
+  }
+
+  /* ── Control panel ──────────────────────────────────────────────────────── */
+  .panel {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface-raised);
+
+    @media (width >= 64rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-7);
+    }
+  }
+
+  .source {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-start;
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
+
+    @media (width >= 64rem) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .group {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .legend {
+    padding: 0;
+    margin-block-end: var(--space-3);
+    color: var(--color-ink-subtle);
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .chip {
+    min-block-size: 2.5rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-line-strong);
+    }
+
+    &[aria-pressed='true'],
+    &[aria-checked='true'] {
+      border-color: var(--color-accent);
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .finishes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .finish {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+
+    & span {
+      color: var(--color-ink-muted);
+    }
+
+    & select {
+      min-block-size: 2.5rem;
+      padding-inline: var(--space-2);
+      border: 1px solid var(--color-line);
+      background: var(--color-surface);
+      color: var(--color-ink);
+      font: inherit;
+
+      &:focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  .range {
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+
+    & input {
+      inline-size: 100%;
+      accent-color: var(--color-accent);
+    }
+  }
+
+  .hotspotList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: hotspot;
+
+    & li {
+      counter-increment: hotspot;
+    }
+  }
+
+  .hotspotItem {
+    &::before {
+      content: counter(hotspot) '. ';
+      color: var(--color-ink-subtle);
+    }
+
+    &[aria-pressed='true']::before {
+      color: inherit;
+    }
+  }
+
+  .hotspotCard {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    padding: var(--space-4);
+    border-inline-start: 2px solid var(--color-accent);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+
+    & p {
+      margin: 0;
+      color: var(--color-ink-muted);
+    }
+  }
+
+  .hotspotTitle {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-light, 300);
+  }
+
+  .srOnly {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .poster,
+    .canvas,
+    .loadButton,
+    .progressBar,
+    .hotspotLabel {
+      transition: none;
+    }
+  }
+}

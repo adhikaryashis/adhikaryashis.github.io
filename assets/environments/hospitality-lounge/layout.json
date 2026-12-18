@@ -1,0 +1,593 @@
+{
+  "$comment": "Scene template input for studio_bpy (build-scene). glTF axes: metres, Y up, -Z north. Items are placed by base centre; rotation in degrees about +Y (0 = front faces +Z).",
+  "glazingBearingDeg": 90,
+  "shell": {
+    "wallThickness": 0.3,
+    "floorThickness": 0.25,
+    "materials": {
+      "floor": "floor",
+      "walls": "walls",
+      "ceiling": "walls",
+      "frames": "metal"
+    },
+    "openings": [
+      {
+        "wall": "east",
+        "type": "window",
+        "center": -2.6,
+        "width": 2,
+        "sill": 0.3,
+        "head": 3.7,
+        "panes": 2
+      },
+      {
+        "wall": "east",
+        "type": "window",
+        "center": 0.4,
+        "width": 2,
+        "sill": 0.3,
+        "head": 3.7,
+        "panes": 2
+      },
+      {
+        "wall": "east",
+        "type": "window",
+        "center": 3.2,
+        "width": 2,
+        "sill": 0.3,
+        "head": 3.7,
+        "panes": 2
+      },
+      {
+        "wall": "south",
+        "type": "window",
+        "center": 2.2,
+        "width": 2,
+        "sill": 0.3,
+        "head": 3.7,
+        "panes": 2
+      },
+      {
+        "wall": "south",
+        "type": "window",
+        "center": 5,
+        "width": 2,
+        "sill": 0.3,
+        "head": 3.7,
+        "panes": 2
+      }
+    ],
+    "floorPattern": {
+      "module": [1.2, 0.6],
+      "bond": "running",
+      "joint": 0.003
+    },
+    "skirting": "joinery",
+    "cove": "walls",
+    "pits": [
+      {
+        "center": [-4.3, 2.75],
+        "size": [3, 2.9],
+        "depth": 0.8,
+        "open": "east",
+        "materials": {
+          "lining": "onyx",
+          "seat": "upholstery",
+          "floor": "floor",
+          "glow": "light"
+        }
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "column-west",
+      "kind": "column",
+      "layer": "structure",
+      "position": [-3.5, 0, 0],
+      "size": [0.7, 4.2, 0.7],
+      "slot": "floor",
+      "slots": {
+        "body": "bar"
+      }
+    },
+    {
+      "id": "column-east",
+      "kind": "column",
+      "layer": "structure",
+      "position": [3.5, 0, 0],
+      "size": [0.7, 4.2, 0.7],
+      "slot": "floor",
+      "slots": {
+        "body": "bar"
+      }
+    },
+    {
+      "id": "bar",
+      "kind": "bar",
+      "layer": "furniture",
+      "position": [0, 0, -3.6],
+      "size": [7, 1.1, 0.75],
+      "slots": {
+        "top": "bar",
+        "front": "joinery",
+        "rail": "metal"
+      }
+    },
+    {
+      "id": "back-bar",
+      "kind": "back-bar",
+      "layer": "furniture",
+      "position": [0, 0, -4.62],
+      "size": [6.4, 2.9, 0.45],
+      "slots": {
+        "frame": "metal",
+        "bottles": "glass",
+        "glow": "light"
+      }
+    },
+    {
+      "id": "stool-1",
+      "kind": "stool",
+      "layer": "furniture",
+      "position": [-2.5, 0, -2.85],
+      "size": [0.42, 0.76, 0.42],
+      "slots": {
+        "seat": "upholstery",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "stool-2",
+      "kind": "stool",
+      "layer": "furniture",
+      "position": [-1.5, 0, -2.85],
+      "size": [0.42, 0.76, 0.42],
+      "slots": {
+        "seat": "upholstery",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "stool-3",
+      "kind": "stool",
+      "layer": "furniture",
+      "position": [-0.5, 0, -2.85],
+      "size": [0.42, 0.76, 0.42],
+      "slots": {
+        "seat": "upholstery",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "stool-4",
+      "kind": "stool",
+      "layer": "furniture",
+      "position": [0.5, 0, -2.85],
+      "size": [0.42, 0.76, 0.42],
+      "slots": {
+        "seat": "upholstery",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "stool-5",
+      "kind": "stool",
+      "layer": "furniture",
+      "position": [1.5, 0, -2.85],
+      "size": [0.42, 0.76, 0.42],
+      "slots": {
+        "seat": "upholstery",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "stool-6",
+      "kind": "stool",
+      "layer": "furniture",
+      "position": [2.5, 0, -2.85],
+      "size": [0.42, 0.76, 0.42],
+      "slots": {
+        "seat": "upholstery",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "banquette",
+      "kind": "banquette",
+      "layer": "furniture",
+      "position": [-6.45, 0, -1],
+      "rotation": 90,
+      "size": [5, 0.95, 0.8],
+      "slots": {
+        "base": "joinery",
+        "seat": "upholstery"
+      }
+    },
+    {
+      "id": "bistro-table-1",
+      "kind": "table",
+      "layer": "furniture",
+      "position": [-5.55, 0, -2.8],
+      "size": [0.7, 0.74, 0.7],
+      "slots": {
+        "top": "bar",
+        "legs": "metal"
+      },
+      "params": {
+        "base": "pedestal"
+      }
+    },
+    {
+      "id": "bistro-table-2",
+      "kind": "table",
+      "layer": "furniture",
+      "position": [-5.55, 0, -1],
+      "size": [0.7, 0.74, 0.7],
+      "slots": {
+        "top": "bar",
+        "legs": "metal"
+      },
+      "params": {
+        "base": "pedestal"
+      }
+    },
+    {
+      "id": "bistro-table-3",
+      "kind": "table",
+      "layer": "furniture",
+      "position": [-5.55, 0, 0.8],
+      "size": [0.7, 0.74, 0.7],
+      "slots": {
+        "top": "bar",
+        "legs": "metal"
+      },
+      "params": {
+        "base": "pedestal"
+      }
+    },
+    {
+      "id": "lounge-chair-1",
+      "kind": "lounge-chair",
+      "layer": "furniture",
+      "position": [-5.4, 0, 0.55],
+      "rotation": 15,
+      "size": [0.85, 0.78, 0.85],
+      "slots": {
+        "body": "upholstery",
+        "base": "metal"
+      }
+    },
+    {
+      "id": "lounge-chair-2",
+      "kind": "lounge-chair",
+      "layer": "furniture",
+      "position": [-3.2, 0, 0.55],
+      "rotation": -15,
+      "size": [0.85, 0.78, 0.85],
+      "slots": {
+        "body": "upholstery",
+        "base": "metal"
+      }
+    },
+    {
+      "id": "lounge-table",
+      "kind": "cylinder",
+      "layer": "furniture",
+      "position": [-4.3, -0.8, 2.75],
+      "size": [1, 0.38, 1],
+      "slot": "bar",
+      "params": {
+        "segments": 48,
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "window-chair-1",
+      "kind": "lounge-chair",
+      "layer": "furniture",
+      "position": [3.4, 0, 2],
+      "rotation": 127,
+      "size": [0.85, 0.78, 0.85],
+      "slots": {
+        "body": "upholstery",
+        "base": "metal"
+      }
+    },
+    {
+      "id": "window-chair-2",
+      "kind": "lounge-chair",
+      "layer": "furniture",
+      "position": [5, 0, 2.3],
+      "rotation": -139,
+      "size": [0.85, 0.78, 0.85],
+      "slots": {
+        "body": "upholstery",
+        "base": "metal"
+      }
+    },
+    {
+      "id": "window-table",
+      "kind": "cylinder",
+      "layer": "furniture",
+      "position": [4.25, 0, 1.4],
+      "size": [0.6, 0.5, 0.6],
+      "slot": "metal",
+      "params": {
+        "segments": 32,
+        "bevel": 0.01
+      }
+    },
+    {
+      "id": "artwork",
+      "kind": "artwork",
+      "layer": "decor",
+      "position": [-6.83, 1.45, -1],
+      "rotation": 90,
+      "size": [2.4, 1.4, 0.05],
+      "slots": {
+        "canvas": "art",
+        "frame": "metal"
+      }
+    },
+    {
+      "id": "bowl-lounge",
+      "kind": "bowl",
+      "layer": "decor",
+      "position": [-4.15, -0.42, 2.7],
+      "size": [0.4, 0.1, 0.4],
+      "slot": "ceramic"
+    },
+    {
+      "id": "vase-bar-1",
+      "kind": "vase",
+      "layer": "decor",
+      "position": [-3, 1.1, -3.65],
+      "size": [0.2, 0.42, 0.2],
+      "slot": "ceramic"
+    },
+    {
+      "id": "vase-bar-2",
+      "kind": "vase",
+      "layer": "decor",
+      "position": [3, 1.1, -3.65],
+      "size": [0.2, 0.42, 0.2],
+      "slot": "ceramic"
+    },
+    {
+      "id": "books-window",
+      "kind": "books",
+      "layer": "decor",
+      "position": [4.25, 0.5, 1.4],
+      "size": [0.3, 0.1, 0.22],
+      "slot": "art"
+    },
+    {
+      "id": "plant-1",
+      "kind": "plant",
+      "layer": "decor",
+      "position": [6.2, 0, -4.2],
+      "size": [0.9, 2, 0.9],
+      "slots": {
+        "pot": "ceramic",
+        "foliage": "planting",
+        "soil": "soil"
+      }
+    },
+    {
+      "id": "plant-2",
+      "kind": "plant",
+      "layer": "decor",
+      "position": [-6.4, 0, 4.5],
+      "size": [0.9, 1.9, 0.9],
+      "slots": {
+        "pot": "ceramic",
+        "foliage": "planting",
+        "soil": "soil"
+      }
+    },
+    {
+      "id": "plant-3",
+      "kind": "plant",
+      "layer": "decor",
+      "position": [-4.2, 0, -4.4],
+      "size": [0.7, 1.4, 0.7],
+      "slots": {
+        "pot": "ceramic",
+        "foliage": "planting",
+        "soil": "soil"
+      }
+    },
+    {
+      "id": "wall-light-1",
+      "kind": "wall-light",
+      "layer": "lighting",
+      "position": [-6.82, 2, -3.2],
+      "rotation": 90,
+      "size": [0.16, 0.3, 0.12],
+      "slots": {
+        "body": "metal",
+        "glow": "light"
+      },
+      "light": {
+        "power": 15,
+        "kelvin": 2600
+      }
+    },
+    {
+      "id": "wall-light-2",
+      "kind": "wall-light",
+      "layer": "lighting",
+      "position": [-6.82, 2, 1.2],
+      "rotation": 90,
+      "size": [0.16, 0.3, 0.12],
+      "slots": {
+        "body": "metal",
+        "glow": "light"
+      },
+      "light": {
+        "power": 15,
+        "kelvin": 2600
+      }
+    },
+    {
+      "id": "pendant-bar-1",
+      "kind": "pendant-globe",
+      "layer": "lighting",
+      "position": [-2.4, 2.45, -3.55],
+      "size": [0.38, 0.38, 0.38],
+      "slots": {
+        "shade": "light",
+        "cable": "metal"
+      },
+      "light": {
+        "power": 35,
+        "kelvin": 2600
+      }
+    },
+    {
+      "id": "pendant-bar-2",
+      "kind": "pendant-globe",
+      "layer": "lighting",
+      "position": [0, 2.45, -3.55],
+      "size": [0.38, 0.38, 0.38],
+      "slots": {
+        "shade": "light",
+        "cable": "metal"
+      },
+      "light": {
+        "power": 35,
+        "kelvin": 2600
+      }
+    },
+    {
+      "id": "pendant-bar-3",
+      "kind": "pendant-globe",
+      "layer": "lighting",
+      "position": [2.4, 2.45, -3.55],
+      "size": [0.38, 0.38, 0.38],
+      "slots": {
+        "shade": "light",
+        "cable": "metal"
+      },
+      "light": {
+        "power": 35,
+        "kelvin": 2600
+      }
+    },
+    {
+      "id": "pendant-lounge-1",
+      "kind": "pendant-globe",
+      "layer": "lighting",
+      "position": [-4.8, 2.6, 2.4],
+      "size": [0.45, 0.45, 0.45],
+      "slots": {
+        "shade": "light",
+        "cable": "metal"
+      },
+      "light": {
+        "power": 40,
+        "kelvin": 2600
+      }
+    },
+    {
+      "id": "pendant-lounge-2",
+      "kind": "pendant-globe",
+      "layer": "lighting",
+      "position": [-3.8, 2.85, 3.1],
+      "size": [0.45, 0.45, 0.45],
+      "slots": {
+        "shade": "light",
+        "cable": "metal"
+      },
+      "light": {
+        "power": 40,
+        "kelvin": 2600
+      }
+    },
+    {
+      "id": "downlight-1",
+      "kind": "downlight",
+      "layer": "lighting",
+      "position": [0, 4.2, 0.6],
+      "size": [0.14, 0.03, 0.14],
+      "slots": {
+        "trim": "metal",
+        "lens": "light"
+      },
+      "light": {
+        "power": 40,
+        "kelvin": 3000
+      },
+      "params": {
+        "light": {
+          "power": 35,
+          "kelvin": 3500
+        }
+      }
+    },
+    {
+      "id": "downlight-2",
+      "kind": "downlight",
+      "layer": "lighting",
+      "position": [3.5, 4.2, 2.6],
+      "size": [0.14, 0.03, 0.14],
+      "slots": {
+        "trim": "metal",
+        "lens": "light"
+      },
+      "light": {
+        "power": 40,
+        "kelvin": 3000
+      },
+      "params": {
+        "light": {
+          "power": 35,
+          "kelvin": 3500
+        }
+      }
+    },
+    {
+      "id": "downlight-3",
+      "kind": "downlight",
+      "layer": "lighting",
+      "position": [-1.5, 4.2, 3.2],
+      "size": [0.14, 0.03, 0.14],
+      "slots": {
+        "trim": "metal",
+        "lens": "light"
+      },
+      "light": {
+        "power": 40,
+        "kelvin": 3000
+      },
+      "params": {
+        "light": {
+          "power": 35,
+          "kelvin": 3500
+        }
+      }
+    },
+    {
+      "id": "downlight-4",
+      "kind": "downlight",
+      "layer": "lighting",
+      "position": [-6.2, 4.2, -1],
+      "size": [0.14, 0.03, 0.14],
+      "slots": {
+        "trim": "metal",
+        "lens": "light"
+      },
+      "light": {
+        "power": 40,
+        "kelvin": 3000
+      },
+      "params": {
+        "light": {
+          "power": 35,
+          "kelvin": 3500
+        }
+      }
+    }
+  ]
+}

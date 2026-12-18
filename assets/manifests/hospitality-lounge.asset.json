@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "assetId": "hospitality-lounge",
+  "version": "1.0.0",
+  "kind": "gallery",
+  "state": "validated",
+  "source": {
+    "blendFile": "assets/blender/studio.blend",
+    "scene": "SCN_hospitality-lounge",
+    "definition": "assets/environments/hospitality-lounge/environment.json"
+  },
+  "exported": {
+    "path": "assets/exports/hospitality-lounge/1.0.0/hospitality-lounge.glb",
+    "sha256": "d95f07af557a9eb334464ddc0e3cda5d39ed4e7793a9114fa51b0cf8253697b4",
+    "bytes": 70484484
+  },
+  "optimized": {
+    "high": {
+      "path": "assets/optimized/hospitality-lounge/1.0.0/high.glb",
+      "sha256": "9fbac7e3987dfeb453fa795cfa3449b0b8b5217c5e226792531b2a143735641d",
+      "bytes": 22725304
+    },
+    "mobile": {
+      "path": "assets/optimized/hospitality-lounge/1.0.0/mobile.glb",
+      "sha256": "67c1b89c2b8b461523b22e2dac16ef31fac1bc55c2bee36d90b554ae05b427a3",
+      "bytes": 10511756
+    },
+    "light": {
+      "path": "assets/optimized/hospitality-lounge/1.0.0/light.glb",
+      "sha256": "2e98ebe00c0d98f752cf9d67da38d8eec540e9be186516edd6b6f67945b8b0d2",
+      "bytes": 6026512
+    },
+    "ultra": {
+      "path": "assets/optimized/hospitality-lounge/1.0.0/ultra.glb",
+      "sha256": "c062c741f156611e9470f5020305c4c346d1b18785c5039945620760a0d43b9e",
+      "bytes": 43497796
+    },
+    "ktx2": true,
+    "geometryCompression": "meshopt"
+  },
+  "posters": [
+    {
+      "presetId": "afternoon",
+      "file": {
+        "path": "assets/renders/hospitality-lounge/1.0.0/afternoon.jpg",
+        "sha256": "845defd1108f5b7281f097f1f04bb69502401172af709b5b0a562c057ff00fd3",
+        "bytes": 129726
+      }
+    },
+    {
+      "presetId": "evening",
+      "file": {
+        "path": "assets/renders/hospitality-lounge/1.0.0/evening.jpg",
+        "sha256": "16296f4af16aa2e0d0dbbdac3a94d4cc99f053c496d0be6824e1decfcd18eab0",
+        "bytes": 210109
+      }
+    },
+    {
+      "presetId": "golden-hour",
+      "file": {
+        "path": "assets/renders/hospitality-lounge/1.0.0/golden-hour.jpg",
+        "sha256": "5d33d5a749644392ed16a39327df0859b1d2665029440309bf5a11cdafc0e5a8",
+        "bytes": 180182
+      }
+    },
+    {
+      "presetId": "morning",
+      "file": {
+        "path": "assets/renders/hospitality-lounge/1.0.0/morning.jpg",
+        "sha256": "b9c111c5b962890302a9355155125647105dd9dc49b320de817128fb3f8812aa",
+        "bytes": 148737
+      }
+    },
+    {
+      "presetId": "night",
+      "file": {
+        "path": "assets/renders/hospitality-lounge/1.0.0/night.jpg",
+        "sha256": "efc02277f65d682b6aac43ab804a976f7363c51291aa69e4cf83c7d4f4ea17e7",
+        "bytes": 187448
+      }
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "errors": 0,
+    "warnings": 0,
+    "report": "assets/reports/hospitality-lounge/1.0.0/validation.json",
+    "at": "2026-12-18T11:05:43.210Z",
+    "checksum": "9fbac7e3987dfeb453fa795cfa3449b0b8b5217c5e226792531b2a143735641d"
+  },
+  "approvals": {
+    "technical": {
+      "status": "pending",
+      "reviewer": null,
+      "at": null,
+      "notes": "",
+      "checksum": null
+    },
+    "visual": {
+      "status": "pending",
+      "reviewer": null,
+      "at": null,
+      "notes": "",
+      "checksum": null
+    }
+  },
+  "published": null,
+  "history": [
+    {
+      "at": "2026-12-18T10:41:50.734Z",
+      "actor": "automation",
+      "event": "export",
+      "from": "source",
+      "to": "exported",
+      "notes": "",
+      "checksum": "d95f07af557a9eb334464ddc0e3cda5d39ed4e7793a9114fa51b0cf8253697b4"
+    },
+    {
+      "at": "2026-12-18T10:50:50.842Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "exported",
+      "to": "optimized",
+      "notes": "tiers light 9932972 B · mobile 10511756 B · high 22725304 B · ultra 43497796 B",
+      "checksum": "9fbac7e3987dfeb453fa795cfa3449b0b8b5217c5e226792531b2a143735641d"
+    },
+    {
+      "at": "2026-12-18T11:01:33.744Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "optimized",
+      "to": "optimized",
+      "notes": "tiers light 6026512 B · mobile 10511756 B · high 22725304 B · ultra 43497796 B",
+      "checksum": "9fbac7e3987dfeb453fa795cfa3449b0b8b5217c5e226792531b2a143735641d"
+    },
+    {
+      "at": "2026-12-18T11:04:42.672Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "optimized",
+      "to": "needs-changes",
+      "notes": "",
+      "checksum": "9fbac7e3987dfeb453fa795cfa3449b0b8b5217c5e226792531b2a143735641d"
+    },
+    {
+      "at": "2026-12-18T11:05:43.210Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "needs-changes",
+      "to": "validated",
+      "notes": "",
+      "checksum": "9fbac7e3987dfeb453fa795cfa3449b0b8b5217c5e226792531b2a143735641d"
+    }
+  ]
+}

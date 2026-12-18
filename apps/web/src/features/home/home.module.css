@@ -1,0 +1,616 @@
+@layer components {
+  .placeholder {
+    font-family: var(--font-annotation);
+  }
+
+  .figIndex {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-accent-ink);
+    margin-inline-end: var(--space-2);
+  }
+
+  /* ── Hero ───────────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    display: grid;
+    min-block-size: max(36rem, 100svh);
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--color-surface-sunken);
+  }
+
+  /* Parallax stage behind the copy; the media layer inside drifts slower than the scroll. */
+  .heroStage {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .heroMedia {
+    position: absolute;
+    inset: 0;
+  }
+
+  .portalHost {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* 3D portal: invisible until its first frame is drawn, then cross-fades over the poster. */
+  .portalCanvas {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity var(--duration-cinematic) var(--ease-architectural);
+  }
+
+  .portalHost[data-portal-ready] .portalCanvas {
+    opacity: 1;
+  }
+
+  /* Legibility scrim: canvas colour at the bottom-left where the copy sits. */
+  .heroMedia::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        to top,
+        var(--color-canvas) 0%,
+        color-mix(in srgb, var(--color-canvas) 55%, transparent) 22%,
+        transparent 45%
+      ),
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-canvas) 80%, transparent) 0%,
+        color-mix(in srgb, var(--color-canvas) 35%, transparent) 38%,
+        transparent 55%
+      );
+  }
+
+  .portal {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-motion='reduced'])) .portal {
+      animation: portalSettle 2.4s var(--ease-architectural) both;
+    }
+  }
+
+  @keyframes portalSettle {
+    from {
+      transform: scale(1.06);
+    }
+  }
+
+  .heroContent {
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: calc(var(--header-height) + var(--space-8)) var(--space-9);
+  }
+
+  .heroTagline {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .heroTitle {
+    max-inline-size: 13ch;
+  }
+
+  .heroDescriptor {
+    max-inline-size: 42ch;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  .heroActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .heroScale {
+    position: absolute;
+    inset-block-end: var(--space-5);
+    inset-inline-end: var(--page-margin);
+    display: none;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-annotation);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-ink-subtle);
+  }
+
+  .heroScaleBar {
+    inline-size: 6rem;
+    block-size: 6px;
+    border: 1px solid currentcolor;
+    border-block-start: 0;
+    background: linear-gradient(
+        90deg,
+        currentcolor 25%,
+        transparent 25% 50%,
+        currentcolor 50% 75%,
+        transparent 75%
+      )
+      bottom / 100% 2px no-repeat;
+  }
+
+  @media (width >= 64rem) {
+    .heroScale {
+      display: flex;
+    }
+  }
+
+  /* ── Intro ──────────────────────────────────────────────────────── */
+  .intro {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .introBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .introHeading {
+    max-inline-size: 22ch;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-4) var(--grid-gutter);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillars li {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-ink);
+  }
+
+  .pillars li:nth-child(2) {
+    transition-delay: 80ms;
+  }
+
+  .pillars li:nth-child(3) {
+    transition-delay: 160ms;
+  }
+
+  .pillars li:nth-child(4) {
+    transition-delay: 240ms;
+  }
+
+  .pillarIndex {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: var(--text-xl);
+    color: var(--color-accent-ink);
+  }
+
+  .pillarTitle {
+    font-size: var(--text-lg);
+  }
+
+  @media (width >= 64rem) {
+    .intro {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: calc(var(--grid-gutter) * 3);
+    }
+
+    .pillars {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* ── Featured ───────────────────────────────────────────────────── */
+  .featured {
+    display: grid;
+    gap: var(--space-8) var(--grid-gutter);
+  }
+
+  .featuredStack {
+    display: grid;
+    gap: var(--space-8) var(--grid-gutter);
+  }
+
+  @media (width >= 40rem) {
+    .featuredStack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .featured {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+
+    .featuredStack {
+      grid-template-columns: minmax(0, 1fr);
+      margin-block-start: var(--space-9);
+    }
+  }
+
+  /* ── Blueprint to reality ───────────────────────────────────────── */
+
+  /* "Every room begins as a line": a ground line draws, then a line morphs into an arch. */
+  .lineToArch {
+    display: block;
+    inline-size: 7rem;
+    margin-block-end: var(--space-6);
+    color: var(--color-accent-ink);
+    fill: none;
+    stroke: currentcolor;
+    stroke-linecap: square;
+  }
+
+  .lineToArchGround {
+    stroke-width: 1.5;
+  }
+
+  .lineToArchShape {
+    stroke-width: 2.5;
+  }
+
+  .stage {
+    display: grid;
+    gap: var(--space-6) var(--grid-gutter);
+  }
+
+  .stageSteps {
+    display: grid;
+    gap: var(--space-3) var(--grid-gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .stageSteps li {
+    padding-block-start: var(--space-3);
+    border-block-start: var(--rule);
+    transition:
+      color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .stage[data-step='plan'] [data-step-id='plan'],
+  .stage[data-step='volume'] [data-step-id='volume'],
+  .stage[data-step='reality'] [data-step-id='reality'] {
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .stageFrame {
+    display: grid;
+    gap: var(--space-5) var(--grid-gutter);
+  }
+
+  .stageLayer {
+    min-inline-size: 0;
+  }
+
+  .plan {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border: var(--rule);
+    background-color: var(--color-blueprint-paper);
+    background-image:
+      linear-gradient(var(--color-construction) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-construction) 1px, transparent 1px);
+    background-size: 1.5rem 1.5rem;
+    color: var(--color-blueprint);
+    fill: none;
+    stroke-linecap: square;
+  }
+
+  .planHeavy {
+    stroke: currentcolor;
+    stroke-width: 2.25;
+  }
+
+  .planMedium {
+    stroke: currentcolor;
+    stroke-width: 1.25;
+  }
+
+  .planLight {
+    stroke: currentcolor;
+    stroke-opacity: 0.7;
+    stroke-width: 0.8;
+  }
+
+  .planAccent {
+    stroke: currentcolor;
+    stroke-opacity: 0.55;
+    stroke-width: 0.8;
+  }
+
+  .planLabel {
+    fill: currentcolor;
+    stroke: none;
+    font-family: var(--font-annotation);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
+
+  /* Static (no JS / reduced motion): steps in a row, plan beside the render. */
+  @media (width >= 48rem) {
+    .stageSteps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stage:not([data-animated]) .stageFrame {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+  }
+
+  /* Animated: the layers stack in one 16:10 frame and cross-fade. */
+  .stage[data-animated] .stageFrame {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  /* Pinned: the whole frame must fit under the header. */
+  @media (width >= 64rem) {
+    .stage[data-animated] .stageFrame {
+      inline-size: min(100%, calc((100svh - var(--header-height) - var(--space-8)) * 1.6));
+      justify-self: end;
+    }
+  }
+
+  .stage[data-animated] .stageLayer {
+    grid-area: 1 / 1;
+  }
+
+  .stage[data-animated] [data-layer='volume'],
+  .stage[data-animated] [data-layer='reality'] {
+    opacity: 0;
+  }
+
+  .stage[data-animated] [data-layer='volume'] {
+    aspect-ratio: 16 / 10;
+    border: var(--rule);
+  }
+
+  @media (width >= 64rem) {
+    .stage[data-animated] {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      align-items: center;
+    }
+
+    .stage[data-animated] .stageSteps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+      font-size: var(--text-base);
+    }
+  }
+
+  /* ── Philosophy ─────────────────────────────────────────────────── */
+  .philosophy {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .philosophyHead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .philosophyColumns {
+    display: grid;
+    gap: var(--grid-gutter);
+  }
+
+  @media (width >= 48rem) {
+    .philosophyColumns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 64rem) {
+    .philosophy {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: calc(var(--grid-gutter) * 3);
+      align-items: start;
+    }
+  }
+
+  .philosophyColumn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-ink);
+  }
+
+  .philosophyColumn ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-ink-muted);
+  }
+
+  /* ── Disciplines ────────────────────────────────────────────────── */
+  .disciplines {
+    display: grid;
+    gap: var(--space-7) var(--grid-gutter);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  .disciplineColumn {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block-start: var(--space-4);
+    border-block-start: var(--rule);
+  }
+
+  .disciplineIndex {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-accent-ink);
+  }
+
+  .disciplineColumn ul {
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .disciplineColumn li a {
+    display: block;
+    padding-block: var(--space-2);
+    border-block-end: var(--rule);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .disciplineColumn li a:hover {
+    color: var(--color-accent-ink);
+  }
+
+  /* ── Anatomy ────────────────────────────────────────────────────── */
+  .anatomy {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .anatomyText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  @media (width >= 64rem) {
+    .anatomy {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: calc(var(--grid-gutter) * 3);
+    }
+  }
+
+  /* ── Process ────────────────────────────────────────────────────── */
+  .process {
+    display: grid;
+    gap: var(--space-6) var(--grid-gutter);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .processStep {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block-start: var(--space-4);
+    border-block-start: 2px solid var(--color-ink);
+  }
+
+  .processStep:nth-child(2) {
+    transition-delay: 60ms;
+  }
+
+  .processStep:nth-child(3) {
+    transition-delay: 120ms;
+  }
+
+  .processStep:nth-child(4) {
+    transition-delay: 180ms;
+  }
+
+  .processStep:nth-child(5) {
+    transition-delay: 240ms;
+  }
+
+  .processStep:nth-child(6) {
+    transition-delay: 300ms;
+  }
+
+  .processIndex {
+    font-family: var(--font-annotation);
+    font-size: var(--text-xs);
+    color: var(--color-accent-ink);
+  }
+
+  .processSummary {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  /* ── Gallery teaser ─────────────────────────────────────────────── */
+  .galleryTeaser {
+    display: grid;
+    gap: var(--grid-gutter);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .galleryTeaserLink {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .galleryTeaserLink > :first-child {
+    transition: transform var(--duration-slow) var(--ease-architectural);
+  }
+
+  .galleryTeaserLink:hover > :first-child {
+    transform: scale(1.03);
+  }
+
+  .galleryTeaserTitle {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding: var(--space-8) var(--space-4) var(--space-4);
+    background: linear-gradient(to top, rgb(20 19 17 / 70%), transparent);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+  }
+
+  .galleryNote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+}

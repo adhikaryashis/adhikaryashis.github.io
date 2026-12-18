@@ -1,0 +1,192 @@
+{
+  "$comment": "Scene template input for studio_bpy (build-scene). glTF axes: metres, Y up, -Z north. The colonnade is generated from `portals`; everything else is placed by base centre.",
+  "glazingBearingDeg": 0,
+  "shell": null,
+  "portals": {
+    "count": 10,
+    "firstZ": 2,
+    "spacing": 3.2,
+    "outer": [7, 8.2],
+    "aperture": [3.6, 6],
+    "taper": 0.12,
+    "depth": 0.9,
+    "nested": {
+      "inset": 0.32,
+      "depth": 0.45
+    },
+    "layer": "structure",
+    "materials": {
+      "frame": "stone"
+    },
+    "ceiling": {
+      "y": 8.2,
+      "thickness": 0.6,
+      "gap": 0.9,
+      "startZ": 7,
+      "layer": "ceiling",
+      "slot": "stone"
+    },
+    "uplights": {
+      "every": 3,
+      "power": 60,
+      "kelvin": 2900
+    }
+  },
+  "items": [
+    {
+      "id": "floor",
+      "kind": "box",
+      "layer": "floor",
+      "position": [0, -0.3, -12.75],
+      "size": [7.6, 0.3, 39.5],
+      "slot": "floor",
+      "params": {
+        "tiles": [1.2, 0.6]
+      }
+    },
+    {
+      "id": "wall-east",
+      "kind": "box",
+      "layer": "walls",
+      "position": [3.65, 0, -12.75],
+      "size": [0.3, 8.8, 39.5],
+      "slot": "stone"
+    },
+    {
+      "id": "wall-west",
+      "kind": "box",
+      "layer": "walls",
+      "position": [-3.65, 0, -12.75],
+      "size": [0.3, 8.8, 39.5],
+      "slot": "stone"
+    },
+    {
+      "id": "courtyard-floor",
+      "kind": "box",
+      "layer": "floor",
+      "exterior": true,
+      "position": [0, -0.3, -38],
+      "size": [14, 0.3, 11],
+      "slot": "floor",
+      "params": {
+        "tiles": [0.9, 0.9],
+        "bond": "stack"
+      }
+    },
+    {
+      "id": "courtyard-wall-north",
+      "kind": "box",
+      "layer": "decor",
+      "exterior": true,
+      "position": [0, 0, -43.7],
+      "size": [14.4, 7.5, 0.4],
+      "slot": "stone"
+    },
+    {
+      "id": "courtyard-wall-east",
+      "kind": "box",
+      "layer": "decor",
+      "exterior": true,
+      "position": [7, 0, -38],
+      "size": [0.4, 7.5, 11],
+      "slot": "stone"
+    },
+    {
+      "id": "courtyard-wall-west",
+      "kind": "box",
+      "layer": "decor",
+      "exterior": true,
+      "position": [-7, 0, -38],
+      "size": [0.4, 7.5, 11],
+      "slot": "stone"
+    },
+    {
+      "id": "pool",
+      "kind": "pool",
+      "layer": "decor",
+      "exterior": true,
+      "position": [0, 0, -37.2],
+      "size": [3.2, 0.16, 6],
+      "slots": {
+        "coping": "stone",
+        "water": "water"
+      }
+    },
+    {
+      "id": "olive-tree",
+      "kind": "tree",
+      "layer": "decor",
+      "exterior": true,
+      "position": [0, 0.5, -41.6],
+      "size": [4.2, 5.6, 4.2],
+      "slots": {
+        "trunk": "bark",
+        "canopy": "planting"
+      }
+    },
+    {
+      "id": "tree-bed",
+      "kind": "box",
+      "layer": "decor",
+      "exterior": true,
+      "position": [0, 0, -41.6],
+      "size": [3, 0.5, 3],
+      "slot": "stone",
+      "params": {
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "bench-east",
+      "kind": "box",
+      "layer": "decor",
+      "exterior": true,
+      "position": [4.6, 0, -36.5],
+      "size": [0.6, 0.45, 2.6],
+      "slot": "stone",
+      "params": {
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "bench-west",
+      "kind": "box",
+      "layer": "decor",
+      "exterior": true,
+      "position": [-4.6, 0, -36.5],
+      "size": [0.6, 0.45, 2.6],
+      "slot": "stone",
+      "params": {
+        "bevel": 0.02
+      }
+    },
+    {
+      "id": "planting-east",
+      "kind": "plant",
+      "layer": "decor",
+      "exterior": true,
+      "position": [5.4, 0, -41.8],
+      "size": [2.4, 1.2, 2.4],
+      "slots": {
+        "foliage": "planting"
+      },
+      "params": {
+        "pot": false
+      }
+    },
+    {
+      "id": "planting-west",
+      "kind": "plant",
+      "layer": "decor",
+      "exterior": true,
+      "position": [-5.4, 0, -41.8],
+      "size": [2.4, 1.2, 2.4],
+      "slots": {
+        "foliage": "planting"
+      },
+      "params": {
+        "pot": false
+      }
+    }
+  ]
+}

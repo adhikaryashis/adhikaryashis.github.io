@@ -1,0 +1,29 @@
+{
+  "name": "@studio/automation",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local asset pipeline and build tooling: Blender adapter, sourcing, optimization, validation, approval, publishing, image/OG generation, CSP injection, web audit, LFS budget.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@studio/asset-inspection": "0.1.0",
+    "@studio/asset-schema": "0.1.0",
+    "draco3dgltf": "1.5.9",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "~1.2.0",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/hanken-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "opentype.js": "^2.0.2"
+  }
+}

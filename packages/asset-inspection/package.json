@@ -1,0 +1,21 @@
+{
+  "name": "@studio/asset-inspection",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Pure glTF inspection (geometry, materials, textures, LOD, performance), budget recommendations and JSON/Markdown quality reports. Lab and automation only — never imported by the public website.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@studio/asset-schema": "0.1.0",
+    "ktx-parse": "^1.1.0"
+  }
+}

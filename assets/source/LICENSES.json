@@ -1,0 +1,1397 @@
+{
+  "schemaVersion": 1,
+  "policy": "Only CC0-1.0 assets are accepted. Each entry records the provider, asset page, licence URL, verification method, retrieval date and SHA-256 of every derived file.",
+  "assets": [
+    {
+      "material": "travertine",
+      "kind": "texture",
+      "provider": "ambientCG",
+      "assetId": "Travertine009",
+      "title": "Travertine 009",
+      "authors": [
+        "ambientCG"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "sourceUrl": "https://ambientcg.com/view?id=Travertine009",
+      "verification": "Resolved through the official ambientCG API; ambientCG publishes every asset under CC0-1.0 (https://docs.ambientcg.com/license/).",
+      "retrievedAt": "2026-12-16T09:36:44.564Z",
+      "downloads": [
+        {
+          "url": "https://ambientcg.com/get?file=Travertine009_2K-JPG.zip",
+          "bytes": 9116254
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/travertine/baseColor.jpg",
+          "sha256": "24086914b3a45bba51fe03d0b10647fce83036e59a185cb2823dbab51d10eaa9",
+          "bytes": 591611
+        },
+        {
+          "path": "assets/source/textures/travertine/normal.jpg",
+          "sha256": "ec0ffa4f37502e90b0d9cb43475359472f24d269020cadb0f815c2223c346950",
+          "bytes": 118977
+        },
+        {
+          "path": "assets/source/textures/travertine/orm.jpg",
+          "sha256": "002f7e381195422042b69696ea88501ee1f9418dd7b38a4c201b2b2fb06609a1",
+          "bytes": 541123
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "carrara-marble",
+      "kind": "texture",
+      "provider": "Poly Haven",
+      "assetId": "marble_01",
+      "title": "Marble 01",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/marble_01",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:36:45.576Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg",
+          "bytes": 1269188
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/marble_01/marble_01_nor_gl_2k.png",
+          "bytes": 1811923
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_arm_2k.jpg",
+          "bytes": 214100
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/carrara-marble/baseColor.jpg",
+          "sha256": "7218c53a4fcace5912f3fb28b01ca0baad7e95a28ca8301e3061822f7f3f63d5",
+          "bytes": 524116
+        },
+        {
+          "path": "assets/source/textures/carrara-marble/normal.jpg",
+          "sha256": "73cceffa7d1fc668ff48dbc2a47ec8a989b7faa2574007f5c701ea9cbe08464c",
+          "bytes": 427702
+        },
+        {
+          "path": "assets/source/textures/carrara-marble/orm.jpg",
+          "sha256": "08b9776ba2fe8ecd3866bf3e64dd4cb8c885c446e9b194f6672b7f8fcc4bf2a2",
+          "bytes": 520492
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "nero-marquina",
+      "kind": "texture",
+      "provider": "ambientCG",
+      "assetId": "Marble016",
+      "title": "Marble 016",
+      "authors": [
+        "ambientCG"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "sourceUrl": "https://ambientcg.com/view?id=Marble016",
+      "verification": "Resolved through the official ambientCG API; ambientCG publishes every asset under CC0-1.0 (https://docs.ambientcg.com/license/).",
+      "retrievedAt": "2026-12-16T09:36:48.957Z",
+      "downloads": [
+        {
+          "url": "https://ambientcg.com/get?file=Marble016_2K-JPG.zip",
+          "bytes": 11923140
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/nero-marquina/baseColor.jpg",
+          "sha256": "a84d0d337ea4cb0b1584a61f6b8b5d69a29f4a00557be5e13b4240cfde96e8c6",
+          "bytes": 1023221
+        },
+        {
+          "path": "assets/source/textures/nero-marquina/normal.jpg",
+          "sha256": "a5c50f65f88ebc325dc3f26c58877ea3077da735e6674b2a7e741fa3aa2d43c7",
+          "bytes": 143364
+        },
+        {
+          "path": "assets/source/textures/nero-marquina/orm.jpg",
+          "sha256": "1713434f7b6bf2a547746a427858e956ad6d821ef83e10f331de023441d0df6f",
+          "bytes": 657747
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "natural-oak",
+      "kind": "texture",
+      "provider": "Poly Haven",
+      "assetId": "oak_veneer_01",
+      "title": "Oak Veneer 01",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/oak_veneer_01",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:36:54.538Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_diff_2k.jpg",
+          "bytes": 2831117
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/oak_veneer_01/oak_veneer_01_nor_gl_2k.png",
+          "bytes": 20978522
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/oak_veneer_01/oak_veneer_01_arm_2k.jpg",
+          "bytes": 4469311
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/natural-oak/baseColor.jpg",
+          "sha256": "051baad447f38a7f2fedc4f2684d2ac4d809f6b11a8eb4ba75f307848eeadd82",
+          "bytes": 764392
+        },
+        {
+          "path": "assets/source/textures/natural-oak/normal.jpg",
+          "sha256": "62071b12742ab1c637b6abe45992c306079f14ed9dd961800eb6bb0e0673a3e3",
+          "bytes": 1651122
+        },
+        {
+          "path": "assets/source/textures/natural-oak/orm.jpg",
+          "sha256": "7f9e19d171b531201412ca0675c21e40b291db4bee7ba8b0f5afce4a5e2cbdcd",
+          "bytes": 3501067
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "walnut",
+      "kind": "texture",
+      "provider": "Poly Haven",
+      "assetId": "american_walnut_veneer",
+      "title": "American Walnut Veneer",
+      "authors": [
+        "Jenelle van Heerden"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/american_walnut_veneer",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:36:58.429Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/american_walnut_veneer/american_walnut_veneer_diff_2k.jpg",
+          "bytes": 2418767
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/american_walnut_veneer/american_walnut_veneer_nor_gl_2k.png",
+          "bytes": 19650355
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/american_walnut_veneer/american_walnut_veneer_arm_2k.jpg",
+          "bytes": 2963805
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/walnut/baseColor.jpg",
+          "sha256": "8021eb419f88710a309fad50deb44b69db7193771ff1d6829955a117e664c4b7",
+          "bytes": 615078
+        },
+        {
+          "path": "assets/source/textures/walnut/normal.jpg",
+          "sha256": "4603155c0d5135a9da0eae2ff090a13961b9e97b1009ffee687186f2db4ef693",
+          "bytes": 1114000
+        },
+        {
+          "path": "assets/source/textures/walnut/orm.jpg",
+          "sha256": "3d16c1e45922614964f31fd2478b22b1d770c3b629e5153a9d8077ae688a42fe",
+          "bytes": 1857424
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "microcement",
+      "kind": "texture",
+      "provider": "Poly Haven",
+      "assetId": "plaster_grey_04",
+      "title": "Plaster Grey 04",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/plaster_grey_04",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:37:06.442Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plaster_grey_04/plaster_grey_04_diff_2k.jpg",
+          "bytes": 1987693
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/plaster_grey_04/plaster_grey_04_nor_gl_2k.png",
+          "bytes": 25370502
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plaster_grey_04/plaster_grey_04_arm_2k.jpg",
+          "bytes": 841220
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/microcement/baseColor.jpg",
+          "sha256": "bd9821d215466ee949fe502b0c01f04a792fd640fcc5def6673eaf85fdbdc8d9",
+          "bytes": 948556
+        },
+        {
+          "path": "assets/source/textures/microcement/normal.jpg",
+          "sha256": "1068d9501971949d43f9d949140c6c0598065c885e81f8e3f076d7a582bf7493",
+          "bytes": 3916824
+        },
+        {
+          "path": "assets/source/textures/microcement/orm.jpg",
+          "sha256": "16b0b05b0118a2cdd6d4040ecaf9deaaebda8e6586742c96d474d48a936ed825",
+          "bytes": 1718385
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "lime-plaster",
+      "kind": "texture",
+      "provider": "Poly Haven",
+      "assetId": "white_plaster_02",
+      "title": "White Plaster 02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/white_plaster_02",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:37:13.534Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg",
+          "bytes": 2568315
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/white_plaster_02/white_plaster_02_nor_gl_2k.png",
+          "bytes": 24664332
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_arm_2k.jpg",
+          "bytes": 894383
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/lime-plaster/baseColor.jpg",
+          "sha256": "e6db4013f8d09fb54d22b8e620f9776ac4012361a3afadf4e6eda27c0e56ffae",
+          "bytes": 1330757
+        },
+        {
+          "path": "assets/source/textures/lime-plaster/normal.jpg",
+          "sha256": "a0c9d2234b6fb50e5fb0a314030fa49c045e9154c26e691d8b9c87509eac51d5",
+          "bytes": 3411787
+        },
+        {
+          "path": "assets/source/textures/lime-plaster/orm.jpg",
+          "sha256": "edcfaf9ea1020cc63d13a6a00adca6b122403176bb52fb67d5fe5e22a66f9e4d",
+          "bytes": 1892328
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "boucle",
+      "kind": "texture",
+      "provider": "Poly Haven",
+      "assetId": "wool_boucle",
+      "title": "Wool Boucle",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/wool_boucle",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:37:15.457Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wool_boucle/wool_boucle_diff_2k.jpg",
+          "bytes": 4608820
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/wool_boucle/wool_boucle_nor_gl_2k.png",
+          "bytes": 27567257
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/wool_boucle/wool_boucle_arm_2k.jpg",
+          "bytes": 6250253
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/boucle/baseColor.jpg",
+          "sha256": "02a48f4702f27015b89160883b57d67360e0bccf9ffb68ed00035f156ec31011",
+          "bytes": 915469
+        },
+        {
+          "path": "assets/source/textures/boucle/normal.jpg",
+          "sha256": "b629d9a31306d425dbf9e311649fde744d0c711147697404dbcc82625bbecd65",
+          "bytes": 3281919
+        },
+        {
+          "path": "assets/source/textures/boucle/orm.jpg",
+          "sha256": "04b80839feec309fa82bbdc025c1706164d1b72be44464b5402e054bd84cdf1d",
+          "bytes": 3688400
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "linen",
+      "kind": "texture",
+      "provider": "Poly Haven",
+      "assetId": "rough_linen",
+      "title": "Rough Linen",
+      "authors": [
+        "colormass",
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/rough_linen",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:37:16.829Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg",
+          "bytes": 3607181
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/rough_linen/rough_linen_nor_gl_2k.png",
+          "bytes": 22196908
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_arm_2k.jpg",
+          "bytes": 5194705
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/linen/baseColor.jpg",
+          "sha256": "11684258a6af2e796e4ec9a99e2ff104d3b9d0b20284dd4f05e7817711487dc6",
+          "bytes": 1081423
+        },
+        {
+          "path": "assets/source/textures/linen/normal.jpg",
+          "sha256": "5dde7ee0f2ee54d1393cfc7f74c93db5208075e1fc9d246e308d4a9a93bc61b9",
+          "bytes": 3346974
+        },
+        {
+          "path": "assets/source/textures/linen/orm.jpg",
+          "sha256": "40bbea622de8d3681d69a4e383b0809dfcd3f1727940df0e69186338cad2b213",
+          "bytes": 4041571
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "brushed-brass",
+      "kind": "texture",
+      "provider": "ambientCG",
+      "assetId": "Metal009",
+      "title": "Metal 009",
+      "authors": [
+        "ambientCG"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "sourceUrl": "https://ambientcg.com/view?id=Metal009",
+      "verification": "Resolved through the official ambientCG API; ambientCG publishes every asset under CC0-1.0 (https://docs.ambientcg.com/license/).",
+      "retrievedAt": "2026-12-16T09:37:19.576Z",
+      "downloads": [
+        {
+          "url": "https://ambientcg.com/get?file=Metal009_2K-JPG.zip",
+          "bytes": 16660145
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/brushed-brass/normal.jpg",
+          "sha256": "a116450ebc5ae64fa7f05730ff3099c400fd002756d981c1d4c0c69bd560ed61",
+          "bytes": 1361932
+        },
+        {
+          "path": "assets/source/textures/brushed-brass/orm.jpg",
+          "sha256": "5c856ce0b8595252a270d39ff4b03903a87df13a3304a1c45ddcfda47ac67d84",
+          "bytes": 1638305
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "bronze",
+      "kind": "texture",
+      "provider": "ambientCG",
+      "assetId": "Metal009",
+      "title": "Metal 009",
+      "authors": [
+        "ambientCG"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "sourceUrl": "https://ambientcg.com/view?id=Metal009",
+      "verification": "Resolved through the official ambientCG API; ambientCG publishes every asset under CC0-1.0 (https://docs.ambientcg.com/license/).",
+      "retrievedAt": "2026-12-16T09:37:22.139Z",
+      "downloads": [
+        {
+          "url": "https://ambientcg.com/get?file=Metal009_2K-JPG.zip",
+          "bytes": 16660145
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/bronze/normal.jpg",
+          "sha256": "a116450ebc5ae64fa7f05730ff3099c400fd002756d981c1d4c0c69bd560ed61",
+          "bytes": 1361932
+        },
+        {
+          "path": "assets/source/textures/bronze/orm.jpg",
+          "sha256": "84efbbe43c3d7baf9122ade7762d68cb5bbd7766943be0dcbe10b08e780034e6",
+          "bytes": 1643377
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "hdri-morning",
+      "kind": "hdri",
+      "provider": "Poly Haven",
+      "assetId": "spruit_sunrise",
+      "title": "Spruit Sunrise",
+      "authors": [
+        "Greg Zaal"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/spruit_sunrise",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:40:56.019Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/spruit_sunrise_2k.hdr",
+          "bytes": 5934209
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/spruit_sunrise_1k.hdr",
+          "bytes": 1500948
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/hdri/morning/2k.hdr",
+          "sha256": "be35af1e825dc7506df48bf86568f9c05f8a8552cf57edf36beb16e54534ec57",
+          "bytes": 5934209
+        },
+        {
+          "path": "assets/source/hdri/morning/1k.hdr",
+          "sha256": "38199a31e945906f6778431e989256a92d9d78b0cfc0f902accad9f5244bf50f",
+          "bytes": 1500948
+        }
+      ]
+    },
+    {
+      "material": "hdri-afternoon",
+      "kind": "hdri",
+      "provider": "Poly Haven",
+      "assetId": "kloofendal_48d_partly_cloudy_puresky",
+      "title": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:40:56.402Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+          "bytes": 5451493
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+          "bytes": 1435119
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/hdri/afternoon/2k.hdr",
+          "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+          "bytes": 5451493
+        },
+        {
+          "path": "assets/source/hdri/afternoon/1k.hdr",
+          "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798",
+          "bytes": 1435119
+        }
+      ]
+    },
+    {
+      "material": "hdri-golden-hour",
+      "kind": "hdri",
+      "provider": "Poly Haven",
+      "assetId": "rooitou_park",
+      "title": "Rooitou Park",
+      "authors": [
+        "Greg Zaal"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/rooitou_park",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:41:05.090Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/rooitou_park_2k.hdr",
+          "bytes": 6555692
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/rooitou_park_1k.hdr",
+          "bytes": 1588504
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/hdri/golden-hour/2k.hdr",
+          "sha256": "9543b866207bd3d0fbe825c7fda2f72f8b70fa9e73ab287036f0dd92debbb51b",
+          "bytes": 6555692
+        },
+        {
+          "path": "assets/source/hdri/golden-hour/1k.hdr",
+          "sha256": "af15cb5ca49de469e2ee74fcb6622cb32b36e3f9ee95504fc762d9c3d62c5163",
+          "bytes": 1588504
+        }
+      ]
+    },
+    {
+      "material": "hdri-evening",
+      "kind": "hdri",
+      "provider": "Poly Haven",
+      "assetId": "belfast_sunset_puresky",
+      "title": "Belfast Sunset (Pure Sky)",
+      "authors": [
+        "Greg Zaal",
+        "Dimitrios Savva",
+        "Jarod Guest"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/belfast_sunset_puresky",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:41:05.540Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/belfast_sunset_puresky_2k.hdr",
+          "bytes": 4563204
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/belfast_sunset_puresky_1k.hdr",
+          "bytes": 1190247
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/hdri/evening/2k.hdr",
+          "sha256": "273003109ca1cfb798ce6b96e09ac8440f763d0ef0c376bbe77492613540b4a3",
+          "bytes": 4563204
+        },
+        {
+          "path": "assets/source/hdri/evening/1k.hdr",
+          "sha256": "cec532d8dd382bcdca98d7010fa951a782f3295f98e8bd72ee453be8d0a64e98",
+          "bytes": 1190247
+        }
+      ]
+    },
+    {
+      "material": "hdri-night",
+      "kind": "hdri",
+      "provider": "Poly Haven",
+      "assetId": "satara_night_no_lamps",
+      "title": "Satara Night (No Lamps)",
+      "authors": [
+        "Greg Zaal"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/satara_night_no_lamps",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-16T09:41:10.742Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/satara_night_no_lamps_2k.hdr",
+          "bytes": 7492509
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/satara_night_no_lamps_1k.hdr",
+          "bytes": 1859650
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/hdri/night/2k.hdr",
+          "sha256": "627b273777d1773a2a030630b02f28ad50990668f2d2e2f4d216891115a4ec50",
+          "bytes": 7492509
+        },
+        {
+          "path": "assets/source/hdri/night/1k.hdr",
+          "sha256": "2184494e4ac9b2ff94ad0f02fb1d26bcee356658f9693b56507b8335db546064",
+          "bytes": 1859650
+        }
+      ]
+    },
+    {
+      "material": "olive-bark",
+      "kind": "texture",
+      "provider": "Poly Haven",
+      "assetId": "bark_brown_02",
+      "title": "Bark Brown 02",
+      "authors": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/bark_brown_02",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:08.407Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_diff_2k.jpg",
+          "bytes": 2356592
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/bark_brown_02/bark_brown_02_nor_gl_2k.png",
+          "bytes": 9323032
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/bark_brown_02/bark_brown_02_arm_2k.jpg",
+          "bytes": 849538
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/olive-bark/baseColor.jpg",
+          "sha256": "61109e9a297e24ff4adfa743431f57f937bcf9cfd53b6a9108dd3bf51f4a7444",
+          "bytes": 1200636
+        },
+        {
+          "path": "assets/source/textures/olive-bark/normal.jpg",
+          "sha256": "674937ce02399a1d551af3d59a07e6b23b77cd8d995c338a5287a8b428922a85",
+          "bytes": 3730998
+        },
+        {
+          "path": "assets/source/textures/olive-bark/orm.jpg",
+          "sha256": "e6b35bacb16d9777d91e432e31b0d8f9751b711920a0298ad132d5146b05515d",
+          "bytes": 1760756
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "leaf-card",
+      "kind": "texture",
+      "provider": "ambientCG",
+      "assetId": "LeafSet022",
+      "title": "Leaf Set 022",
+      "authors": [
+        "ambientCG"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "sourceUrl": "https://ambientcg.com/view?id=LeafSet022",
+      "verification": "Resolved through the official ambientCG API; ambientCG publishes every asset under CC0-1.0 (https://docs.ambientcg.com/license/).",
+      "retrievedAt": "2026-12-17T12:48:40.567Z",
+      "downloads": [
+        {
+          "url": "https://ambientcg.com/get?file=LeafSet022_2K-JPG.zip",
+          "bytes": 11273410
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/leaf-card/baseColor.png",
+          "sha256": "40dd3da759a96f3a801f0dbe8c74dbb0c199180674f4fee520ad8cb65bb1379b",
+          "bytes": 5101680
+        },
+        {
+          "path": "assets/source/textures/leaf-card/normal.jpg",
+          "sha256": "769cc8243950f2d8160cd98d96a5c5e5fde8de7b198a2685bf9ff1d54bc34ca8",
+          "bytes": 669307
+        },
+        {
+          "path": "assets/source/textures/leaf-card/orm.jpg",
+          "sha256": "505e7836510a5ae1dbb5c511b643a24c59d75721307972e332b3e65ddca52e96",
+          "bytes": 564644
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "honey-onyx",
+      "kind": "texture",
+      "provider": "ambientCG",
+      "assetId": "Onyx007",
+      "title": "Onyx 007",
+      "authors": [
+        "ambientCG"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://docs.ambientcg.com/license/",
+      "sourceUrl": "https://ambientcg.com/view?id=Onyx007",
+      "verification": "Resolved through the official ambientCG API; ambientCG publishes every asset under CC0-1.0 (https://docs.ambientcg.com/license/).",
+      "retrievedAt": "2026-12-17T12:48:17.331Z",
+      "downloads": [
+        {
+          "url": "https://ambientcg.com/get?file=Onyx007_2K-JPG.zip",
+          "bytes": 10721626
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/textures/honey-onyx/baseColor.jpg",
+          "sha256": "930b65261938851db5775c10056d24434ce4800382fa3376271f030c078e4377",
+          "bytes": 603267
+        },
+        {
+          "path": "assets/source/textures/honey-onyx/normal.jpg",
+          "sha256": "c49756e34e9268523bd4695f2aaf630c1f8de354d7db793559ed42d1dfbeb405",
+          "bytes": 103438
+        },
+        {
+          "path": "assets/source/textures/honey-onyx/orm.jpg",
+          "sha256": "398579a91d0ae5658f19f591d1a6f50b5d34027cf4756c643667ca005a29ddf0",
+          "bytes": 466753
+        }
+      ],
+      "derivation": "Resized/packed to baseColor.jpg, normal.jpg, orm.jpg; base colour and roughness means calibrated to assets/materials/library.json (automation/src/sourcing/calibrate.ts)."
+    },
+    {
+      "material": "model-armchair",
+      "kind": "model",
+      "provider": "Poly Haven",
+      "assetId": "modern_arm_chair_01",
+      "title": "Modern Arm Chair 01",
+      "authors": [
+        "Vibrant Nordic"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/modern_arm_chair_01",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:18.336Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/modern_arm_chair_01/modern_arm_chair_01_2k.gltf",
+          "bytes": 5121
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modern_arm_chair_01/modern_arm_chair_01_pillow_diff_2k.jpg",
+          "bytes": 843013
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modern_arm_chair_01/modern_arm_chair_01_pillow_nor_gl_2k.jpg",
+          "bytes": 1074878
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_arm_chair_01/modern_arm_chair_01.bin",
+          "bytes": 240728
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modern_arm_chair_01/modern_arm_chair_01_legs_diff_2k.jpg",
+          "bytes": 1660925
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modern_arm_chair_01/modern_arm_chair_01_legs_arm_2k.jpg",
+          "bytes": 2144468
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modern_arm_chair_01/modern_arm_chair_01_legs_nor_gl_2k.jpg",
+          "bytes": 2076117
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modern_arm_chair_01/modern_arm_chair_01_pillow_arm_2k.jpg",
+          "bytes": 1176399
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/models/armchair/modern_arm_chair_01.gltf",
+          "sha256": "eb971ed98af1ce3d4cc93a058ceee5c31dbd185f99aa3d86938d366820943414",
+          "bytes": 5121
+        },
+        {
+          "path": "assets/source/models/armchair/textures/modern_arm_chair_01_pillow_diff_2k.jpg",
+          "sha256": "20a8b41bd14552643c1355587ec1198cb8c5f1f7dea50dc71dbb0f6a826adfc1",
+          "bytes": 843013
+        },
+        {
+          "path": "assets/source/models/armchair/textures/modern_arm_chair_01_pillow_nor_gl_2k.jpg",
+          "sha256": "dfd11d444ba0a6c1a16304f91c10ef2a2a525180f6a46ca57c2d55c196ff39de",
+          "bytes": 1074878
+        },
+        {
+          "path": "assets/source/models/armchair/modern_arm_chair_01.bin",
+          "sha256": "8755f2f498c0bb165660379d1b045465751c16bbeaf553c8dd76bb14c16d1ff6",
+          "bytes": 240728
+        },
+        {
+          "path": "assets/source/models/armchair/textures/modern_arm_chair_01_legs_diff_2k.jpg",
+          "sha256": "a3a289f3265d77e120e81aebdd9107b612609b077190e842389b5cd32bbf9a3d",
+          "bytes": 1660925
+        },
+        {
+          "path": "assets/source/models/armchair/textures/modern_arm_chair_01_legs_arm_2k.jpg",
+          "sha256": "38a2b11cdfb18aeed9804fee38de93d8fd856f53ad9448ee877833ba25643f15",
+          "bytes": 2144468
+        },
+        {
+          "path": "assets/source/models/armchair/textures/modern_arm_chair_01_legs_nor_gl_2k.jpg",
+          "sha256": "5a57c6b8de10b79d7d2b5540bcb864f4c3c0b4f81c6ef2c5f61470e88620c4a7",
+          "bytes": 2076117
+        },
+        {
+          "path": "assets/source/models/armchair/textures/modern_arm_chair_01_pillow_arm_2k.jpg",
+          "sha256": "3c98a68f8d4d9045082d1af97994ff564dc4f8378814bea717d9862edf5dae22",
+          "bytes": 1176399
+        }
+      ],
+      "derivation": "Poly Haven glTF at 2k, stored unmodified. The Blender build imports it, decimates it to the studio triangle budget and scales it to the layout size."
+    },
+    {
+      "material": "model-dining-chair",
+      "kind": "model",
+      "provider": "Poly Haven",
+      "assetId": "dining_chair_02",
+      "title": "Dining Chair 02",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/dining_chair_02",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:18.725Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/dining_chair_02/dining_chair_02_2k.gltf",
+          "bytes": 2723
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dining_chair_02/dining_chair_02_arm_2k.jpg",
+          "bytes": 587889
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dining_chair_02/dining_chair_02.bin",
+          "bytes": 544592
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dining_chair_02/dining_chair_02_diff_2k.jpg",
+          "bytes": 332586
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/dining_chair_02/dining_chair_02_nor_gl_2k.jpg",
+          "bytes": 450908
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/models/dining-chair/dining_chair_02.gltf",
+          "sha256": "c73342e0930615ea147237e1a640dd64eafa8d43662d1befad8ac896af87b129",
+          "bytes": 2723
+        },
+        {
+          "path": "assets/source/models/dining-chair/textures/dining_chair_02_arm_2k.jpg",
+          "sha256": "48a766aff4587319218e42ad8b115fbe764b86ae513560d97700af519c424329",
+          "bytes": 587889
+        },
+        {
+          "path": "assets/source/models/dining-chair/dining_chair_02.bin",
+          "sha256": "c7f1ef858f73815176d2ab304472a69ccf6097e971e5258eb924a75f841d4af5",
+          "bytes": 544592
+        },
+        {
+          "path": "assets/source/models/dining-chair/textures/dining_chair_02_diff_2k.jpg",
+          "sha256": "823eeddb981acc8afbf3a04c8b8fd9152c2b1f776d14786e97116494aceabab8",
+          "bytes": 332586
+        },
+        {
+          "path": "assets/source/models/dining-chair/textures/dining_chair_02_nor_gl_2k.jpg",
+          "sha256": "ded8fb83951b189b43448746f34e4bfd6ab63d7cc9fb03c281d3eff4bcb5dfa1",
+          "bytes": 450908
+        }
+      ],
+      "derivation": "Poly Haven glTF at 2k, stored unmodified. The Blender build imports it, decimates it to the studio triangle budget and scales it to the layout size."
+    },
+    {
+      "material": "model-bar-stool",
+      "kind": "model",
+      "provider": "Poly Haven",
+      "assetId": "bar_chair_round_01",
+      "title": "Bar Chair Round 01",
+      "authors": [
+        "Dairon Sanchez"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/bar_chair_round_01",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:21.484Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/bar_chair_round_01/bar_chair_round_01_1k.gltf",
+          "bytes": 2833
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bar_chair_round_01/bar_chair_round_01_arm_1k.jpg",
+          "bytes": 751149
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/bar_chair_round_01/bar_chair_round_01.bin",
+          "bytes": 1017152
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bar_chair_round_01/bar_chair_round_01_diff_1k.jpg",
+          "bytes": 599006
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/bar_chair_round_01/bar_chair_round_01_nor_gl_1k.jpg",
+          "bytes": 442193
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/models/bar-stool/bar_chair_round_01.gltf",
+          "sha256": "6a8f92123245268cbb69fc96f305ee710b32a7a06761b143d3049eaabfcbdd32",
+          "bytes": 2833
+        },
+        {
+          "path": "assets/source/models/bar-stool/textures/bar_chair_round_01_arm_1k.jpg",
+          "sha256": "9f34b279bdd1527ec19fc3a3bb0ce374f0c0ba2dc05dfbd58f561bc317bd36c7",
+          "bytes": 751149
+        },
+        {
+          "path": "assets/source/models/bar-stool/bar_chair_round_01.bin",
+          "sha256": "2bda85d89beb91097998b25293f10e72686b972aecffd2c14d1b5412cc1da276",
+          "bytes": 1017152
+        },
+        {
+          "path": "assets/source/models/bar-stool/textures/bar_chair_round_01_diff_1k.jpg",
+          "sha256": "1b3912fe1102b4082d7421aeb2e2717d3ebe914d261700f8710c0fdb7d7463bb",
+          "bytes": 599006
+        },
+        {
+          "path": "assets/source/models/bar-stool/textures/bar_chair_round_01_nor_gl_1k.jpg",
+          "sha256": "91e4310863002228003d100be83e0524832e532d05f27ef8ed62675b116f0bd1",
+          "bytes": 442193
+        }
+      ],
+      "derivation": "Poly Haven glTF at 1k, stored unmodified. The Blender build imports it, decimates it to the studio triangle budget and scales it to the layout size."
+    },
+    {
+      "material": "model-bistro-table",
+      "kind": "model",
+      "provider": "Poly Haven",
+      "assetId": "round_wooden_table_02",
+      "title": "Round Wooden Table 02",
+      "authors": [
+        "Ulan Cabanilla"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/round_wooden_table_02",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:22.047Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/round_wooden_table_02/round_wooden_table_02_1k.gltf",
+          "bytes": 2851
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_nor_gl_1k.jpg",
+          "bytes": 635637
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_diff_1k.jpg",
+          "bytes": 470007
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/round_wooden_table_02/round_wooden_table_02_arm_1k.jpg",
+          "bytes": 677385
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/round_wooden_table_02/round_wooden_table_02.bin",
+          "bytes": 135412
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/models/bistro-table/round_wooden_table_02.gltf",
+          "sha256": "df65c35148280a06efcc06bfa75432bb13f29318e869597fc94f364ce2b55974",
+          "bytes": 2851
+        },
+        {
+          "path": "assets/source/models/bistro-table/textures/round_wooden_table_02_nor_gl_1k.jpg",
+          "sha256": "34989b9a15753b964a4d9d6b2673c048ff2c14feedbe4e6adbeb4bf32be8bc8c",
+          "bytes": 635637
+        },
+        {
+          "path": "assets/source/models/bistro-table/textures/round_wooden_table_02_diff_1k.jpg",
+          "sha256": "9872acedc6be92ef232c581c8e9ce435e4aa0d8f5c4b75e4ce445995a3ef8c28",
+          "bytes": 470007
+        },
+        {
+          "path": "assets/source/models/bistro-table/textures/round_wooden_table_02_arm_1k.jpg",
+          "sha256": "613d051b4c4e093c5e65eec37d39f6f48ac5476e2cb1b59c4b034f308ef1a7ee",
+          "bytes": 677385
+        },
+        {
+          "path": "assets/source/models/bistro-table/round_wooden_table_02.bin",
+          "sha256": "fa9a0ed80be31d9160207913762cedc5de21d1cb37b01a5ae6caa23ce7a741b6",
+          "bytes": 135412
+        }
+      ],
+      "derivation": "Poly Haven glTF at 1k, stored unmodified. The Blender build imports it, decimates it to the studio triangle budget and scales it to the layout size."
+    },
+    {
+      "material": "model-vase",
+      "kind": "model",
+      "provider": "Poly Haven",
+      "assetId": "ceramic_vase_01",
+      "title": "Ceramic Vase 01",
+      "authors": [
+        "James Ray Cock"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/ceramic_vase_01",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:22.614Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+          "bytes": 2706
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_nor_gl_1k.jpg",
+          "bytes": 36504
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_diff_1k.jpg",
+          "bytes": 32351
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceramic_vase_01/ceramic_vase_01_arm_1k.jpg",
+          "bytes": 74240
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/ceramic_vase_01/ceramic_vase_01.bin",
+          "bytes": 272656
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/models/vase/ceramic_vase_01.gltf",
+          "sha256": "4e2c69eb5bbccf86e9fbf92af438464669d804c1f0eae041ee28651a5b57d91e",
+          "bytes": 2706
+        },
+        {
+          "path": "assets/source/models/vase/textures/ceramic_vase_01_nor_gl_1k.jpg",
+          "sha256": "c35b59d15e0f08db44b0bc8a5870bc65ae781819e5abf0447996d0faf05b7722",
+          "bytes": 36504
+        },
+        {
+          "path": "assets/source/models/vase/textures/ceramic_vase_01_diff_1k.jpg",
+          "sha256": "5f7d22178b74a59fe92aa0ccc958b897e2fb80df514eb28b97000097c0e71beb",
+          "bytes": 32351
+        },
+        {
+          "path": "assets/source/models/vase/textures/ceramic_vase_01_arm_1k.jpg",
+          "sha256": "121469880a7900513717685e9035dfc1b04613f85c778ab4e9dba98c1675d660",
+          "bytes": 74240
+        },
+        {
+          "path": "assets/source/models/vase/ceramic_vase_01.bin",
+          "sha256": "56ffadcafff3f56538d04b0b43c06c9704baeec2ac3ec286ef01c313c82906f0",
+          "bytes": 272656
+        }
+      ],
+      "derivation": "Poly Haven glTF at 1k, stored unmodified. The Blender build imports it, decimates it to the studio triangle budget and scales it to the layout size."
+    },
+    {
+      "material": "model-bowl",
+      "kind": "model",
+      "provider": "Poly Haven",
+      "assetId": "wooden_bowl_01",
+      "title": "Wooden Bowl 01",
+      "authors": [
+        "Oliver Harries"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/wooden_bowl_01",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:23.291Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+          "bytes": 2811
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_diff_1k.jpg",
+          "bytes": 450565
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_bowl_01/wooden_bowl_01.bin",
+          "bytes": 321052
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_nor_gl_1k.jpg",
+          "bytes": 597196
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_arm_1k.jpg",
+          "bytes": 451613
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/models/bowl/wooden_bowl_01.gltf",
+          "sha256": "7fe0d6aa4b58e1b9bfc704a8142f4f23f651640c5701b26037fbee3c01613c3b",
+          "bytes": 2811
+        },
+        {
+          "path": "assets/source/models/bowl/textures/wooden_bowl_01_diff_1k.jpg",
+          "sha256": "7c33269d85411cf905d5bb53d95bd148c174b26a3cfb86ee58a26735123098b1",
+          "bytes": 450565
+        },
+        {
+          "path": "assets/source/models/bowl/wooden_bowl_01.bin",
+          "sha256": "2659e19ea140aed29edca6761b6ee117e0a488ac14cd32c30fd0f1116f645761",
+          "bytes": 321052
+        },
+        {
+          "path": "assets/source/models/bowl/textures/wooden_bowl_01_nor_gl_1k.jpg",
+          "sha256": "f25955450f21c80e8db34b4621ceec3778199f73c8d5c3350367640cac8cc214",
+          "bytes": 597196
+        },
+        {
+          "path": "assets/source/models/bowl/textures/wooden_bowl_01_arm_1k.jpg",
+          "sha256": "206e84e320ebc4eb538a1509d3a59cfce5feb96596f7cae3700382d1a0790c81",
+          "bytes": 451613
+        }
+      ],
+      "derivation": "Poly Haven glTF at 1k, stored unmodified. The Blender build imports it, decimates it to the studio triangle budget and scales it to the layout size."
+    },
+    {
+      "material": "model-books",
+      "kind": "model",
+      "provider": "Poly Haven",
+      "assetId": "book_encyclopedia_set_01",
+      "title": "Book Encyclopedia Set 01",
+      "authors": [
+        "John Malcolm"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:24.168Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf",
+          "bytes": 55011
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff_1k.jpg",
+          "bytes": 126794
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/book_encyclopedia_set_01/book_encyclopedia_set_01.bin",
+          "bytes": 2547932
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+          "bytes": 193390
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_arm_1k.jpg",
+          "bytes": 189997
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+          "bytes": 19941
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff_1k.jpg",
+          "bytes": 115297
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_roughness_1k.jpg",
+          "bytes": 12684
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/models/books/book_encyclopedia_set_01.gltf",
+          "sha256": "89eb80fffd619ebbe5043d632bd8cf25b2d68a3614aee2f356e850c69ae498ba",
+          "bytes": 55011
+        },
+        {
+          "path": "assets/source/models/books/textures/book_encyclopedia_set_01_cover_diff_1k.jpg",
+          "sha256": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382",
+          "bytes": 126794
+        },
+        {
+          "path": "assets/source/models/books/book_encyclopedia_set_01.bin",
+          "sha256": "bbc726698b6e40ab5537b73e082f7bb4db97b9e6f978f52cdaf763dddc85d9ba",
+          "bytes": 2547932
+        },
+        {
+          "path": "assets/source/models/books/textures/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+          "sha256": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d",
+          "bytes": 193390
+        },
+        {
+          "path": "assets/source/models/books/textures/book_encyclopedia_set_01_cover_arm_1k.jpg",
+          "sha256": "ab19b627092da77770de2212a04785940feb2df0957cab8993742a6b8b3f7bff",
+          "bytes": 189997
+        },
+        {
+          "path": "assets/source/models/books/textures/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+          "sha256": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17",
+          "bytes": 19941
+        },
+        {
+          "path": "assets/source/models/books/textures/book_encyclopedia_set_01_paper_diff_1k.jpg",
+          "sha256": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c",
+          "bytes": 115297
+        },
+        {
+          "path": "assets/source/models/books/textures/book_encyclopedia_set_01_paper_roughness_1k.jpg",
+          "sha256": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3",
+          "bytes": 12684
+        }
+      ],
+      "derivation": "Poly Haven glTF at 1k, stored unmodified. The Blender build imports it, decimates it to the studio triangle budget and scales it to the layout size."
+    },
+    {
+      "material": "model-potted-plant",
+      "kind": "model",
+      "provider": "Poly Haven",
+      "assetId": "potted_plant_01",
+      "title": "Potted Plant 01",
+      "authors": [
+        "Rico Cilliers"
+      ],
+      "license": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "sourceUrl": "https://polyhaven.com/a/potted_plant_01",
+      "verification": "Resolved through the official Poly Haven API; Poly Haven publishes every asset under CC0-1.0 (https://polyhaven.com/license).",
+      "retrievedAt": "2026-12-17T12:48:24.937Z",
+      "downloads": [
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/potted_plant_01/potted_plant_01_2k.gltf",
+          "bytes": 7969
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_pot_diff_2k.jpg",
+          "bytes": 745276
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_leaves_rough_2k.jpg",
+          "bytes": 348164
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin",
+          "bytes": 5345188
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_leaves_diff_2k.jpg",
+          "bytes": 400273
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_pot_nor_gl_2k.jpg",
+          "bytes": 827724
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_leaves_nor_gl_2k.jpg",
+          "bytes": 764246
+        },
+        {
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/potted_plant_01/potted_plant_01_pot_rough_2k.jpg",
+          "bytes": 610864
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/source/models/potted-plant/potted_plant_01.gltf",
+          "sha256": "41357028b8a7861c596cadc51c8793448c18c42e8d84d834ebe7993b5b30c924",
+          "bytes": 7969
+        },
+        {
+          "path": "assets/source/models/potted-plant/textures/potted_plant_01_pot_diff_2k.jpg",
+          "sha256": "5c85fa6020e1b5a84ea1e6da84261e4fb6f0a94bf48cd6d56fa603de234336fa",
+          "bytes": 745276
+        },
+        {
+          "path": "assets/source/models/potted-plant/textures/potted_plant_01_leaves_rough_2k.jpg",
+          "sha256": "77c990375720dcdfd801592c9f0546bc5a2ec99a825879945225080ba291d694",
+          "bytes": 348164
+        },
+        {
+          "path": "assets/source/models/potted-plant/potted_plant_01.bin",
+          "sha256": "a8dd1f7ce75f50dc25bbedc20809da02ee4193815c155b883a329925fa5548f7",
+          "bytes": 5345188
+        },
+        {
+          "path": "assets/source/models/potted-plant/textures/potted_plant_01_leaves_diff_2k.jpg",
+          "sha256": "6ff5a44117b77a0ad570a333aea71f04ee735ed9cab9668936f8775da1614c6b",
+          "bytes": 400273
+        },
+        {
+          "path": "assets/source/models/potted-plant/textures/potted_plant_01_pot_nor_gl_2k.jpg",
+          "sha256": "22792283d310a057553e7428739be073720a492c2a288440ab690124462de1e3",
+          "bytes": 827724
+        },
+        {
+          "path": "assets/source/models/potted-plant/textures/potted_plant_01_leaves_nor_gl_2k.jpg",
+          "sha256": "8cde55f644e9092bcaa7976b005c6df1b452714f1e1c57ede8abb8b7c8bb4a1a",
+          "bytes": 764246
+        },
+        {
+          "path": "assets/source/models/potted-plant/textures/potted_plant_01_pot_rough_2k.jpg",
+          "sha256": "95154a5693f70802d36691cc284e378e173c56d416506c187725c08a96260503",
+          "bytes": 610864
+        }
+      ],
+      "derivation": "Poly Haven glTF at 2k, stored unmodified. The Blender build imports it, decimates it to the studio triangle budget and scales it to the layout size."
+    }
+  ]
+}
