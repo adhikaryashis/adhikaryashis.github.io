@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@gsap/react": "2.1.2",
-    "@react-three/fiber": "10.0.0-beta.1",
+    "@react-three/fiber": "10.0.0-canary.9806389",
     "@studio/asset-schema": "0.1.0",
     "@studio/three-engine": "0.1.0",
     "gsap": "3.15.1",
