@@ -43,40 +43,40 @@
       "presetId": "afternoon",
       "file": {
         "path": "assets/renders/living-pavilion/1.0.0/afternoon.jpg",
-        "sha256": "8887460150a7abc15599ab52d1e04faa42683ea9efbf78b934f7f067c18e88b7",
-        "bytes": 214605
+        "sha256": "97609ac8df5bb0b653181eb757e630d5984e8aeb6e1f11a356b33bd7a13e190a",
+        "bytes": 501139
       }
     },
     {
       "presetId": "evening",
       "file": {
         "path": "assets/renders/living-pavilion/1.0.0/evening.jpg",
-        "sha256": "5617bf6f62ef3c910819653eab18bd492d91aafaa43ad10f23648755c8954456",
-        "bytes": 204972
+        "sha256": "6d247e033370e52ac71081d214778e87470c49a5652cf306db81bdeabf60fc5c",
+        "bytes": 468152
       }
     },
     {
       "presetId": "golden-hour",
       "file": {
         "path": "assets/renders/living-pavilion/1.0.0/golden-hour.jpg",
-        "sha256": "eacf1a0667b52dd838a83aa99005086c21e0630f61e28249abaecfb855ee7007",
-        "bytes": 210576
+        "sha256": "a207219a00dbb5033ec52a62a39eea534ae4923b2eb25eff47d9da9fb44e9e5e",
+        "bytes": 509644
       }
     },
     {
       "presetId": "morning",
       "file": {
         "path": "assets/renders/living-pavilion/1.0.0/morning.jpg",
-        "sha256": "7b073ebb8671f87cce6bfe72f4f9fbada128f7518373074fd985bb65e3e0f7fb",
-        "bytes": 214392
+        "sha256": "db903a81d4e6e95d618cb10b09c994b8be60b59696981039373da296c44e693e",
+        "bytes": 522569
       }
     },
     {
       "presetId": "night",
       "file": {
         "path": "assets/renders/living-pavilion/1.0.0/night.jpg",
-        "sha256": "258e864b15d2cc2d0895c326f9118edb93ea08e73e56cbdd24048552ba9db2dc",
-        "bytes": 179875
+        "sha256": "64db29d1df82d6703344b4c95f2aef039b5afa7ee4422938c4af7a1a61d65882",
+        "bytes": 426716
       }
     }
   ],

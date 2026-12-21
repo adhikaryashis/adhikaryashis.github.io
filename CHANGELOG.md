@@ -91,6 +91,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Changed
 
 - The whole-site budget is 350 MiB (was 300) now that three rooms are published.
+- The stills of the published `living-pavilion` and `hospitality-lounge` 1.0.0 were replaced in place with the new renders (owner-approved, before launch); models, lightmaps and videos are unchanged.
 - Stills are now path-traced (Cycles) at 2560 × 1440 by default, in place of 1600 × 900 EEVEE renders. `--engine eevee` keeps the fast path.
 - `dining-gallery@1.0.0` is published. `hero-portal@1.0.0` is approved but not published.
 - Node 26, Next.js 16.5.3, Lenis 1.3.32 and Knip 6.57.0.
