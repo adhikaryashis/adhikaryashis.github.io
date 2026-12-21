@@ -411,11 +411,17 @@ export function PlanView({
         {edges.map((edge, index) => {
           const { p, n } = edge.at(0.5);
           const offset = 0.3 + fontSize;
+          const x = p.x + n.x * offset;
+          const y = p.z + n.z * offset;
+          // Read along the wall (never upside down), so side walls fit the margin.
+          const along = (Math.atan2(n.x, -n.z) * 180) / Math.PI;
+          const angle = along > 90 ? along - 180 : along < -90 ? along + 180 : along;
           return (
             <text
               key={index}
-              x={p.x + n.x * offset}
-              y={p.z + n.z * offset}
+              x={x}
+              y={y}
+              transform={`rotate(${angle} ${x} ${y})`}
               className={styles.planDim}
               fontSize={fontSize}
               textAnchor="middle"

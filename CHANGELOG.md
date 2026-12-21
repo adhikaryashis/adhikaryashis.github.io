@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - **GPU rendering:** `--device cpu|gpu|both` for the lightmap bake and for stills (`gpu` picks OptiX, CUDA or HIP), and `--resolution WxH` for stills.
 - `npm run tools:ktx` installs a checksum-verified KTX-Software inside the project (`.tools/`, Windows x64).
 - Studio contact details: email, phone and Kolkata, West Bengal, India.
+- Custom Studio: phones, low-tier devices and Save-Data visits open on the floor plan, and the 3D room is built when **View in 3D** (or **3D**) is pressed. Lighthouse blocking time on `/studio/` fell from about 6 s to under 0.5 s.
 - Photoreal gallery pipeline: four adaptive model tiers (light, balanced, high, ultra) picked by device and network detection, with a Quality picker and a light-first progressive load; Cycles ray-traced lightmaps baked per layer and applied at runtime; rendered fly-through video loops on gallery cards and stages; a real `npm run images` pipeline (AVIF/WebP, LQIP). Fixed per-file size caps are replaced by reported targets and the 45 MB hosting limit.
 - Owner-delegated agent approval and publishing (`--delegated-agent`), always recorded as the agent, never under a human name.
 
@@ -106,6 +107,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- The floor plan's side measurements were clipped on narrow screens; they now read along their walls.
 - Night stills: the view through the windows now looks like night instead of a pale blur.
 - Fly-through videos: black frames from a failing GPU are discarded and rendered again, never encoded.
 - The mobile menu no longer preloads unused CSS.

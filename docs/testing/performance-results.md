@@ -115,3 +115,7 @@ Blender 5.3.1 stopped several times with an access violation in `eevee::SpherePr
 ### Exception: whole-site budget, 300 MiB → 350 MiB
 
 With three rooms published the export is about 303 MiB: models 211 MB, fly-through videos 45 MB, lightmaps 26 MB and stills 5 MB. The models are loaded one tier at a time, so visitors download only a small part. GitHub Pages allows 1 GB. A fourth published room will need either a higher budget or a smaller Ultra tier.
+
+### Lighthouse: `/studio/` blocking time
+
+The Studio built its 3D room on load. In Lighthouse's mobile emulation that scored 0.65 on performance (blocking time about 6,100 ms, speed index about 6 s), the only failing assertion on this PC (Lighthouse CI passed the same build). Phones, low-tier devices and Save-Data visits now open on the floor plan and build 3D on request. Three local runs afterwards scored 0.99, 0.89 and 0.89 (blocking time 130–440 ms, LCP about 1 s, CLS under 0.01). Lighthouse CI asserts on the best run, so the margin on a slow run is small.

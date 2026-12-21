@@ -38,7 +38,7 @@ The full set is in `docs/handoff/claude-memory/`.
 | living-pavilion    | yes                               | yes                | published             |
 | hospitality-lounge | yes                               | yes                | published             |
 | dining-gallery     | yes                               | yes                | published             |
-| hero-portal        | yes                               | see below          | approved, unpublished |
+| hero-portal        | yes                               | yes                | approved, unpublished |
 
 - All day lightmaps are baked with window light. `hero-portal` is not used by any page.
 - `origin` is the `adhikaryashis.github.io` repository. Commit to `main` and push; Pages deploys through GitHub Actions only when CI passes.
@@ -50,7 +50,7 @@ The full set is in `docs/handoff/claude-memory/`.
 - **Rendering commands:** `npm run asset:bake -- --env <id> --device gpu`, `npm run asset:render -- --env <id> --device gpu`, `npm run asset:flythrough -- --env <id>`.
 - **Publishing** is immutable. Replacing files in a published version needs the owner's approval.
 - **Visual baselines** need a reviewed update (`npm run test:visual:update`, needs Docker): the footer and contact page changed.
-- **Open items:** bedroom bed/bench overlap; Lighthouse TBT on `/` and `/studio/`; `test:lab` (the asset-lab app has no sources); `test:integration` finds no tests; Dependabot pull requests are waiting for review.
+- **Open items:** bedroom bed/bench overlap; Lighthouse TBT on `/` (the Studio's was fixed on 2026-12-21); `test:lab` (the asset-lab app has no sources); `test:integration` finds no tests; Dependabot pull requests are waiting for review.
 - **Brand:** name, tagline, mission, values and social links are still placeholders.
 
 ## 5. What is and isn't in git

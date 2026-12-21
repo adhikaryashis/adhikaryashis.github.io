@@ -69,6 +69,23 @@ test('@critical add, plan view, keyboard nudge, undo, send with enquiry', async 
   expect(await description.inputValue()).toContain(pieceLabel);
 });
 
+test('@critical on a phone the studio opens on the plan until 3D is asked for', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'e2e-mobile-chrome', 'Phone behaviour.');
+  await page.goto('/studio/');
+  await settle(page);
+  const view = page.getByRole('group', { name: 'View' });
+  await expect(view.getByRole('button', { name: 'Plan' })).toHaveAttribute('aria-pressed', 'true', {
+    timeout: 20_000,
+  });
+  const offer = page.getByRole('button', { name: 'View in 3D' });
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await offer.click();
+  await expect(view.getByRole('button', { name: '3D' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(offer).toHaveCount(0);
+});
+
 test('@critical without WebGL the studio falls back to the plan view', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;

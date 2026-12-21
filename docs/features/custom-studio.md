@@ -45,7 +45,7 @@ The Custom Studio is a browser-only 3D room planner. Visitors set a room size, p
 
 The readout under the plan gives the coordinates and the adjacent wall lengths.
 
-Changes are announced in an `aria-live` region. The plan view is the accessible editing surface: every piece is a focusable control with its position as its label. Without WebGL2, the Studio opens in plan view and says why.
+Changes are announced in an `aria-live` region. The plan view is the accessible editing surface: every piece is a focusable control with its position as its label. Without WebGL2, the Studio opens in plan view and says why. On phones, low-tier devices and Save-Data visits it also opens on the plan, with a **View in 3D** button: building the 3D room blocks the main thread on such devices, so it waits until the visitor asks.
 
 ## Architecture
 

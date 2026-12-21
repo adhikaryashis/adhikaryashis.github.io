@@ -86,12 +86,20 @@ function useWide(): boolean {
   );
 }
 
-/** WebGL2 support and a quality tier from device signals (no network). */
-function probeCapabilities(): { available: boolean; tier: QualityTier } {
+/**
+ * WebGL2 support and a quality tier from device signals (no network). Phones,
+ * low-tier and Save-Data visits open on the plan: building the 3D room blocks
+ * the main thread there, so it waits until asked for.
+ */
+function probeCapabilities(): { available: boolean; tier: QualityTier; autoStart: boolean } {
   const maxTexture = probeWebGL2();
+  const signals = readDeviceSignals(maxTexture);
+  const tier = getInitialQualityTier(signals);
+  const available = maxTexture !== null;
   return {
-    available: maxTexture !== null,
-    tier: getInitialQualityTier(readDeviceSignals(maxTexture)),
+    available,
+    tier,
+    autoStart: available && !signals.isMobile && !signals.saveData && tier !== 'low',
   };
 }
 
@@ -130,7 +138,7 @@ export default function StudioApp({ materials }: { materials: readonly StudioMat
 
   const wide = useWide();
   const [webgl] = useState(probeCapabilities);
-  const [view, setView] = useState<View>(() => (webgl.available ? '3d' : 'plan'));
+  const [view, setView] = useState<View>(() => (webgl.autoStart ? '3d' : 'plan'));
   const [tabChoice, setTab] = useState<Tab>('room');
   const [ready, setReady] = useState(false);
   const [announcement, setAnnouncement] = useState(
@@ -573,6 +581,11 @@ export default function StudioApp({ materials }: { materials: readonly StudioMat
               announce={announce}
             />
           </div>
+        ) : null}
+        {view === 'plan' && !editRoom && webgl.available && !webgl.autoStart ? (
+          <button type="button" className={styles.open3d} onClick={() => setView('3d')}>
+            <Icon name="cube" size={16} /> View in 3D
+          </button>
         ) : null}
         {showLoader ? (
           <div className={styles.sceneLoader} role="status">

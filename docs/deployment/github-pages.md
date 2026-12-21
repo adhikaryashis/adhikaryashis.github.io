@@ -4,7 +4,7 @@ The public site (`apps/web`) is a Next.js static export, and GitHub Pages is its
 
 ## Target repository
 
-The site is meant to replace the old site at https://github.com/adhikaryashis/adhikaryashis.github.io (`origin`). The account used for development can push to it but cannot change its settings, and Pages there currently serves the `main` branch directly. An admin must switch **Settings → Pages → Source** to **GitHub Actions** before the first push, or the live site will show the README. Replacing the old history also needs a force-push, which only the owner may approve.
+The site is published at https://adhikaryashis.github.io/ from the `adhikaryashis.github.io` repository (`origin`). **Settings → Pages → Source** is **GitHub Actions**, so a push to `main` goes live only after the quality gate and Lighthouse pass. The old site's history is kept under a merge commit; never force-push without the owner's approval.
 
 ## Workflows
 
