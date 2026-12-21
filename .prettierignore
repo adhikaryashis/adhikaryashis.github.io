@@ -21,3 +21,5 @@ package-lock.json
 *.blend
 automation/blender
 apps/asset-lab/public
+# Written by asset:publish
+apps/web/src/content/environments.published.json
