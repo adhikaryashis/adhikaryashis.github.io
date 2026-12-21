@@ -16,6 +16,9 @@ const { chromium } = require('@playwright/test');
 const ORIGIN = 'http://localhost:4173';
 const PATHS = [
   '/',
+  '/about/',
+  '/services/',
+  '/gallery/',
   '/projects/',
   '/projects/courtyard-residence/',
   '/gallery/living-pavilion/',

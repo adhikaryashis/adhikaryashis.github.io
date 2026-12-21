@@ -24,6 +24,9 @@ export function EnvironmentCard({
           palette={environmentPalette(environment)}
           ratio="3/2"
           sizes="(min-width: 64rem) 50vw, 100vw"
+          // The first poster is the page's largest paint: loading it eagerly also holds the
+          // load event, so the fly-through can't paint first and become the LCP element.
+          priority={index === 0}
         />
         <FlythroughVideo
           sources={flythroughSources(environment.id)}
