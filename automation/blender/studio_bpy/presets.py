@@ -35,6 +35,8 @@ class RenderPreset:
     sun_elevation: float = 30.0
     #: View white point (K); below 6500 neutralises warm practicals so materials keep their colour.
     white_balance: float = 6500.0
+    #: How bright the sky looks to the camera in stills; the light it casts is unchanged.
+    visible_sky: float = 1.0
 
 
 PRESETS: dict[str, RenderPreset] = {
@@ -42,7 +44,9 @@ PRESETS: dict[str, RenderPreset] = {
     "afternoon": RenderPreset("afternoon", 25.0, 1.0, 0.0, 0.0, 0.42, True, 4.5, 5600.0, 42.0),
     "golden-hour": RenderPreset("golden-hour", 10.0, 1.0, 0.25, 0.4, 0.38, True, 3.0, 3300.0, 7.0),
     "evening": RenderPreset("evening", 40.0, 0.6, 1.0, 1.0, 0.32, False, 0.0, 2800.0, 1.0, 4300.0),
-    "night": RenderPreset("night", 0.0, 0.6, 1.4, 1.4, 0.26, False, 0.0, 4000.0, -10.0, 3700.0),
+    "night": RenderPreset(
+        "night", 0.0, 0.6, 1.4, 1.4, 0.26, False, 0.0, 4000.0, -10.0, 3700.0, visible_sky=0.05
+    ),
 }
 
 

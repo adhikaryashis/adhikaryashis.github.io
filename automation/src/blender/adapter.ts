@@ -47,8 +47,10 @@ export interface RenderOptions extends EnvSelection {
   resolution?: [number, number];
   camera?: string;
   autoExposure?: boolean;
-  /** 'eevee' (default): GPU with the baked lightmaps; 'cycles': path-traced on the CPU. */
+  /** 'cycles' (default): path-traced; 'eevee': GPU with the baked lightmaps. */
   engine?: 'eevee' | 'cycles';
+  /** Cycles device (default cpu); gpu picks OptiX, CUDA or HIP. */
+  device?: 'cpu' | 'gpu' | 'both';
 }
 
 export interface BakeOptions extends EnvSelection {

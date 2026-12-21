@@ -1,9 +1,9 @@
 """render: posters per lighting preset plus thumbnails.
 
-Default engine ``eevee``: EEVEE on the GPU with the baked lightmaps (``baked_shading``, each
-preset's own map and strength: morning/afternoon/golden-hour → day, evening/night → night), screen
-space ray-traced reflections, 96 TAA samples. ``engine: "cycles"`` keeps the path-traced CPU
-posters (no bake needed). Output: assets/renders/<id>/<version>/<preset>.jpg and
+Default engine ``cycles``: path-traced posters at 2560 × 1440 (no bake needed); ``device`` picks
+cpu, gpu or both. ``engine: "eevee"`` renders on the GPU with the baked lightmaps
+(``baked_shading``, each preset's own map and strength: morning/afternoon/golden-hour → day,
+evening/night → night) and screen space ray-traced reflections. Output: assets/renders/<id>/<version>/<preset>.jpg and
 <preset>-thumb.jpg. Never saves studio.blend. Cycles is enabled explicitly (--factory-startup).
 """
 
@@ -15,16 +15,18 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from ..devices import use_device
 from ..job import Job, JobError
 from ..naming import camera_name, scoped
 from ..presets import PRESET_IDS, exposure_with_highlights, get_preset
 from .common import blend_path, env_ids, load_env, require_scene
 
 DEFAULTS = {
-    "engine": "eevee",
-    "samples": 96,
+    "engine": "cycles",
+    "device": "cpu",
+    "samples": 128,
     "previewSamples": 12,
-    "resolution": [1600, 900],
+    "resolution": [2560, 1440],
     "thumbnail": [480, 270],
 }
 ENGINES = ("eevee", "cycles")
@@ -42,25 +44,28 @@ def _output(scene: Any, resolution: list[int]) -> None:
     scene.view_settings.look = "None"
 
 
-def _configure_engine(scene: Any, engine: str, samples: int, resolution: list[int]) -> None:
+def _configure_engine(scene: Any, engine: str, samples: int, resolution: list[int], device: str) -> None:
     if engine == "eevee":
         from ..baked_shading import configure_eevee
 
         configure_eevee(scene, samples)
         _output(scene, resolution)
     else:
-        _configure(scene, samples, resolution)
+        _configure(scene, samples, resolution, device)
 
 
-def _configure(scene: Any, samples: int, resolution: list[int]) -> None:
+def _configure(scene: Any, samples: int, resolution: list[int], device: str) -> None:
     scene.render.engine = "CYCLES"
     cycles = scene.cycles
-    cycles.device = "CPU"
+    cycles.device = "CPU" if device == "cpu" else "GPU"
     cycles.samples = samples
     cycles.use_adaptive_sampling = True
-    cycles.adaptive_threshold = 0.03
+    cycles.adaptive_threshold = 0.02
     cycles.use_denoising = True
     cycles.denoiser = "OPENIMAGEDENOISE"
+    cycles.denoising_use_gpu = False  # keeps video memory for the path tracer
+    cycles.use_auto_tile = True
+    cycles.tile_size = 1024
     cycles.max_bounces = 8
     cycles.diffuse_bounces = 3
     cycles.glossy_bounces = 3
@@ -121,6 +126,10 @@ def run(job: Job, log: Callable[[str], None]) -> dict[str, Any]:
     engine = str(params["engine"])
     if engine not in ENGINES:
         raise JobError(f"Unknown render engine '{engine}' (use {' or '.join(ENGINES)})")
+    device = str(params["device"])
+    if engine == "cycles":
+        compute = use_device(device)
+        log(f"device: {compute['device']} {compute['backend'] or ''} {', '.join(compute['names'])}")
     results: dict[str, Any] = {}
     gpu: dict[str, str] | None = None
     for env_id in env_ids(job):
@@ -153,6 +162,8 @@ def run(job: Job, log: Callable[[str], None]) -> dict[str, Any]:
             info = lighting.apply_preset(
                 scene, env_id, preset, job.repo_root, float(scene.get("studio_glazing_bearing", 0.0)), windows
             )
+            if engine == "cycles" and preset.visible_sky < 1.0:
+                lighting.dim_visible_sky(scene.world, preset.visible_sky)
             if shading is not None:
                 info = {
                     **info,
@@ -166,6 +177,7 @@ def run(job: Job, log: Callable[[str], None]) -> dict[str, Any]:
                     engine,
                     int(params["previewSamples"]),
                     [params["resolution"][0] // 5, params["resolution"][1] // 5],
+                    device,
                 )
                 scene.view_settings.exposure = exposure
                 preview = job.output_dir / f"preview-{env_id}-{preset_id}.jpg"
@@ -185,7 +197,7 @@ def run(job: Job, log: Callable[[str], None]) -> dict[str, Any]:
                     f"{env_id}/{preset_id}: preview median {median:.3f} p95 {high:.3f}"
                     f" -> exposure {exposure:+.2f}"
                 )
-            _configure_engine(scene, engine, int(params["samples"]), list(params["resolution"]))
+            _configure_engine(scene, engine, int(params["samples"]), list(params["resolution"]), device)
             scene.view_settings.exposure = exposure
             poster = out_dir / f"{preset_id}.jpg"
             scene.render.filepath = str(poster)

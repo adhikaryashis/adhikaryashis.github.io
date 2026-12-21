@@ -2,8 +2,9 @@
  * Asset pipeline CLI.
  *
  *   npm run asset:build    -- [--env <id>|all]          Blender: (re)build SCN_<id> in studio.blend
- *   npm run asset:render   -- [--env] [--preset <id>] [--samples N] [--engine eevee|cycles]
- *                                    posters + thumbnails (EEVEE + baked lightmaps by default)
+ *   npm run asset:render   -- [--env] [--preset <id>] [--samples N] [--engine cycles|eevee]
+ *                             [--device cpu|gpu|both] [--resolution WxH]
+ *                                    posters + thumbnails (path-traced 2560x1440 by default)
  *   npm run asset:export   -- [--env]                   Blender: raw GLB per scene
  *   node automation/src/cli/asset.ts bake       -- [--env] [--samples N] [--force day|night] [--device cpu|gpu|both]   Cycles lightmaps
  *   node automation/src/cli/asset.ts flythrough -- [--env]                 EEVEE loop → WebM + MP4
@@ -70,6 +71,7 @@ const { positionals, values } = parseArgs({
     camera: { type: 'string' },
     engine: { type: 'string' },
     device: { type: 'string' },
+    resolution: { type: 'string' },
     'skip-build': { type: 'boolean', default: false },
     render: { type: 'boolean', default: false },
     /** Owner delegation of 2026-12-17: the agent approves/publishes, recorded as such. */
@@ -119,6 +121,12 @@ function parseDevice(value: string): 'cpu' | 'gpu' | 'both' {
   return value;
 }
 
+function parseResolution(value: string): [number, number] {
+  const match = /^(\d{3,4})x(\d{3,4})$/.exec(value);
+  if (!match) throw new Error(`--resolution must look like 2560x1440, not '${value}'`);
+  return [Number(match[1]), Number(match[2])];
+}
+
 async function render(envs: EnvironmentDefinition[]): Promise<void> {
   const samples = values.samples ? Number(values.samples) : undefined;
   const result = await blender().render({
@@ -127,6 +135,8 @@ async function render(envs: EnvironmentDefinition[]): Promise<void> {
     ...(samples ? { samples } : {}),
     ...(values.camera ? { camera: values.camera } : {}),
     ...(values.engine ? { engine: parseEngine(values.engine) } : {}),
+    ...(values.device ? { device: parseDevice(values.device) } : {}),
+    ...(values.resolution ? { resolution: parseResolution(values.resolution) } : {}),
   });
   const data =
     jobData<

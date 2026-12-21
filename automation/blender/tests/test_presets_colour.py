@@ -23,6 +23,8 @@ def test_kelvin_is_warm_to_cool():
 def test_presets_cover_schema_ids():
     assert set(presets.PRESETS) == set(presets.PRESET_IDS)
     assert presets.get_preset("night").sun_strength == 0
+    # Only the night sky is dimmed for the camera in stills.
+    assert [p for p, v in presets.PRESETS.items() if v.visible_sky < 1] == ["night"]
     with pytest.raises(ValueError):
         presets.get_preset("noon")
 

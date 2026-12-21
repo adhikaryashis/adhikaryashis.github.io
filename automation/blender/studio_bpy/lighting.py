@@ -151,6 +151,22 @@ def ensure_world(
     return world, sun_uv
 
 
+def dim_visible_sky(world: bpy.types.World, factor: float) -> None:
+    """Darkens the sky seen directly, through glazing or in reflections; diffuse light is unchanged.
+
+    ``ensure_world`` rebuilds the node tree for every preset, so this never accumulates.
+    """
+    tree = world.node_tree
+    background = tree.nodes["studio_background"]
+    strength = background.inputs["Strength"].default_value
+    path = tree.nodes.new("ShaderNodeLightPath")
+    mix = tree.nodes.new("ShaderNodeMapRange")
+    mix.inputs["To Min"].default_value = strength * factor
+    mix.inputs["To Max"].default_value = strength
+    tree.links.new(path.outputs["Is Diffuse Ray"], mix.inputs["Value"])
+    tree.links.new(mix.outputs["Result"], background.inputs["Strength"])
+
+
 def _rig_collection(scene: bpy.types.Scene, env_id: str) -> bpy.types.Collection:
     name = f"RIG_render~{env_id}"
     collection = bpy.data.collections.get(name) or bpy.data.collections.new(name)

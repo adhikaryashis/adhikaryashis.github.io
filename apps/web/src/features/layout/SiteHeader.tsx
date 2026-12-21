@@ -21,7 +21,7 @@ export function SiteHeader() {
             <ThemeSwitch compact />
           </div>
           <div className={styles.headerCta}>
-            <LinkButton href={ctaNavigation.href} size="small" prefetch={false}>
+            <LinkButton href={ctaNavigation.href} size="small">
               {ctaNavigation.label}
             </LinkButton>
           </div>

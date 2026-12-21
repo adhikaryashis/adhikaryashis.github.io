@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
+- **GPU rendering:** `--device cpu|gpu|both` for the lightmap bake and for stills (`gpu` picks OptiX, CUDA or HIP), and `--resolution WxH` for stills.
+- `npm run tools:ktx` installs a checksum-verified KTX-Software inside the project (`.tools/`, Windows x64).
+- Studio contact details: email, phone and Kolkata, West Bengal, India.
 - Photoreal gallery pipeline: four adaptive model tiers (light, balanced, high, ultra) picked by device and network detection, with a Quality picker and a light-first progressive load; Cycles ray-traced lightmaps baked per layer and applied at runtime; rendered fly-through video loops on gallery cards and stages; a real `npm run images` pipeline (AVIF/WebP, LQIP). Fixed per-file size caps are replaced by reported targets and the 45 MB hosting limit.
 - Owner-delegated agent approval and publishing (`--delegated-agent`), always recorded as the agent, never under a human name.
 
@@ -87,6 +90,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- Stills are now path-traced (Cycles) at 2560 × 1440 by default, in place of 1600 × 900 EEVEE renders. `--engine eevee` keeps the fast path.
+- `dining-gallery@1.0.0` is published. `hero-portal@1.0.0` is approved but not published.
+- Node 26, Next.js 16.5.3, Lenis 1.3.32 and Knip 6.57.0.
 - **First published photoreal room** (`living-pavilion@1.0.0`): baked lightmaps with window daylight, EEVEE stills, a 60 fps fly-through and four tiers. New `asset:bake` (with `--force day|night`) and `asset:flythrough` scripts. The web preview gains the cantilever-bench and ribbed-vault pieces, layout params accept any JSON, and model and lightmaps share one KTX2 loader. Baked lightmap PNGs are tracked in Git LFS. Handoff notes are in `docs/handoff/`.
 - Asset pipeline: tier budgets are now reported targets (info), and the only hard validation error is the 45 MiB per-file hosting limit (`FILE_TOO_LARGE`). The light tier drops normal maps, uses 512 px colour textures and simplifies harder, so the first 3D view is about half the size. Baked lightmaps are sRGB-encoded UASTC KTX2, so dark interiors keep their precision. Texture and lightmap encodes run three at a time. Environments stay at 1.0.0 until launch.
 - **Theme and motion controls** read `<html data-theme / data-motion>` through `useSyncExternalStore` instead of copying localStorage into state in an effect. The enquiry form attaches the Custom Studio summary during render, after hydration, instead of in an effect.
@@ -98,6 +104,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Night stills: the view through the windows now looks like night instead of a pale blur.
+- Day lightmaps of `dining-gallery` and `hero-portal`: window glass no longer blocks daylight.
+- Studio: buttons no longer take the browser's grey face in the dark theme, the end-to-end specs match the current plan labels, and breadcrumb and button links no longer preload unused CSS.
 - Header and footer links prefetch on intent only, removing Chrome's "preloaded but not used" CSS warning; gallery viewer accent buttons now meet 4.5:1 contrast (new `--color-on-accent` token); the viewer no longer logs the three.js `KHR_parallel_shader_compile` warning where that extension is missing.
 - The browser no longer warns "CSS preloaded but not used" on every page: the root not-found boundary's styles are bundled with the layout.
 - **Accessibility**: decorative architectural plates (`alt=""`) are now `aria-hidden` instead of an unnamed `role="img"` (axe `svg-img-alt` on the home gallery teaser). Project filter counts meet 4.5:1 contrast in both themes and on the active chip.

@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import type { Route } from 'next';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
+import { IntentLink } from '../components/IntentLink';
 import { Icon, type IconName } from '../icons/Icon';
 import styles from './button.module.css';
 import { cx } from './Layout';
@@ -44,11 +44,10 @@ export function Button({
 
 interface LinkButtonProps extends CommonProps {
   href: Route;
-  prefetch?: boolean;
   'aria-label'?: string;
 }
 
-/** Internal navigation styled as a button. */
+/** Internal navigation styled as a button. Prefetches on intent, so no unused route CSS. */
 export function LinkButton({
   href,
   variant = 'primary',
@@ -56,14 +55,13 @@ export function LinkButton({
   icon = 'arrowRight',
   children,
   className,
-  prefetch,
   ...rest
 }: LinkButtonProps) {
   return (
-    <Link href={href} prefetch={prefetch} className={classes(variant, size, className)} {...rest}>
+    <IntentLink href={href} className={classes(variant, size, className)} {...rest}>
       <span>{children}</span>
       {icon ? <Icon name={icon} size={16} className={styles.icon} /> : null}
-    </Link>
+    </IntentLink>
   );
 }
 

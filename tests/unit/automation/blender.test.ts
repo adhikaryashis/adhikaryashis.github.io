@@ -204,6 +204,22 @@ describe('adapters', () => {
     expect(run).toHaveBeenCalledWith('bake', { envIds: ['x'], device: 'gpu' });
   });
 
+  it('forwards the still device and resolution to the job', async () => {
+    const adapter = new CliBlenderAdapter({
+      repoRoot: tmp(),
+      detected: { executable: 'blender', source: 'path' },
+    });
+    const run = vi
+      .spyOn(adapter, 'run')
+      .mockResolvedValue({ ok: true, jobId: 'j', jobDir: 'd', log: '' });
+    await adapter.render({ envIds: ['x'], device: 'gpu', resolution: [1920, 1080] });
+    expect(run).toHaveBeenCalledWith('render', {
+      envIds: ['x'],
+      device: 'gpu',
+      resolution: [1920, 1080],
+    });
+  });
+
   it('BlenderJobError carries the job result', () => {
     const error = new BlenderJobError('x', { ok: false, jobId: 'j', jobDir: 'd', log: '' });
     expect(error.result.jobId).toBe('j');
