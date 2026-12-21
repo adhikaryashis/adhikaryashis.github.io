@@ -1,10 +1,10 @@
 import type { Route } from 'next';
-import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { LinkButton } from '../primitives/Button';
 import { Container, cx } from '../primitives/Layout';
 import { Accent, Eyebrow, Heading, Lead } from '../primitives/Typography';
 import styles from './components.module.css';
+import { IntentLink } from './IntentLink';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { JsonLd } from './JsonLd';
 
@@ -55,7 +55,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
         {items.map((item, i) => (
           <li key={item.label}>
             {item.href && i < items.length - 1 ? (
-              <Link href={item.href}>{item.label}</Link>
+              <IntentLink href={item.href}>{item.label}</IntentLink>
             ) : (
               <span aria-current={i === items.length - 1 ? 'page' : undefined}>{item.label}</span>
             )}

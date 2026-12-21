@@ -1,4 +1,11 @@
 @layer components {
+  /* Studio buttons start unstyled: the browser's default face (grey in dark mode) fails contrast.
+     :where() keeps specificity at zero-class, so each button's own rules win. */
+  :where(.app) button {
+    border: 0;
+    background: transparent;
+  }
+
   /* ── Page frame ─────────────────────────────────────────────────────────── */
   .appSection {
     padding-block: 0 var(--space-8);
