@@ -105,6 +105,8 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - Night stills: the view through the windows now looks like night instead of a pale blur.
+- Fly-through videos: black frames from a failing GPU are discarded and rendered again, never encoded.
+- The mobile menu no longer preloads unused CSS.
 - Day lightmaps of `dining-gallery` and `hero-portal`: window glass no longer blocks daylight.
 - Studio: buttons no longer take the browser's grey face in the dark theme, the end-to-end specs match the current plan labels, and breadcrumb and button links no longer preload unused CSS.
 - Header and footer links prefetch on intent only, removing Chrome's "preloaded but not used" CSS warning; gallery viewer accent buttons now meet 4.5:1 contrast (new `--color-on-accent` token); the viewer no longer logs the three.js `KHR_parallel_shader_compile` warning where that extension is missing.

@@ -77,3 +77,37 @@ That makes the framework floor about 121 KB before any site code. Site code adds
 - The 3D runtime chunk is within its ≤ 320 KB budget.
 - The first-visit loader and the JSON-LD added 2–3 KB of HTML per page.
 - No exceptions.
+
+## 2026-12-21: photoreal rooms and GPU rendering
+
+Machine: i7-1165G7 (4 cores), 32 GB RAM, NVIDIA MX450 with 2 GB.
+
+### Model tiers (MB, as published or ready to publish)
+
+| Room               | Light | Balanced | High | Ultra |
+| ------------------ | ----- | -------- | ---- | ----- |
+| living-pavilion    | 3.1   | 7.3      | 19.8 | 45.8  |
+| hospitality-lounge | 6.0   | 10.5     | 22.7 | 43.5  |
+| dining-gallery     | 2.8   | 6.0      | 15.9 | 36.9  |
+| hero-portal        | 1.5   | 2.4      | 5.5  | 11.2  |
+
+Every file is under the 45 MiB (47.2 MB) per-file hosting limit.
+
+### Lightmap bake device
+
+One `dining-gallery` floor map:
+
+| Setting             | CPU     | OptiX  | CUDA   | GPU + CPU |
+| ------------------- | ------- | ------ | ------ | --------- |
+| 512 px, 64 samples  | 12.6 s  | 4.7 s  | 4.7 s  | 4.7 s     |
+| 2048 px, 16 samples | not run | 17.4 s | 17.4 s | 19.6 s    |
+
+`--device gpu` (OptiX) was used. Re-baking day and night took about 35 minutes for `dining-gallery` (14 maps) and 28 minutes for `hero-portal` (10 maps).
+
+### Stills
+
+Path-traced at 2560 × 1440, up to 128 samples: about 285 s each for `dining-gallery` and 215 s for `hero-portal`. Peak video memory was 1.4 GB.
+
+### Known issue: EEVEE crashes during fly-throughs
+
+Blender 5.3.1 stopped several times with an access violation in `eevee::SphereProbeModule::ensure_atlas` on this card. Finished frames are kept, so running the command again resumes. The job does not notice the crash by itself and waits for its timeout. Shortly before a crash the renderer can return black frames (about 14 each time); the job now deletes them and fails, so a rerun renders them again.

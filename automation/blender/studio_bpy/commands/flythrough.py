@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from ..baked_shading import BakedShading, configure_eevee, require_gpu
+from ..frames import drop_black_frames
 from ..geometry import gltf_to_blender
 from ..job import Job, JobError
 from ..lightmap import camera_loop
@@ -246,6 +247,12 @@ def run(job: Job, log: Callable[[str], None]) -> dict[str, Any]:
             "path": digest.hexdigest()[:16],
         }
         _prepare_frames(frames_dir, signature, log)
+
+        def brightness(path: Path) -> float:
+            return display_luminance(path)[1]
+
+        if dropped := drop_black_frames(frames_dir, brightness):
+            log(f"{env_id}: discarded {dropped} black frames from an earlier run")
         scene.render.resolution_x, scene.render.resolution_y = width, height
         scene.frame_start, scene.frame_end = 0, count - 1
         scene.render.fps = fps
@@ -255,6 +262,8 @@ def run(job: Job, log: Callable[[str], None]) -> dict[str, Any]:
         scene.render.use_placeholder = False
         started = time.time()
         bpy.ops.render.render(animation=True, scene=scene.name)
+        if dropped := drop_black_frames(frames_dir, brightness):
+            raise JobError(f"{env_id}: {dropped} frames came out black (GPU); run again to resume")
         render_seconds = round(time.time() - started, 1)
         log(f"{env_id}: {count} frames at {samples} samples in {render_seconds}s (exposure {exposure:+.2f})")
         out_dir = job.repo_path(f"assets/renders/{env_id}/{env['version']}")

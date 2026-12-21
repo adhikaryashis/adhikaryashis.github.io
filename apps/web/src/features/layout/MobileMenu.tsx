@@ -75,6 +75,8 @@ export function MobileMenu({ contactLine }: { contactLine: string }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    // No prefetch: opening the menu would preload every route's CSS unused.
+                    prefetch={false}
                     className={styles.menuLink}
                     aria-current={isActivePath(pathname, item.href) ? 'page' : undefined}
                     onClick={close}
