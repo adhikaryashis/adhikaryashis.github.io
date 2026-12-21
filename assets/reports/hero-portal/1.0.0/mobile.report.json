@@ -1,14 +1,14 @@
 {
   "reportSchemaVersion": 1,
-  "generatedAt": "2026-12-16T11:18:41.380Z",
+  "generatedAt": "2026-12-21T08:51:57.353Z",
   "generator": "studio-automation asset:report",
   "asset": {
     "id": "hero-portal",
     "version": "1.0.0",
     "tier": "mobile",
     "file": "assets/optimized/hero-portal/1.0.0/mobile.glb",
-    "sha256": "7e087cb7ce9031cf5a3d5ae1e01d59b19e608dcb2e5920be9cc751eb2b8f1385",
-    "bytes": 348244
+    "sha256": "12be987c561f90d2f141ef594e55835bf02d7d5cd984ccedd0ba713c7fe6a303",
+    "bytes": 2420028
   },
   "validation": {
     "status": "passed",
@@ -16,50 +16,56 @@
       {
         "severity": "info",
         "code": "KHRONOS_KNOWN",
-        "message": "VALUE_NOT_IN_LIST: Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png'). (×3)"
+        "message": "VALUE_NOT_IN_LIST: Invalid value 'image/ktx2'. Valid values are ('image/jpeg', 'image/png'). (×9)"
       },
       {
         "severity": "info",
         "code": "KHRONOS_KNOWN",
-        "message": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations. (×19)"
+        "message": "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE: Material requires a tangent space but the mesh primitive does not provide it. Runtime-generated tangent space may be non-portable across implementations. (×26)"
       },
       {
         "severity": "info",
         "code": "KHRONOS_KNOWN",
-        "message": "IMAGE_UNRECOGNIZED_FORMAT: Image format not recognized. (×3)"
+        "message": "IMAGE_UNRECOGNIZED_FORMAT: Image format not recognized. (×9)"
+      },
+      {
+        "severity": "info",
+        "code": "BUDGET_EXCEEDED",
+        "message": "fileBytes: 2420028 bytes (target 1258291.2)",
+        "subject": "fileBytes"
       }
     ],
     "khronos": {
       "errors": 0,
-      "warnings": 25,
-      "infos": 30,
+      "warnings": 44,
+      "infos": 42,
       "hints": 0
     }
   },
   "geometry": {
     "scenes": 1,
-    "nodes": 37,
-    "meshes": 21,
-    "primitives": 23,
-    "vertices": 7738,
-    "triangles": 4650,
-    "instancedNodes": 4,
-    "drawCallsEstimate": 23,
+    "nodes": 40,
+    "meshes": 24,
+    "primitives": 27,
+    "vertices": 100207,
+    "triangles": 49130,
+    "instancedNodes": 1,
+    "drawCallsEstimate": 27,
     "hierarchyDepth": 2,
     "bounds": {
       "min": [
-        -7.2,
-        -0.718467,
+        -7.200079,
+        -0.60506,
         -43.900397
       ],
       "max": [
-        7.2,
-        8.799231,
+        7.200079,
+        8.800006,
         7
       ],
       "size": [
-        14.4,
-        9.517698,
+        14.400158,
+        9.405066,
         50.900397
       ]
     },
@@ -69,19 +75,19 @@
         "triangles": 120
       },
       "decor": {
-        "nodes": 7,
-        "triangles": 1842
+        "nodes": 9,
+        "triangles": 16842
       },
       "floor": {
         "nodes": 2,
-        "triangles": 24
+        "triangles": 29504
       },
       "structure": {
         "nodes": 18,
         "triangles": 2640
       },
       "walls": {
-        "nodes": 1,
+        "nodes": 2,
         "triangles": 24
       }
     },
@@ -127,38 +133,48 @@
         "extensions": [],
         "slot": "stone",
         "variant": "travertine",
-        "usedByPrimitives": 19
+        "usedByPrimitives": 22
       },
       {
         "name": "MAT_bark__olive",
         "model": "metallic-roughness",
         "baseColor": [
-          0.14702726900577545,
-          0.109461709856987,
-          0.07227185368537903,
+          0.4793201684951782,
+          0.43415364623069763,
+          0.3613067865371704,
           1
         ],
-        "roughness": 0.8500000238418579,
-        "metalness": 0,
-        "textures": [],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "baseColor:baseColor",
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
         "missingTextures": [],
         "extensions": [],
         "slot": "bark",
         "variant": "olive",
-        "usedByPrimitives": 1
+        "usedByPrimitives": 2
       },
       {
         "name": "MAT_planting__foliage",
         "model": "metallic-roughness",
         "baseColor": [
-          0.07818742096424103,
-          0.11443537473678589,
-          0.0423114113509655,
+          0.5840784311294556,
+          0.6444796919822693,
+          0.4564110338687897,
           1
         ],
-        "roughness": 0.6499999761581421,
-        "metalness": 0,
-        "textures": [],
+        "roughness": 1,
+        "metalness": 1,
+        "textures": [
+          "baseColor:baseColor",
+          "normal:normal",
+          "occlusion:orm",
+          "metallicRoughness:orm"
+        ],
         "missingTextures": [],
         "extensions": [
           "KHR_materials_sheen"
@@ -189,7 +205,7 @@
     "unsupportedFeatures": []
   },
   "textures": {
-    "count": 3,
+    "count": 9,
     "items": [
       {
         "name": "normal",
@@ -230,27 +246,107 @@
         "usage": [
           "MAT_stone__travertine.baseColor"
         ]
+      },
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 512,
+        "height": 512,
+        "bytes": 300392,
+        "estimatedGpuBytes": 349525,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_bark__olive.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 512,
+        "height": 512,
+        "bytes": 62043,
+        "estimatedGpuBytes": 349525,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_bark__olive.occlusion",
+          "MAT_bark__olive.metallicRoughness"
+        ]
+      },
+      {
+        "name": "baseColor",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 195784,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_bark__olive.baseColor"
+        ]
+      },
+      {
+        "name": "normal",
+        "mimeType": "image/ktx2",
+        "width": 512,
+        "height": 512,
+        "bytes": 152631,
+        "estimatedGpuBytes": 349525,
+        "compression": "ktx2-uastc",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_planting__foliage.normal"
+        ]
+      },
+      {
+        "name": "orm",
+        "mimeType": "image/ktx2",
+        "width": 512,
+        "height": 512,
+        "bytes": 34518,
+        "estimatedGpuBytes": 349525,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_planting__foliage.occlusion",
+          "MAT_planting__foliage.metallicRoughness"
+        ]
+      },
+      {
+        "name": "baseColor",
+        "mimeType": "image/ktx2",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 74340,
+        "estimatedGpuBytes": 1398101,
+        "compression": "ktx2-etc1s",
+        "powerOfTwo": true,
+        "usage": [
+          "MAT_planting__foliage.baseColor"
+        ]
       }
     ],
-    "totalBytes": 228391,
-    "totalEstimatedGpuBytes": 2097151
+    "totalBytes": 1048099,
+    "totalEstimatedGpuBytes": 6291453
   },
   "lods": {
     "levels": [
       {
         "level": 1,
-        "nodes": 21,
-        "triangles": 4650
+        "nodes": 24,
+        "triangles": 49130
       }
     ],
     "missingLevels": []
   },
   "performance": {
-    "fileBytes": 348244,
-    "geometryBytes": 118932,
-    "textureBytes": 228391,
+    "fileBytes": 2420028,
+    "geometryBytes": 2303360,
+    "textureBytes": 1048099,
     "materialCount": 4,
-    "complexityScore": 22.2,
+    "complexityScore": 56.9,
     "measured": null
   },
   "budget": {
@@ -258,21 +354,21 @@
     "checks": [
       {
         "metric": "fileBytes",
-        "value": 348244,
+        "value": 2420028,
         "limit": 1258291.2,
-        "status": "ok",
+        "status": "fail",
         "unit": "bytes"
       },
       {
         "metric": "triangles",
-        "value": 4650,
+        "value": 49130,
         "limit": 80000,
         "status": "ok",
         "unit": "triangles"
       },
       {
         "metric": "drawCalls",
-        "value": 23,
+        "value": 27,
         "limit": 40,
         "status": "ok",
         "unit": "draw calls (estimate)"
@@ -293,7 +389,7 @@
       },
       {
         "metric": "estimatedTextureBytes",
-        "value": 2097151,
+        "value": 6291453,
         "limit": 100663296,
         "status": "ok",
         "unit": "bytes (estimate)"
@@ -302,11 +398,21 @@
   },
   "recommendations": [
     {
+      "severity": "error",
+      "message": "Over budget: fileBytes is 2,420,028 bytes (limit 1,258,291.2) — compress geometry (Draco/meshopt) and textures (KTX2), or drop unused data."
+    },
+    {
       "severity": "warning",
       "message": "Near budget: maxTextureDimension is 1,024 px (limit 1,024) — downscale the largest textures for this tier."
     }
   ],
-  "screenshots": [],
+  "screenshots": [
+    "assets/renders/hero-portal/1.0.0/afternoon.jpg",
+    "assets/renders/hero-portal/1.0.0/evening.jpg",
+    "assets/renders/hero-portal/1.0.0/golden-hour.jpg",
+    "assets/renders/hero-portal/1.0.0/morning.jpg",
+    "assets/renders/hero-portal/1.0.0/night.jpg"
+  ],
   "approval": {
     "technical": "pending",
     "visual": "pending"

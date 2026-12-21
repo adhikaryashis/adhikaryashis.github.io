@@ -1,4 +1,57 @@
 {
+  "environments/dining-gallery/poster": {
+    "width": 2560,
+    "height": 1440,
+    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JQBOmUABmh+LqwRJa0zUQAP0SevjnHKdqhfihBLWd7cntyWmT7aT76DOZt02bq6wOsluiGCtSn+KLMp3FgAAA",
+    "avif": [
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-480.avif",
+        "width": 480
+      },
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-800.avif",
+        "width": 800
+      },
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-1200.avif",
+        "width": 1200
+      },
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-1600.avif",
+        "width": 1600
+      },
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-2400.avif",
+        "width": 2400
+      }
+    ],
+    "webp": [
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-1200.webp",
+        "width": 1200
+      },
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-1600.webp",
+        "width": 1600
+      },
+      {
+        "src": "/media/environments/dining-gallery/poster-f319768393-2400.webp",
+        "width": 2400
+      }
+    ],
+    "fallback": {
+      "src": "/media/environments/dining-gallery/poster-f319768393-1600.jpg",
+      "width": 1600
+    }
+  },
   "environments/hospitality-lounge/poster": {
     "width": 1600,
     "height": 900,

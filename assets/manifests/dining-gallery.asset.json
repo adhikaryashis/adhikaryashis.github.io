@@ -3,7 +3,7 @@
   "assetId": "dining-gallery",
   "version": "1.0.0",
   "kind": "gallery",
-  "state": "validated",
+  "state": "published",
   "source": {
     "blendFile": "assets/blender/studio.blend",
     "scene": "SCN_dining-gallery",
@@ -11,28 +11,28 @@
   },
   "exported": {
     "path": "assets/exports/dining-gallery/1.0.0/dining-gallery.glb",
-    "sha256": "942d2058ca92651c9d99b99b2c94f6ceace47a371be27b5782e87774c4528f56",
+    "sha256": "96182789806802ceb4f4cdcfb5695ef929077c96f4cebffb5f8ed74b8b0d399f",
     "bytes": 54980392
   },
   "optimized": {
     "high": {
       "path": "assets/optimized/dining-gallery/1.0.0/high.glb",
-      "sha256": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e",
-      "bytes": 15898532
+      "sha256": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100",
+      "bytes": 15898524
     },
     "mobile": {
       "path": "assets/optimized/dining-gallery/1.0.0/mobile.glb",
-      "sha256": "dcea88ba6d23e89a779f381d4ebd6d30151f8351bfcb7fcdc39c2dc5d64c8468",
+      "sha256": "9dd954326123b961d1a9a510fd182a14ea14b858eb6ca874f3a2a70d58c4354c",
       "bytes": 6003772
     },
     "light": {
       "path": "assets/optimized/dining-gallery/1.0.0/light.glb",
-      "sha256": "d4f8711e1ea8575b702dd579ebd1c53a7f5c64dc8be36d2b70c8df5afdbf92fa",
+      "sha256": "e2afc411924c625e6302ad819222ddfb897c8a11b26926188e99bca87e604d6e",
       "bytes": 2833916
     },
     "ultra": {
       "path": "assets/optimized/dining-gallery/1.0.0/ultra.glb",
-      "sha256": "2c502c174528553703bebc2a0116100209de66b13d720385726646a7e1fe70e9",
+      "sha256": "8ca89ff462f8a915d12955dcf423fb445deb16008edd38a27ed25eea64292bd2",
       "bytes": 36909508
     },
     "ktx2": true,
@@ -43,40 +43,40 @@
       "presetId": "afternoon",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/afternoon.jpg",
-        "sha256": "7e20474bd5444252a723655ad07583dc214ab6069f0f3c0de82db89bdd00abe1",
-        "bytes": 187337
+        "sha256": "f319768393b999438cb69b5fabc4a4ead5484d9e31f702684d99ce8ea731f4e1",
+        "bytes": 520256
       }
     },
     {
       "presetId": "evening",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/evening.jpg",
-        "sha256": "19fa750e73ec9daa87bb7d72479ab9b7172dd62a22bd8b8a88370bf53ff0a325",
-        "bytes": 214096
+        "sha256": "13883c3a28f12ce3b404103ffee4d07cf437d92b1f227b9de722e16b35ecdf15",
+        "bytes": 521704
       }
     },
     {
       "presetId": "golden-hour",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/golden-hour.jpg",
-        "sha256": "4ae0a17d817cb27011efbee2ac788ecc79b904a929d1a0cca062ee142038cab7",
-        "bytes": 204598
+        "sha256": "949def0a35e756e7e74dd8ffe2e7e9072d374ce6e8304de42068d2e8177b7946",
+        "bytes": 519736
       }
     },
     {
       "presetId": "morning",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/morning.jpg",
-        "sha256": "451bad3717782f17a3921638d30ee2b98fbe17752a338152296f49f828867277",
-        "bytes": 187278
+        "sha256": "10287b81940161f49d0f5f331dfcb5da9ba9a30f8f48b6b1012e8f66cc362504",
+        "bytes": 494307
       }
     },
     {
       "presetId": "night",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/night.jpg",
-        "sha256": "87dfcf380e155883fe08f0159aeb2807b17ef48b489769a95a036bb9d4dbd56c",
-        "bytes": 241592
+        "sha256": "29be02438d7e25f710dd3680b6a7de7770239fb44a0ba48af2498ee22234880d",
+        "bytes": 550963
       }
     }
   ],
@@ -85,26 +85,30 @@
     "errors": 0,
     "warnings": 0,
     "report": "assets/reports/dining-gallery/1.0.0/validation.json",
-    "at": "2026-12-18T11:05:43.017Z",
-    "checksum": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e"
+    "at": "2026-12-21T08:51:55.107Z",
+    "checksum": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100"
   },
   "approvals": {
     "technical": {
-      "status": "pending",
-      "reviewer": null,
-      "at": null,
-      "notes": "",
-      "checksum": null
+      "status": "approved",
+      "reviewer": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "at": "2026-12-21T13:09:03.810Z",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100"
     },
     "visual": {
-      "status": "pending",
-      "reviewer": null,
-      "at": null,
-      "notes": "",
-      "checksum": null
+      "status": "approved",
+      "reviewer": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "at": "2026-12-21T13:09:03.810Z",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100"
     }
   },
-  "published": null,
+  "published": {
+    "version": "1.0.0",
+    "at": "2026-12-21T13:09:06.851Z",
+    "publicDir": "/environments/dining-gallery/1.0.0/"
+  },
   "history": [
     {
       "at": "2026-12-18T10:41:50.657Z",
@@ -150,6 +154,51 @@
       "to": "validated",
       "notes": "",
       "checksum": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e"
+    },
+    {
+      "at": "2026-12-21T08:39:19.736Z",
+      "actor": "automation",
+      "event": "export",
+      "from": "validated",
+      "to": "exported",
+      "notes": "",
+      "checksum": "96182789806802ceb4f4cdcfb5695ef929077c96f4cebffb5f8ed74b8b0d399f"
+    },
+    {
+      "at": "2026-12-21T08:47:38.818Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "exported",
+      "to": "optimized",
+      "notes": "tiers light 2833916 B · mobile 6003772 B · high 15898524 B · ultra 36909508 B",
+      "checksum": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100"
+    },
+    {
+      "at": "2026-12-21T08:51:55.107Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "optimized",
+      "to": "validated",
+      "notes": "",
+      "checksum": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100"
+    },
+    {
+      "at": "2026-12-21T13:09:03.810Z",
+      "actor": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "event": "approve:both",
+      "from": "validated",
+      "to": "approved",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100"
+    },
+    {
+      "at": "2026-12-21T13:09:06.851Z",
+      "actor": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "event": "publish",
+      "from": "approved",
+      "to": "published",
+      "notes": "",
+      "checksum": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100"
     }
   ]
 }

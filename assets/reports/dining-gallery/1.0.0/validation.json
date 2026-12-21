@@ -2,12 +2,12 @@
   "environment": "dining-gallery",
   "version": "1.0.0",
   "status": "passed",
-  "checksum": "bcf93cd89256854fceecc122ce72d2f3e6840831fb9ddaab40777c8997dfad9e",
+  "checksum": "1b7d0c64f7b0f6bdd32ee71ad029728e337a4a4a85f9499daedf965dd3f02100",
   "tiers": [
     {
       "tier": "high",
       "file": "assets/optimized/dining-gallery/1.0.0/high.glb",
-      "bytes": 15898532,
+      "bytes": 15898524,
       "status": "passed",
       "khronos": {
         "errors": 0,
@@ -1158,7 +1158,7 @@
         {
           "severity": "info",
           "code": "BUDGET_EXCEEDED",
-          "message": "fileBytes: 15898532 bytes (target 8388608)",
+          "message": "fileBytes: 15898524 bytes (target 8388608)",
           "subject": "fileBytes"
         }
       ]

@@ -2,7 +2,7 @@
   "environment": "hero-portal",
   "version": "1.0.0",
   "status": "passed",
-  "checksum": "d53b75b4061789e5c83307ad6b2b6c0a4c495a09cb130b93466a9a1249bea0f0",
+  "checksum": "fe11ce2b14bf1bfbf5ba9159fea4ee500890c74ce18d700004527e5850323baf",
   "tiers": [
     {
       "tier": "high",

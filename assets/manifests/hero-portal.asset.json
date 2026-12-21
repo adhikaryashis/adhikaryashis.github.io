@@ -3,7 +3,7 @@
   "assetId": "hero-portal",
   "version": "1.0.0",
   "kind": "hero",
-  "state": "validated",
+  "state": "approved",
   "source": {
     "blendFile": "assets/blender/studio.blend",
     "scene": "SCN_hero-portal",
@@ -11,28 +11,28 @@
   },
   "exported": {
     "path": "assets/exports/hero-portal/1.0.0/hero-portal.glb",
-    "sha256": "cde1fc21e28cd777dfa5df41d75410cceadd540be06511031d85dcffed06219a",
+    "sha256": "83e672d8abe17cc1021e414ab2837bc23bbbc3bf2c902de0d6c3417e870c92bc",
     "bytes": 18156328
   },
   "optimized": {
     "high": {
       "path": "assets/optimized/hero-portal/1.0.0/high.glb",
-      "sha256": "d53b75b4061789e5c83307ad6b2b6c0a4c495a09cb130b93466a9a1249bea0f0",
+      "sha256": "fe11ce2b14bf1bfbf5ba9159fea4ee500890c74ce18d700004527e5850323baf",
       "bytes": 5510200
     },
     "mobile": {
       "path": "assets/optimized/hero-portal/1.0.0/mobile.glb",
-      "sha256": "15a4277dd6b0cc97cd8de197199e789c6daca89937110c9e47553ab263a61519",
+      "sha256": "12be987c561f90d2f141ef594e55835bf02d7d5cd984ccedd0ba713c7fe6a303",
       "bytes": 2420028
     },
     "light": {
       "path": "assets/optimized/hero-portal/1.0.0/light.glb",
-      "sha256": "313b4ebb058199fdb20cae90d1dace2197c16866ddf0ae319f56577c386497d4",
+      "sha256": "3e2ffc0e3d83e9a99c594368fddb52ce79bd20e61133b4756b0ba6042befb04a",
       "bytes": 1501820
     },
     "ultra": {
       "path": "assets/optimized/hero-portal/1.0.0/ultra.glb",
-      "sha256": "e197a6943ed9c5e788e578c76a5e9a926d30b82bf2ab788e717f82f96b93cb37",
+      "sha256": "7df73730034e683336626a6176ef7c8c73091c50e55164619c7d0800565344b6",
       "bytes": 11179384
     },
     "ktx2": true,
@@ -43,40 +43,40 @@
       "presetId": "afternoon",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/afternoon.jpg",
-        "sha256": "d0ff2fa79409926dd492482165858e5076bc3ac4160204b517a92d4d72461063",
-        "bytes": 183161
+        "sha256": "ee9c2d8535c9dc85270324a40eb72f079e612237174f06850a63c469e309bbe9",
+        "bytes": 445514
       }
     },
     {
       "presetId": "evening",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/evening.jpg",
-        "sha256": "297d5684d2258f2f383d1d944ec138256941a72b317a0d5c51db85150720c0e2",
-        "bytes": 154561
+        "sha256": "a4470a301925af56958253fab68c32c6c5a3d1395d045a4a84a2545e703d7836",
+        "bytes": 413542
       }
     },
     {
       "presetId": "golden-hour",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/golden-hour.jpg",
-        "sha256": "64e9c9bf81b9634b5043850443208d6f1670e5f1e7b421a46ae74a798860fcf1",
-        "bytes": 177372
+        "sha256": "817d6ac27af3c3029195b7ef86c091b5fe9a3d25f1d4c79d8417ef163f0008ed",
+        "bytes": 420870
       }
     },
     {
       "presetId": "morning",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/morning.jpg",
-        "sha256": "09edf3b0d97510f69974379b80a1d0425b417d79ec4aac6afe17795c49885e76",
-        "bytes": 181432
+        "sha256": "e00eb6d8003b5bd1e5dc45b34ab44068e1edd5d73b83fcc253394e5fe64ca4e6",
+        "bytes": 405786
       }
     },
     {
       "presetId": "night",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/night.jpg",
-        "sha256": "992b808e13a88db94ae6513fe9fe9e06f4c140d01714f88bc77755f1a343d630",
-        "bytes": 179383
+        "sha256": "1302b791d3f2537283d493a46da9b57399604879231be633a2de788f400517b7",
+        "bytes": 449747
       }
     }
   ],
@@ -85,23 +85,23 @@
     "errors": 0,
     "warnings": 0,
     "report": "assets/reports/hero-portal/1.0.0/validation.json",
-    "at": "2026-12-18T11:05:43.066Z",
-    "checksum": "d53b75b4061789e5c83307ad6b2b6c0a4c495a09cb130b93466a9a1249bea0f0"
+    "at": "2026-12-21T08:51:55.236Z",
+    "checksum": "fe11ce2b14bf1bfbf5ba9159fea4ee500890c74ce18d700004527e5850323baf"
   },
   "approvals": {
     "technical": {
-      "status": "pending",
-      "reviewer": null,
-      "at": null,
-      "notes": "",
-      "checksum": null
+      "status": "approved",
+      "reviewer": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "at": "2026-12-21T13:09:05.217Z",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "fe11ce2b14bf1bfbf5ba9159fea4ee500890c74ce18d700004527e5850323baf"
     },
     "visual": {
-      "status": "pending",
-      "reviewer": null,
-      "at": null,
-      "notes": "",
-      "checksum": null
+      "status": "approved",
+      "reviewer": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "at": "2026-12-21T13:09:05.217Z",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "fe11ce2b14bf1bfbf5ba9159fea4ee500890c74ce18d700004527e5850323baf"
     }
   },
   "published": null,
@@ -150,6 +150,42 @@
       "to": "validated",
       "notes": "",
       "checksum": "d53b75b4061789e5c83307ad6b2b6c0a4c495a09cb130b93466a9a1249bea0f0"
+    },
+    {
+      "at": "2026-12-21T08:39:19.841Z",
+      "actor": "automation",
+      "event": "export",
+      "from": "validated",
+      "to": "exported",
+      "notes": "",
+      "checksum": "83e672d8abe17cc1021e414ab2837bc23bbbc3bf2c902de0d6c3417e870c92bc"
+    },
+    {
+      "at": "2026-12-21T08:51:45.960Z",
+      "actor": "automation",
+      "event": "optimize",
+      "from": "exported",
+      "to": "optimized",
+      "notes": "tiers light 1501820 B · mobile 2420028 B · high 5510200 B · ultra 11179384 B",
+      "checksum": "fe11ce2b14bf1bfbf5ba9159fea4ee500890c74ce18d700004527e5850323baf"
+    },
+    {
+      "at": "2026-12-21T08:51:55.236Z",
+      "actor": "automation",
+      "event": "validate",
+      "from": "optimized",
+      "to": "validated",
+      "notes": "",
+      "checksum": "fe11ce2b14bf1bfbf5ba9159fea4ee500890c74ce18d700004527e5850323baf"
+    },
+    {
+      "at": "2026-12-21T13:09:05.217Z",
+      "actor": "Claude (agent), approval delegated by the owner on 2026-12-17",
+      "event": "approve:both",
+      "from": "validated",
+      "to": "approved",
+      "notes": "Approved by the agent under the owner delegation recorded in AGENTS.md (2026-12-17).",
+      "checksum": "fe11ce2b14bf1bfbf5ba9159fea4ee500890c74ce18d700004527e5850323baf"
     }
   ]
 }
