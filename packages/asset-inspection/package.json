@@ -16,6 +16,6 @@
     "@gltf-transform/core": "4.5.1",
     "@gltf-transform/extensions": "4.5.1",
     "@studio/asset-schema": "0.1.0",
-    "ktx-parse": "^1.1.0"
+    "ktx-parse": "^2.0.0"
   }
 }
