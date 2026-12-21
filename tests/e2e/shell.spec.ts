@@ -87,6 +87,14 @@ test('@critical theme choice applies and persists across reloads', async ({ page
   await expect(html).toHaveAttribute('data-theme', 'stone');
   await page.reload();
   await expect(html).toHaveAttribute('data-theme', 'stone');
+  // Before hydration the server-rendered switch still shows System as chosen.
+  await expect(
+    page
+      .getByRole('group', { name: 'Colour theme' })
+      .filter({ visible: true })
+      .first()
+      .getByRole('radio', { name: 'Light' }),
+  ).toBeChecked();
 
   await page
     .getByRole('group', { name: 'Colour theme' })
