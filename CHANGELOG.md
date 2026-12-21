@@ -107,6 +107,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- **Published rooms did not load in 3D on the built site.** The KTX2 texture decoder ran in a `blob:` worker, which inherits the page's Content-Security-Policy and needs `eval`, so **Load 3D** stopped at 85%. The worker is now a file on the site's own origin (`ktx2_worker.js`, written by `npm run decoders`) and the policy is unchanged. A system test loads a published room on both base paths.
 - The floor plan's side measurements were clipped on narrow screens; they now read along their walls.
 - Night stills: the view through the windows now looks like night instead of a pale blur.
 - Fly-through videos: black frames from a failing GPU are discarded and rendered again, never encoded.

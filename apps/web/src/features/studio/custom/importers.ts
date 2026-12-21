@@ -13,6 +13,7 @@ import {
   type Texture,
 } from 'three';
 import { withBasePath } from '@/lib/base-path';
+import { hostKtx2Worker } from '@/lib/ktx2';
 import {
   CUSTOM_LIMITS,
   glbJson,
@@ -77,7 +78,7 @@ async function parseGltf(data: ArrayBuffer | string, json: unknown): Promise<Obj
   }
   if (extensions.includes('KHR_texture_basisu')) {
     const { KTX2Loader } = await import('three/examples/jsm/loaders/KTX2Loader.js');
-    const ktx2 = new KTX2Loader().setTranscoderPath(withBasePath(`${VENDOR}/basis/`));
+    const ktx2 = hostKtx2Worker(new KTX2Loader(), withBasePath(`${VENDOR}/basis/`));
     // Only reads which compressed formats this GPU supports.
     const probe = new WebGLRenderer({ canvas: document.createElement('canvas') });
     ktx2.detectSupport(probe);

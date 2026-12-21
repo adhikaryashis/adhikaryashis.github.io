@@ -11,6 +11,7 @@ next-env.d.ts
 
 # Generated at build time (reproducible)
 apps/web/public/vendor/
+apps/asset-lab/public/vendor/**/ktx2_worker.js
 apps/web/public/sw.js
 
 # Test & report output

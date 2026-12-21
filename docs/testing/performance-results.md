@@ -119,3 +119,7 @@ With three rooms published the export is about 303 MiB: models 211 MB, fly-throu
 ### Lighthouse: `/studio/` blocking time
 
 The Studio built its 3D room on load. In Lighthouse's mobile emulation that scored 0.65 on performance (blocking time about 6,100 ms, speed index about 6 s), the only failing assertion on this PC (Lighthouse CI passed the same build). Phones, low-tier devices and Save-Data visits now open on the floor plan and build 3D on request. Three local runs afterwards scored 0.99, 0.89 and 0.89 (blocking time 130–440 ms, LCP about 1 s, CLS under 0.01). Lighthouse CI asserts on the best run, so the margin on a slow run is small.
+
+### Published rooms on the live site
+
+The dev server sends no Content-Security-Policy, and the E2E tests load stand-in models, so neither saw that published rooms failed to load in 3D on the built site (see the changelog). Check rooms against a build (`npm run preview`) or the live site, not only the dev server.

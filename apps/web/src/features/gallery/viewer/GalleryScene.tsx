@@ -34,6 +34,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { clearTextureCache } from '@/features/studio/three/materials';
 import { withBasePath } from '@/lib/base-path';
+import { hostKtx2Worker } from '@/lib/ktx2';
 import { ViewerMaterials } from './materials';
 import { buildEnvironment, layoutExtent, type PlacedLight } from './procedural';
 import type { Vec3, ViewerEnvironment, ViewerFile, ViewerSelection } from './types';
@@ -105,9 +106,10 @@ async function acquireKtx2(renderer: WebGLRenderer): Promise<SharedKtx2> {
   const { KTX2Loader } = await import('three/examples/jsm/loaders/KTX2Loader.js');
   if (!ktx2Shared) {
     ktx2Shared = {
-      loader: new KTX2Loader()
-        .setTranscoderPath(withBasePath('/vendor/three-0.187.0/basis/'))
-        .detectSupport(renderer),
+      loader: hostKtx2Worker(
+        new KTX2Loader(),
+        withBasePath('/vendor/three-0.187.0/basis/'),
+      ).detectSupport(renderer),
       users: 0,
     };
   }

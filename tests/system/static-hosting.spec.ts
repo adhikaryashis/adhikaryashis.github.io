@@ -92,3 +92,14 @@ test('service worker script is served from the base path', async ({ request, rou
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toMatch(/javascript/);
 });
+
+// Published models use KTX2 textures, whose decoder must run under the built
+// site's CSP. Only the real export has both, so this is not an E2E fixture test.
+test('a published room loads in 3D under the content security policy', async ({ page, route }) => {
+  test.slow();
+  const lightmap = page.waitForResponse(/\/lightmaps\/.+\.ktx2$/, { timeout: 90_000 });
+  await page.goto(route('/gallery/dining-gallery/'));
+  await page.getByRole('button', { name: 'Load 3D' }).click();
+  await expect(page.getByRole('button', { name: 'Close 3D' })).toBeVisible({ timeout: 90_000 });
+  expect((await lightmap).status()).toBe(200);
+});

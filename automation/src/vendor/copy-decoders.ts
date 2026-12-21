@@ -6,10 +6,19 @@
  *
  *   node automation/src/vendor/copy-decoders.ts [--target apps/web/public]
  */
-import { copyFileSync, mkdirSync, readFileSync, rmSync, existsSync, readdirSync } from 'node:fs';
+import {
+  copyFileSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  existsSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { decoderFolderName } from './decoder-path.ts';
 
 const require = createRequire(import.meta.url);
@@ -55,6 +64,27 @@ const files: Array<{ from: string; to: string }> = [
 
 const folder = decoderFolderName(threeVersion);
 
+/**
+ * The KTX2 worker as a file: the same source KTX2Loader would put in a `blob:`,
+ * which the site's CSP cannot run (see apps/web/src/lib/ktx2.ts).
+ */
+const { KTX2Loader } = (await import(
+  pathToFileURL(path.join(threeRoot, 'examples/jsm/loaders/KTX2Loader.js')).href
+)) as {
+  KTX2Loader: Record<
+    'EngineFormat' | 'EngineType' | 'TranscoderFormat' | 'BasisFormat',
+    unknown
+  > & { BasisWorker: () => void };
+};
+const workerSource = KTX2Loader.BasisWorker.toString();
+const ktx2Worker = [
+  ...(['EngineFormat', 'EngineType', 'TranscoderFormat', 'BasisFormat'] as const).map(
+    (name) => `let _${name} = ${JSON.stringify(KTX2Loader[name])};`,
+  ),
+  readFileSync(path.join(libs, 'basis/basis_transcoder.js'), 'utf8'),
+  workerSource.slice(workerSource.indexOf('{') + 1, workerSource.lastIndexOf('}')),
+].join('\n');
+
 for (const target of targets) {
   const vendorRoot = path.join(target, 'vendor');
   // Remove decoders from previous three.js versions so they are never served stale.
@@ -75,6 +105,7 @@ for (const target of targets) {
     mkdirSync(path.dirname(destination), { recursive: true });
     copyFileSync(source, destination);
   }
+  writeFileSync(path.join(vendorRoot, folder, 'basis/ktx2_worker.js'), ktx2Worker);
   console.log(
     `✔ Decoders for three@${threeVersion} → ${path.relative(repoRoot, path.join(vendorRoot, folder))}`,
   );
