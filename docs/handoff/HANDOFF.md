@@ -49,7 +49,8 @@ The full set is in `docs/handoff/claude-memory/`.
 - **Renders on a 2 GB card:** EEVEE crashes now and then during fly-throughs. Rerun the same command; finished frames are kept and black ones are discarded.
 - **Rendering commands:** `npm run asset:bake -- --env <id> --device gpu`, `npm run asset:render -- --env <id> --device gpu`, `npm run asset:flythrough -- --env <id>`.
 - **Publishing** is immutable. Replacing files in a published version needs the owner's approval.
-- **Visual baselines** need a reviewed update (`npm run test:visual:update`, needs Docker): the footer and contact page changed.
+- **Visual baselines** are current. Without Docker, review the screenshots CI attaches to a failed run and copy the accepted ones over.
+- **Check 3D against a build or the live site.** The dev server sends no Content-Security-Policy, so it can pass what the built site blocks.
 - **Open items:** bedroom bed/bench overlap; Lighthouse TBT on `/` (the Studio's was fixed on 2026-12-21); `test:lab` (the asset-lab app has no sources); `test:integration` finds no tests; Dependabot pull requests are waiting for review.
 - **Brand:** name, tagline, mission, values and social links are still placeholders.
 
