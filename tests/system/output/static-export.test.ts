@@ -195,6 +195,18 @@ for (const target of EXPORTS) {
       expect(text.match(/\[[A-Z][A-Z0-9 ,—–&'-]*\]/g) ?? []).toEqual([]);
     });
 
+    // Renderers embed the source file's path in stills and videos unless told not to.
+    it('has no machine paths inside images or videos', () => {
+      const tagged = files
+        .filter((file) => /\.(jpe?g|png|webp|avif|mp4|webm)$/i.test(file))
+        .filter((file) => {
+          const data = readFileSync(file, 'latin1');
+          return data.includes('Blender:File') || MACHINE_PATH_RES.some((re) => re.test(data));
+        })
+        .map(rel);
+      expect(tagged).toEqual([]);
+    });
+
     it('stays within the 350 MB whole-site budget', () => {
       const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
       expect(total).toBeLessThanOrEqual(SITE_BUDGET_BYTES);

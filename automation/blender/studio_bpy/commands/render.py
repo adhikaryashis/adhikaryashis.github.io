@@ -19,6 +19,7 @@ from ..devices import use_device
 from ..job import Job, JobError
 from ..naming import camera_name, scoped
 from ..presets import PRESET_IDS, exposure_with_highlights, get_preset
+from ..stamps import disable_stamps
 from .common import blend_path, env_ids, load_env, require_scene
 
 DEFAULTS = {
@@ -40,6 +41,7 @@ def _output(scene: Any, resolution: list[int]) -> None:
     scene.render.image_settings.file_format = "JPEG"
     scene.render.image_settings.quality = 90
     scene.render.image_settings.color_mode = "RGB"
+    disable_stamps(scene.render)
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "None"
 

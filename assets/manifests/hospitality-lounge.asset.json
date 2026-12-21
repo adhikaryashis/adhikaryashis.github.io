@@ -43,40 +43,40 @@
       "presetId": "afternoon",
       "file": {
         "path": "assets/renders/hospitality-lounge/1.0.0/afternoon.jpg",
-        "sha256": "4833adfcc6aa80c2793e52f2c4467cc9cef67dd6bc7ba32fc350e1bded8e421c",
-        "bytes": 679532
+        "sha256": "2ded5e7bc1dcb2095de3eb71eadf95b034ba28cca4adc2203ba6bd37c09203d5",
+        "bytes": 679018
       }
     },
     {
       "presetId": "evening",
       "file": {
         "path": "assets/renders/hospitality-lounge/1.0.0/evening.jpg",
-        "sha256": "77611e1947469bd989a0031bb8926f3175480e4940239f4c9d49e181c616cd5d",
-        "bytes": 646013
+        "sha256": "bd071dddb49947affa690249160110141ff79ac8fbdc5caa52e116a6b6d3574d",
+        "bytes": 645499
       }
     },
     {
       "presetId": "golden-hour",
       "file": {
         "path": "assets/renders/hospitality-lounge/1.0.0/golden-hour.jpg",
-        "sha256": "5aba06e3a39a0e1f6c33d79c4029ec96c4496dc2c98b320445e92b7e3700f7d8",
-        "bytes": 724488
+        "sha256": "c15cfbe05a828a90e7aa76766a233c9300e364bf45ae9822409c54bdc30b497c",
+        "bytes": 723974
       }
     },
     {
       "presetId": "morning",
       "file": {
         "path": "assets/renders/hospitality-lounge/1.0.0/morning.jpg",
-        "sha256": "32be57de9c6ddb5d20cc3bb43687b3856da01639bed86672fc8b8ca9e8e8cbb7",
-        "bytes": 672439
+        "sha256": "9014b2de770973ae574b390fb76f8b678588ca99d3911c1f7509e30b4a347d08",
+        "bytes": 671925
       }
     },
     {
       "presetId": "night",
       "file": {
         "path": "assets/renders/hospitality-lounge/1.0.0/night.jpg",
-        "sha256": "9b0bef7fcde3b91bb4b1eaf3600aa59553938b7d6b3c05c1c7d9bbf26a07eb6c",
-        "bytes": 590892
+        "sha256": "cd68d05c3e67127144ad1668a6b44e5a342936206a4ab1a08905a4520019253d",
+        "bytes": 590378
       }
     }
   ],

@@ -107,6 +107,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- **Machine paths inside published media.** Blender wrote the `.blend` file's full path into every still and fly-through. The tags were removed losslessly from all tracked stills and videos (the published 1.0.0 files were replaced in place; pixels and frames are unchanged), renders now write no metadata, and an output test rejects it.
 - **Published rooms did not load in 3D on the built site.** The KTX2 texture decoder ran in a `blob:` worker, which inherits the page's Content-Security-Policy and needs `eval`, so **Load 3D** stopped at 85%. The worker is now a file on the site's own origin (`ktx2_worker.js`, written by `npm run decoders`) and the policy is unchanged. A system test loads a published room on both base paths.
 - The floor plan's side measurements were clipped on narrow screens; they now read along their walls.
 - Night stills: the view through the windows now looks like night instead of a pale blur.

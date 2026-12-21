@@ -26,6 +26,7 @@ from ..geometry import gltf_to_blender
 from ..job import Job, JobError
 from ..lightmap import camera_loop
 from ..presets import exposure_with_highlights, get_preset
+from ..stamps import disable_stamps
 from .common import blend_path, env_ids, load_env, require_scene
 
 DEFAULTS: dict[str, Any] = {
@@ -113,6 +114,7 @@ def _encode(
         enc.view_settings.look = "None"
         enc.render.resolution_x, enc.render.resolution_y = size
         enc.render.resolution_percentage = 100
+        disable_stamps(enc.render)
         editor = enc.sequence_editor_create()
         files = [f"f_{i:04d}.png" for i in range(count)]
         try:

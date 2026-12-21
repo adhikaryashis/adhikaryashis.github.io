@@ -43,40 +43,40 @@
       "presetId": "afternoon",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/afternoon.jpg",
-        "sha256": "f319768393b999438cb69b5fabc4a4ead5484d9e31f702684d99ce8ea731f4e1",
-        "bytes": 520256
+        "sha256": "3dd050a98ea6b10207151badef33126ea0c8e9e0cbab76738d0094b2ac99d96b",
+        "bytes": 519748
       }
     },
     {
       "presetId": "evening",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/evening.jpg",
-        "sha256": "13883c3a28f12ce3b404103ffee4d07cf437d92b1f227b9de722e16b35ecdf15",
-        "bytes": 521704
+        "sha256": "c10eb95db97a308929e3ab28ab101fcb88f2e3d8a35f3e6e37979eda5d7841e0",
+        "bytes": 521196
       }
     },
     {
       "presetId": "golden-hour",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/golden-hour.jpg",
-        "sha256": "949def0a35e756e7e74dd8ffe2e7e9072d374ce6e8304de42068d2e8177b7946",
-        "bytes": 519736
+        "sha256": "7167ed2a5bcd64ce31b68ff4f8885ee66c3deb39c853ec41e62453397eb2c80b",
+        "bytes": 519228
       }
     },
     {
       "presetId": "morning",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/morning.jpg",
-        "sha256": "10287b81940161f49d0f5f331dfcb5da9ba9a30f8f48b6b1012e8f66cc362504",
-        "bytes": 494307
+        "sha256": "7a97adfff96b5cadde900c123e7fd85555884d9054d9608ecb0dc976705e0987",
+        "bytes": 493799
       }
     },
     {
       "presetId": "night",
       "file": {
         "path": "assets/renders/dining-gallery/1.0.0/night.jpg",
-        "sha256": "29be02438d7e25f710dd3680b6a7de7770239fb44a0ba48af2498ee22234880d",
-        "bytes": 550963
+        "sha256": "37c2f1d440ac147bcdb045d14d511a1b5088d75bc26b764b64a1998d95566231",
+        "bytes": 550455
       }
     }
   ],

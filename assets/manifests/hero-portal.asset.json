@@ -43,40 +43,40 @@
       "presetId": "afternoon",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/afternoon.jpg",
-        "sha256": "ee9c2d8535c9dc85270324a40eb72f079e612237174f06850a63c469e309bbe9",
-        "bytes": 445514
+        "sha256": "24247dc49fc484841de72f1f331759aea3d05158bf09d3761f3832f224be3464",
+        "bytes": 445009
       }
     },
     {
       "presetId": "evening",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/evening.jpg",
-        "sha256": "a4470a301925af56958253fab68c32c6c5a3d1395d045a4a84a2545e703d7836",
-        "bytes": 413542
+        "sha256": "14acf25489fd7690ca81f523b5ebe6ffb64e110e8c60ae310b04a3d1e1eab1f6",
+        "bytes": 413037
       }
     },
     {
       "presetId": "golden-hour",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/golden-hour.jpg",
-        "sha256": "817d6ac27af3c3029195b7ef86c091b5fe9a3d25f1d4c79d8417ef163f0008ed",
-        "bytes": 420870
+        "sha256": "0d9949621e06de965fbfacb091ce1459bc1878cd22c9bc151a4385a6d5636894",
+        "bytes": 420365
       }
     },
     {
       "presetId": "morning",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/morning.jpg",
-        "sha256": "e00eb6d8003b5bd1e5dc45b34ab44068e1edd5d73b83fcc253394e5fe64ca4e6",
-        "bytes": 405786
+        "sha256": "94d17467b6cc729afab982e249de6cabf641272b05c0b84f99649ab5bf2ef70a",
+        "bytes": 405281
       }
     },
     {
       "presetId": "night",
       "file": {
         "path": "assets/renders/hero-portal/1.0.0/night.jpg",
-        "sha256": "1302b791d3f2537283d493a46da9b57399604879231be633a2de788f400517b7",
-        "bytes": 449747
+        "sha256": "b38d9780904cb2251136e4b87485769855ea8bcae460402ae4dfd718079067cf",
+        "bytes": 449242
       }
     }
   ],

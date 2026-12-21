@@ -5,50 +5,50 @@
     "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JQBOmUABmh+LqwRJa0zUQAP0SevjnHKdqhfihBLWd7cntyWmT7aT76DOZt02bq6wOsluiGCtSn+KLMp3FgAAA",
     "avif": [
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-480.avif",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-480.avif",
         "width": 480
       },
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-800.avif",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-800.avif",
         "width": 800
       },
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-1200.avif",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-1200.avif",
         "width": 1200
       },
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-1600.avif",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-1600.avif",
         "width": 1600
       },
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-2400.avif",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-2400.avif",
         "width": 2400
       }
     ],
     "webp": [
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-480.webp",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-480.webp",
         "width": 480
       },
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-800.webp",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-800.webp",
         "width": 800
       },
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-1200.webp",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-1200.webp",
         "width": 1200
       },
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-1600.webp",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-1600.webp",
         "width": 1600
       },
       {
-        "src": "/media/environments/dining-gallery/poster-f319768393-2400.webp",
+        "src": "/media/environments/dining-gallery/poster-3dd050a98e-2400.webp",
         "width": 2400
       }
     ],
     "fallback": {
-      "src": "/media/environments/dining-gallery/poster-f319768393-1600.jpg",
+      "src": "/media/environments/dining-gallery/poster-3dd050a98e-1600.jpg",
       "width": 1600
     }
   },
@@ -58,50 +58,50 @@
     "lqip": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JZQCw7CHhlqfNR130vqQAAP7sPa54zjqAhJQR9JbPe3XZO9CPCKhk6efX/dhlAAA=",
     "avif": [
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-480.avif",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-480.avif",
         "width": 480
       },
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-800.avif",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-800.avif",
         "width": 800
       },
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-1200.avif",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-1200.avif",
         "width": 1200
       },
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-1600.avif",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-1600.avif",
         "width": 1600
       },
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-2400.avif",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-2400.avif",
         "width": 2400
       }
     ],
     "webp": [
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-480.webp",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-480.webp",
         "width": 480
       },
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-800.webp",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-800.webp",
         "width": 800
       },
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-1200.webp",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-1200.webp",
         "width": 1200
       },
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-1600.webp",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-1600.webp",
         "width": 1600
       },
       {
-        "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-2400.webp",
+        "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-2400.webp",
         "width": 2400
       }
     ],
     "fallback": {
-      "src": "/media/environments/hospitality-lounge/poster-9b0bef7fcd-1600.jpg",
+      "src": "/media/environments/hospitality-lounge/poster-cd68d05c3e-1600.jpg",
       "width": 1600
     }
   },
@@ -111,50 +111,50 @@
     "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoYAA4APu1oqk6ppiQiMAgBMB2JZQCw7B9Z2h28XrCaQAD+D/e47taVFKjB2TfsYURSPa8tXFgHh29iop1smj6OL7/H7LqcoBEKwAAA",
     "avif": [
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-480.avif",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-480.avif",
         "width": 480
       },
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-800.avif",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-800.avif",
         "width": 800
       },
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-1200.avif",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-1200.avif",
         "width": 1200
       },
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-1600.avif",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-1600.avif",
         "width": 1600
       },
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-2400.avif",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-2400.avif",
         "width": 2400
       }
     ],
     "webp": [
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-480.webp",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-480.webp",
         "width": 480
       },
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-800.webp",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-800.webp",
         "width": 800
       },
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-1200.webp",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-1200.webp",
         "width": 1200
       },
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-1600.webp",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-1600.webp",
         "width": 1600
       },
       {
-        "src": "/media/environments/living-pavilion/poster-97609ac8df-2400.webp",
+        "src": "/media/environments/living-pavilion/poster-5ae3b43b54-2400.webp",
         "width": 2400
       }
     ],
     "fallback": {
-      "src": "/media/environments/living-pavilion/poster-97609ac8df-1600.jpg",
+      "src": "/media/environments/living-pavilion/poster-5ae3b43b54-1600.jpg",
       "width": 1600
     }
   }

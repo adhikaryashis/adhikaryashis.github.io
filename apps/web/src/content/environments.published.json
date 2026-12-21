@@ -109,7 +109,7 @@
         },
         {
           "url": "/environments/dining-gallery/1.0.0/flythrough-480.webm",
-          "bytes": 2356915,
+          "bytes": 2356719,
           "kind": "flythrough",
           "type": "video/webm",
           "width": 853
@@ -123,7 +123,7 @@
         },
         {
           "url": "/environments/dining-gallery/1.0.0/flythrough-720.webm",
-          "bytes": 5084213,
+          "bytes": 5084017,
           "kind": "flythrough",
           "type": "video/webm",
           "width": 1280
@@ -633,7 +633,7 @@
         },
         {
           "url": "/environments/hospitality-lounge/1.0.0/flythrough-480.webm",
-          "bytes": 2360623,
+          "bytes": 2360418,
           "kind": "flythrough",
           "type": "video/webm",
           "width": 853
@@ -647,7 +647,7 @@
         },
         {
           "url": "/environments/hospitality-lounge/1.0.0/flythrough-720.webm",
-          "bytes": 5130681,
+          "bytes": 5130476,
           "kind": "flythrough",
           "type": "video/webm",
           "width": 1280
@@ -1092,7 +1092,7 @@
         },
         {
           "url": "/environments/living-pavilion/1.0.0/flythrough-480.webm",
-          "bytes": 2365312,
+          "bytes": 2365110,
           "kind": "flythrough",
           "type": "video/webm",
           "width": 853
@@ -1106,7 +1106,7 @@
         },
         {
           "url": "/environments/living-pavilion/1.0.0/flythrough-720.webm",
-          "bytes": 5223849,
+          "bytes": 5223647,
           "kind": "flythrough",
           "type": "video/webm",
           "width": 1280
