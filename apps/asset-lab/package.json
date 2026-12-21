@@ -13,7 +13,7 @@
   "dependencies": {
     "@gltf-transform/core": "4.5.1",
     "@gltf-transform/extensions": "4.5.1",
-    "@react-three/fiber": "10.0.0-beta.1",
+    "@react-three/fiber": "10.0.0-canary.9806389",
     "@studio/asset-inspection": "0.1.0",
     "@studio/asset-schema": "0.1.0",
     "@studio/three-engine": "0.1.0",
