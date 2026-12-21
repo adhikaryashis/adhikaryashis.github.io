@@ -30,14 +30,14 @@ Blender names are unique per file, so object names inside `studio.blend` carry a
 | Health check               | `npm run blender:doctor`                                                                     | `probe`                                                          |
 | Build or rebuild scenes    | `npm run asset:build -- --env <id>\|all`                                                     | `build-scene` (takes the write lock, backs up, saves compressed) |
 | Posters and thumbnails     | `npm run asset:render -- --env <id> [--preset golden-hour] [--samples 96] [--engine cycles]` | `render`                                                         |
-| Lightmap bake (day, night) | `node automation/src/cli/asset.ts bake --env <id> [--samples 256]`                           | `bake` (takes the write lock, resumable per layer, saves)        |
+| Lightmap bake (day, night) | `node automation/src/cli/asset.ts bake --env <id> [--samples 256] [--device cpu\|gpu\|both]` | `bake` (takes the write lock, resumable per layer, saves)        |
 | Fly-through loop (EEVEE)   | `node automation/src/cli/asset.ts flythrough --env <id>`                                     | `flythrough` (needs the bake; never saves)                       |
 | Raw GLB export             | `npm run asset:export -- --env <id>`                                                         | `export-glb` (active scene only)                                 |
 | Everything after the build | `npm run asset:pipeline -- --skip-build [--render]`                                          |                                                                  |
 
 The headless CLI adapter (`automation/src/blender`) runs `blender -b --factory-startup --python automation/blender/run.py -- --job <job.json>`, passing the arguments as an array. Each job writes `result.json`, `log.txt` and finally a `done` sentinel into `assets/.work/jobs/<job-id>/`. The adapter polls for the sentinel because the Microsoft Store launcher forwards no stdout. The timeout comes from `BLENDER_JOB_TIMEOUT_MINUTES`, and `BLENDER_EXECUTABLE` is read from `.env.local` or auto-detected.
 
-`--factory-startup` lists only EEVEE, so every job enables Cycles explicitly (`studio_bpy.project.enable_cycles`) and sets the device to CPU, because the RX 550 has no HIP support.
+`--factory-startup` lists only EEVEE, so every job enables Cycles explicitly (`studio_bpy.project.enable_cycles`) and sets the device to CPU by default. The bake takes `--device cpu|gpu|both`; `gpu` picks OptiX, then CUDA, then HIP, and fails with a clear error if Cycles finds none.
 
 ## Safety: one writer at a time
 
@@ -63,6 +63,8 @@ Window glass is hidden from shadow and diffuse rays, so daylight is not blocked 
 - **Signature elements** are described in each `environment.json` `designBrief`: a travertine light-well (`shell.skylights`) with a cantilevered stone bench, a ribbed timber vault with a hidden light line, a sunken backlit onyx pit (`shell.pits`), and the travertine colonnade.
 
 ## Lightmaps
+
+Device benchmark (2026-12-21, `dining-gallery` floor, i7-1165G7 and MX450 2 GB): at 512 px and 64 samples the CPU took 12.6 s and OptiX, CUDA and GPU+CPU 4.7 s each; at 2048 px and 16 samples OptiX and CUDA took 17.4 s and GPU+CPU 19.6 s. Video memory peaked at about 1.5 GB. Use `--device gpu` on this PC.
 
 The `bake` job gives every bakeable mesh (opaque, not alpha foliage, not a pure emitter) its own mesh and a second UV map, `lightmap`. The charts of every mesh in one `LYR_` layer are packed into one atlas. Cycles then path-traces the diffuse direct and indirect light per layer, for `day` (the afternoon lighting) and `night` (the night lighting with the practical lights on).
 

@@ -4,7 +4,7 @@
  */
 import { test, expect, settle, skipLoader } from '../support/site-test.ts';
 
-const PLAN_ITEM = '[role="button"][aria-label*="from the left wall"]';
+const PLAN_ITEM = '[role="button"][aria-label*="m from the left"]';
 
 test.beforeEach(async ({ page }) => {
   await skipLoader(page);
@@ -53,7 +53,7 @@ test('@critical add, plan view, keyboard nudge, undo, send with enquiry', async 
   await page.keyboard.press('ArrowRight');
   await expect(focused).not.toHaveAttribute('aria-label', original);
   const moved = (await focused.getAttribute('aria-label')) ?? '';
-  expect(moved).toMatch(/from the left wall/);
+  expect(moved).toMatch(/m from the left/);
 
   // Ctrl+Z undoes the nudge.
   await page.keyboard.press('Control+z');
@@ -91,5 +91,5 @@ test('@critical without WebGL the studio falls back to the plan view', async ({ 
   const view = page.getByRole('group', { name: 'View' });
   await expect(view.getByRole('button', { name: '3D' })).toBeDisabled();
   await expect(view.getByRole('button', { name: 'Plan' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('group', { name: /^Floor plan,/ })).toBeVisible();
+  await expect(page.getByRole('group', { name: /^Floor plan with/ })).toBeVisible();
 });

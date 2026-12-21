@@ -1,4 +1,4 @@
-"""bake: Cycles (CPU) path-traced lightmaps per LYR_ layer for the day and night presets.
+"""bake: Cycles path-traced lightmaps per LYR_ layer for the day and night presets.
 
 For each environment:
   1. every bakeable mesh (opaque, not glass, not a lamp, not alpha foliage) gets its own mesh
@@ -12,7 +12,8 @@ For each environment:
   5. the contract custom properties are set (object ``lightmap``, scene ``lightmaps``) and
      studio.blend is saved (compressed, textures external).
 
-Low-resource settings (RX 550 / 8 GB, Cycles on the CPU): adaptive sampling 128–256, light tree,
+The compute device is selectable (params ``device``: cpu, gpu or both; CPU is the default).
+Low-resource settings: adaptive sampling 128–256, light tree,
 4 bounces (2 glossy), no caustics, clamped indirect, Simplify texture limit 2K, persistent data
 off, one layer in memory at a time.
 """
@@ -26,6 +27,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from ..devices import use_device
 from ..job import Job
 from ..lightmap import (
     BAKE_LIGHTING,
@@ -48,6 +50,7 @@ DEFAULTS: dict[str, Any] = {
     "largeResolution": 2048,
     "margin": 4,
     "resume": True,
+    "device": "cpu",
     "presets": list(PRESETS),
 }
 NODE = "studio_lightmap"
@@ -179,10 +182,10 @@ def lightmap_uvs(objects: list[Any], resolution: int, margin_px: int) -> str:
     return digest.hexdigest()[:16]
 
 
-def configure(scene: Any, samples: int, min_samples: int) -> None:
+def configure(scene: Any, samples: int, min_samples: int, device: str = "cpu") -> None:
     scene.render.engine = "CYCLES"
     cycles = scene.cycles
-    cycles.device = "CPU"
+    cycles.device = "CPU" if device == "cpu" else "GPU"
     cycles.samples = samples
     cycles.use_adaptive_sampling = True
     cycles.adaptive_min_samples = min_samples
@@ -375,7 +378,7 @@ def _bake_env(job: Job, env_id: str, params: dict[str, Any], log: Callable[[str]
             lighting.apply_preset(
                 scene, env_id, get_preset(BAKE_LIGHTING[preset]), job.repo_root, bearing, windows
             )
-            configure(scene, int(params["samples"]), int(params["minSamples"]))
+            configure(scene, int(params["samples"]), int(params["minSamples"]), str(params["device"]))
             raw = work / f"{key}.exr"
             timings[key] = round(_bake_one(scene, objects, resolution, int(params["margin"]), raw), 1)
             denoise(raw, denoised, resolution)
@@ -384,6 +387,7 @@ def _bake_env(job: Job, env_id: str, params: dict[str, Any], log: Callable[[str]
                 "resolution": resolution,
                 "seconds": timings[key],
                 "glazing": "open",
+                "device": params["device"],
             }
             state_file.write_text(json.dumps(state, indent=2), "utf-8")
             log(f"  {key}: {resolution}px in {timings[key]}s")
@@ -415,6 +419,7 @@ def _bake_env(job: Job, env_id: str, params: dict[str, Any], log: Callable[[str]
         for obj in objects:
             obj["lightmap"] = layer
     scene["lightmaps"] = contract_property(list(layers), scale)
+    scene.cycles.device = "CPU"  # the saved file must not depend on this machine's GPU
     lighting.apply_preset(
         scene, env_id, get_preset(env["lighting"]["default"]), job.repo_root, bearing, windows
     )
@@ -437,6 +442,8 @@ def run(job: Job, log: Callable[[str], None]) -> dict[str, Any]:
         backup = make_backup(blend, job.repo_root / "assets" / ".work" / "backups")
         if not project.open_project(blend):
             raise FileNotFoundError("assets/blender/studio.blend does not exist; run asset:build first")
+        compute = use_device(str(params["device"]))
+        log(f"device: {compute['device']} {compute['backend'] or ''} {', '.join(compute['names'])}")
         results = {}
         for env_id in env_ids(job):
             results[env_id] = _bake_env(job, env_id, params, log)
@@ -444,6 +451,7 @@ def run(job: Job, log: Callable[[str], None]) -> dict[str, Any]:
             log(f"{env_id}: saved studio.blend")
         return {
             "backup": backup.relative_to(job.repo_root).as_posix() if backup else None,
+            "compute": compute,
             "environments": results,
         }
     finally:

@@ -1,5 +1,6 @@
 import { existsSync, lstatSync } from 'node:fs';
 import path from 'node:path';
+import { REPO_ROOT } from '../pipeline/paths.ts';
 
 export interface DetectedExecutable {
   executable: string | null;
@@ -51,7 +52,7 @@ export function detectBlender(
   return { executable: null, source: 'none' };
 }
 
-/** Same idea for the KTX-Software `ktx` CLI (KTX_EXECUTABLE, PATH, default Windows install). */
+/** Same idea for the KTX-Software `ktx` CLI (KTX_EXECUTABLE, project .tools, PATH, default Windows install). */
 export function detectKtx(
   env: Record<string, string | undefined>,
   platform: NodeJS.Platform = process.platform,
@@ -60,6 +61,8 @@ export function detectKtx(
   const configured = env.KTX_EXECUTABLE?.trim();
   if (configured) return exists(configured) ? configured : null;
   const name = platform === 'win32' ? 'ktx.exe' : 'ktx';
+  const local = path.join(REPO_ROOT, '.tools', 'ktx', name);
+  if (exists(local)) return local;
   const separator = platform === 'win32' ? ';' : ':';
   const join = platform === 'win32' ? path.win32.join : path.posix.join;
   for (const dir of (env.PATH ?? env.Path ?? '').split(separator).filter(Boolean)) {

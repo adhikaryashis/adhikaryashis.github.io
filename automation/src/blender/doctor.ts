@@ -39,11 +39,12 @@ if (ktx) {
   } catch {
     /* reported as unknown */
   }
-  line(
-    true,
-    'KTX-Software',
-    `${version} (found via ${process.env.KTX_EXECUTABLE ? 'KTX_EXECUTABLE' : 'PATH'})`,
-  );
+  const source = process.env.KTX_EXECUTABLE
+    ? 'KTX_EXECUTABLE'
+    : ktx.startsWith(path.join(REPO_ROOT, '.tools'))
+      ? '.tools'
+      : 'PATH';
+  line(true, 'KTX-Software', `${version} (found via ${source})`);
 } else {
   line(
     null,

@@ -27,6 +27,9 @@ tests/support/fixtures/generated/
 .env.*.local
 .env.agent
 
+# Project-local tools (npm run tools:ktx)
+.tools/
+
 # Asset pipeline scratch space (jobs, backups, logs)
 assets/.work/
 

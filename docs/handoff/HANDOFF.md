@@ -5,7 +5,7 @@ Snapshot taken 2026-12-18, 18:30 IST. Read this first, then `AGENTS.md` and `CLA
 ## 1. Set up the new computer
 
 1. Install:
-   - Node 24 (`.nvmrc`)
+   - Node 26 (`.nvmrc`)
    - Git with Git LFS (`git lfs install`)
    - Blender 5.3.1 (the Microsoft Store build was used)
    - `uv` for the Python helpers

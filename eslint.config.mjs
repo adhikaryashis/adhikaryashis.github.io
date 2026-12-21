@@ -72,6 +72,7 @@ export default defineConfig(
     'tests/support/fixtures/generated/',
     '.playwright-mcp/',
     '.ruff_cache/',
+    '.tools/',
   ]),
 
   {

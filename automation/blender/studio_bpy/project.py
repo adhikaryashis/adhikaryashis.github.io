@@ -16,7 +16,7 @@ def enable_cycles() -> None:
     if "cycles" not in bpy.context.preferences.addons:
         raise RuntimeError("The Cycles add-on could not be enabled")
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    prefs.compute_device_type = "NONE"  # CPU only: the RX 550 has no HIP support
+    prefs.compute_device_type = "NONE"  # CPU by default; bake jobs pick a GPU in devices.use_device
 
 
 def open_project(path: Path) -> bool:

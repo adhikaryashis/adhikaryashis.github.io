@@ -5,7 +5,7 @@
  *   npm run asset:render   -- [--env] [--preset <id>] [--samples N] [--engine eevee|cycles]
  *                                    posters + thumbnails (EEVEE + baked lightmaps by default)
  *   npm run asset:export   -- [--env]                   Blender: raw GLB per scene
- *   node automation/src/cli/asset.ts bake       -- [--env] [--samples N] [--force day|night]   Cycles lightmaps
+ *   node automation/src/cli/asset.ts bake       -- [--env] [--samples N] [--force day|night] [--device cpu|gpu|both]   Cycles lightmaps
  *   node automation/src/cli/asset.ts flythrough -- [--env]                 EEVEE loop → WebM + MP4
  *   npm run asset:optimize -- [--env]                   light / mobile / high / ultra GLBs
  *   npm run asset:validate -- [--env]                   Khronos + naming/scale/camera/budget rules
@@ -69,6 +69,7 @@ const { positionals, values } = parseArgs({
     force: { type: 'string', multiple: true },
     camera: { type: 'string' },
     engine: { type: 'string' },
+    device: { type: 'string' },
     'skip-build': { type: 'boolean', default: false },
     render: { type: 'boolean', default: false },
     /** Owner delegation of 2026-12-17: the agent approves/publishes, recorded as such. */
@@ -112,6 +113,12 @@ function parseEngine(value: string): 'eevee' | 'cycles' {
   return value;
 }
 
+function parseDevice(value: string): 'cpu' | 'gpu' | 'both' {
+  if (value !== 'cpu' && value !== 'gpu' && value !== 'both')
+    throw new Error(`--device must be cpu, gpu or both, not '${value}'`);
+  return value;
+}
+
 async function render(envs: EnvironmentDefinition[]): Promise<void> {
   const samples = values.samples ? Number(values.samples) : undefined;
   const result = await blender().render({
@@ -148,6 +155,7 @@ async function bake(envs: EnvironmentDefinition[]): Promise<void> {
   const result = await blender().bake({
     envIds: envs.map((e) => e.id),
     ...(samples ? { samples } : {}),
+    ...(values.device ? { device: parseDevice(values.device) } : {}),
     ...(values.force
       ? { force: values.force.filter((p): p is 'day' | 'night' => p === 'day' || p === 'night') }
       : {}),

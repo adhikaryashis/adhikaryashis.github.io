@@ -19,6 +19,7 @@ import {
   waitForSentinel,
   writeJob,
 } from '../../../automation/src/blender/jobs.ts';
+import { REPO_ROOT } from '../../../automation/src/pipeline/paths.ts';
 import { UnavailableBlenderAdapter } from '../../../automation/src/blender/unavailable-adapter.ts';
 import { createBlenderAdapter } from '../../../automation/src/blender/index.ts';
 
@@ -67,6 +68,11 @@ describe('executable detection', () => {
     expect(detectKtx({ PATH: 'C:\\Tools' }, 'win32', exists)).toBe('C:\\Tools\\ktx.exe');
     expect(detectKtx({ ProgramFiles: 'C:\\PF' }, 'win32', exists)).toBeNull();
     expect(detectKtx({ PATH: '/opt' }, 'linux', exists)).toBeNull();
+  });
+
+  it('prefers the project-local ktx over PATH', () => {
+    const local = path.join(REPO_ROOT, '.tools', 'ktx', 'ktx.exe');
+    expect(detectKtx({ PATH: 'C:\\Tools' }, 'win32', (f) => f === local || exists(f))).toBe(local);
   });
 
   it('treats real files as existing', () => {
@@ -184,6 +190,18 @@ describe('adapters', () => {
     vi.stubEnv('BLENDER_EXECUTABLE', process.execPath);
     expect(createBlenderAdapter({ repoRoot: root, onLog: () => {} }).kind).toBe('cli');
     vi.unstubAllEnvs();
+  });
+
+  it('forwards the bake device to the job', async () => {
+    const adapter = new CliBlenderAdapter({
+      repoRoot: tmp(),
+      detected: { executable: 'blender', source: 'path' },
+    });
+    const run = vi
+      .spyOn(adapter, 'run')
+      .mockResolvedValue({ ok: true, jobId: 'j', jobDir: 'd', log: '' });
+    await adapter.bake({ envIds: ['x'], device: 'gpu' });
+    expect(run).toHaveBeenCalledWith('bake', { envIds: ['x'], device: 'gpu' });
   });
 
   it('BlenderJobError carries the job result', () => {

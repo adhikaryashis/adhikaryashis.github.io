@@ -15,7 +15,7 @@
 3. **Layer-preserving GPU instancing** (`instanceWithinParents`). Repeated meshes become one `EXT_mesh_gpu_instancing` node _inside_ their `LYR_` parent, so exploded views keep working. gltf-transform's own `instance()` would move them to the scene root.
 4. Mesh names get the `_LOD<n>` suffix.
 5. Textures are resized to powers of two per tier and per role, then encoded:
-   - **KTX2** through the KTX-Software `ktx` CLI (`KTX_EXECUTABLE`, PATH or the default Windows install). Colour maps use ETC1S/BasisLZ (sRGB), normal maps UASTC with RDO and Zstandard, and ORM data maps ETC1S (linear). All get mipmaps.
+   - **KTX2** through the KTX-Software `ktx` CLI (`KTX_EXECUTABLE`, the project-local `.tools/ktx/` (`npm run tools:ktx`, Windows x64), PATH or the default Windows install). Colour maps use ETC1S/BasisLZ (sRGB), normal maps UASTC with RDO and Zstandard, and ORM data maps ETC1S (linear). All get mipmaps.
    - **WebP fallback** if `ktx` is missing or fails (`EXT_texture_webp`). Validation then raises `KTX2_NOT_APPLIED`, and the report says "KTX2 not applied".
 6. `meshopt` (reorder, quantisation through `KHR_mesh_quantization`, and `EXT_meshopt_compression`). The site self-hosts the meshopt decoder.
 

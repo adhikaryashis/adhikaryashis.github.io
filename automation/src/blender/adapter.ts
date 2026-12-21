@@ -57,6 +57,8 @@ export interface BakeOptions extends EnvSelection {
   /** Only these LYR_ layers (default: every layer with bakeable meshes). */
   layers?: string[];
   samples?: number;
+  /** Cycles device (default cpu); gpu picks OptiX, CUDA or HIP. */
+  device?: 'cpu' | 'gpu' | 'both';
   /** Lightmap size for small layers / for floor, walls, structure and ceiling. */
   resolution?: number;
   largeResolution?: number;

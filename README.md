@@ -10,7 +10,7 @@ Everything runs at zero cost. There are no servers, analytics, form services or 
 
 ## Quick start
 
-Requirements: Node 24 (see `.nvmrc`) and npm. Blender, KTX-Software and uv are needed only for the asset pipeline and the Python helpers.
+Requirements: Node 26 (see `.nvmrc`) and npm. Blender, KTX-Software and uv are needed only for the asset pipeline and the Python helpers.
 
 ```sh
 npm ci

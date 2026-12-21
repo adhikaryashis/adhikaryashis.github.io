@@ -2,6 +2,10 @@
 
 The public site (`apps/web`) is a Next.js static export, and GitHub Pages is its only host. Everything here is free on a public repository. Nothing needs a secret.
 
+## Target repository
+
+The site is meant to replace the old site at https://github.com/adhikaryashis/adhikaryashis.github.io (`origin`). The account used for development can push to it but cannot change its settings, and Pages there currently serves the `main` branch directly. An admin must switch **Settings → Pages → Source** to **GitHub Actions** before the first push, or the live site will show the README. Replacing the old history also needs a force-push, which only the owner may approve.
+
 ## Workflows
 
 | Workflow                             | Runs on                                                                                | What it does                                                                                                                                                                                                                                                                                                                                                          |
