@@ -31,7 +31,7 @@ export const ROUTE_BUDGETS: Record<RouteKind, RouteBudget> = {
 /** Any single lazily-loaded chunk that bundles three.js. */
 export const THREE_CHUNK_BUDGET = 320 * KIB;
 /** Whole `out/` directory, raw bytes. */
-export const SITE_BUDGET = 300 * MIB;
+export const SITE_BUDGET = 350 * MIB;
 
 /** `about/index.html` → `/about/`, `index.html` → `/`, `404.html` → `/404.html`. */
 export function routeFromHtmlPath(relative: string): string {

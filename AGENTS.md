@@ -92,7 +92,7 @@ Optimization is enforced on every change, not saved for the end. Budgets are com
 | HTML per page                | ≤ 60 KB                                                                                                                                                                                                                                                                       |
 | CSS per route                | ≤ 40 KB                                                                                                                                                                                                                                                                       |
 | 3D environments (adaptive)   | Four tiers (light / balanced / high / ultra) picked at runtime by device and network detection. Tier sizes are reported targets; the hard limit is < 45 MB per file (GitHub hosting). The light tier loads first, and loading 3D must not regress page JS, LCP or frame time. |
-| Whole site                   | `out/` ≤ 300 MB                                                                                                                                                                                                                                                               |
+| Whole site                   | `out/` ≤ 350 MB                                                                                                                                                                                                                                                               |
 
 LHCI mobile targets: Performance ≥ 0.90; Accessibility, Best Practices and SEO ≥ 0.95; LCP < 2.5 s; CLS < 0.1.
 

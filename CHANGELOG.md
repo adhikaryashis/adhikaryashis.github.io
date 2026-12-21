@@ -90,6 +90,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The whole-site budget is 350 MiB (was 300) now that three rooms are published.
 - Stills are now path-traced (Cycles) at 2560 × 1440 by default, in place of 1600 × 900 EEVEE renders. `--engine eevee` keeps the fast path.
 - `dining-gallery@1.0.0` is published. `hero-portal@1.0.0` is approved but not published.
 - Node 26, Next.js 16.5.3, Lenis 1.3.32 and Knip 6.57.0.
@@ -107,6 +108,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Night stills: the view through the windows now looks like night instead of a pale blur.
 - Fly-through videos: black frames from a failing GPU are discarded and rendered again, never encoded.
 - The mobile menu no longer preloads unused CSS.
+- Building the subpath or E2E export no longer removes the root export, and folder renames retry on Windows.
 - Day lightmaps of `dining-gallery` and `hero-portal`: window glass no longer blocks daylight.
 - Studio: buttons no longer take the browser's grey face in the dark theme, the end-to-end specs match the current plan labels, and breadcrumb and button links no longer preload unused CSS.
 - Header and footer links prefetch on intent only, removing Chrome's "preloaded but not used" CSS warning; gallery viewer accent buttons now meet 4.5:1 contrast (new `--color-on-accent` token); the viewer no longer logs the three.js `KHR_parallel_shader_compile` warning where that extension is missing.

@@ -72,13 +72,40 @@ if (values.dev) {
   process.exit(0);
 }
 
+/** Windows refuses to rename a folder while a scanner or indexer still holds a file in it. */
+function move(from: string, to: string): void {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      renameSync(from, to);
+      return;
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (attempt >= 20 || (code !== 'EPERM' && code !== 'EBUSY' && code !== 'EACCES')) throw error;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
+    }
+  }
+}
+
+const exportDir = path.join(webRoot, 'out');
+const target = path.join(webRoot, values.out ?? 'out');
+// `next build` always exports to out/. Keep an earlier root export while building elsewhere,
+// and put it back on exit, whether this build succeeded or not.
+const rootExport = path.join(webRoot, 'out-root-keep'); // git-ignored (out-*)
+if (target !== exportDir && existsSync(exportDir)) {
+  rmSync(rootExport, { recursive: true, force: true });
+  move(exportDir, rootExport);
+  process.on('exit', () => {
+    rmSync(exportDir, { recursive: true, force: true });
+    move(rootExport, exportDir);
+  });
+}
+
 run(
   `next build (basePath="${basePath}", siteUrl="${env.NEXT_PUBLIC_SITE_URL}")`,
   [nextBin, 'build'],
   webRoot,
 );
 
-const exportDir = path.join(webRoot, 'out');
 if (!existsSync(path.join(exportDir, 'index.html'))) {
   console.error('✖ Static export missing out/index.html');
   process.exit(1);
@@ -105,9 +132,8 @@ run('Inject per-page Content-Security-Policy', [
 // GitHub Actions deployments skip Jekyll, but keep this for branch-based fallbacks.
 writeFileSync(path.join(exportDir, '.nojekyll'), '');
 
-const target = path.join(webRoot, values.out ?? 'out');
 if (target !== exportDir) {
   rmSync(target, { recursive: true, force: true });
-  renameSync(exportDir, target);
+  move(exportDir, target);
 }
 console.log(`\n✔ Static site ready at ${path.relative(repoRoot, target)}`);

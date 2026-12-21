@@ -57,7 +57,7 @@ GitHub Pages serves a _project_ site under `/<repository>/`, and a _user/organis
 
 ## Staying at $0
 
-- **Hosting:** GitHub Pages is free for public repositories. Its soft limits are 1 GB per site and 100 GB of bandwidth a month. `audit:web` fails the build if `out/` exceeds 300 MB.
+- **Hosting:** GitHub Pages is free for public repositories. Its soft limits are 1 GB per site and 100 GB of bandwidth a month. `audit:web` fails the build if `out/` exceeds 350 MB.
 - **Actions:** minutes are free and unlimited on public repositories. The workflows avoid waste anyway: pull-request runs cancel superseded runs, artifacts are kept for 1 to 14 days, and nothing runs on a timer except the weekly security check.
 - **Git LFS:** LFS holds source material only: `.blend`, `.exr` and `.hdr` files, `assets/source/**`, `assets/renders/**` and `apps/web/content-media/**`. CI never downloads it (`lfs: false`), so LFS bandwidth is not used by CI. Storage counts every version ever pushed. `npm run lfs:budget` sums unique objects across all refs from pointer metadata only, warns at 6 GiB and fails at 8 GiB, which stays under GitHub's free storage quota. Run it before committing large files; `security.yml` runs it weekly with full history.
 - **No paid features:** dependency review runs only on public repositories, where it is free. Nothing needs a paid plan, a third-party service or a secret.

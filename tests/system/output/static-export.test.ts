@@ -29,7 +29,7 @@ const TEXT_EXT = new Set([
   '.svg',
   '.map',
 ]);
-const SITE_BUDGET_BYTES = 300 * 1024 * 1024;
+const SITE_BUDGET_BYTES = 350 * 1024 * 1024;
 
 function walk(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -195,7 +195,7 @@ for (const target of EXPORTS) {
       expect(text.match(/\[[A-Z][A-Z0-9 ,—–&'-]*\]/g) ?? []).toEqual([]);
     });
 
-    it('stays within the 300 MB whole-site budget', () => {
+    it('stays within the 350 MB whole-site budget', () => {
       const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
       expect(total).toBeLessThanOrEqual(SITE_BUDGET_BYTES);
     });

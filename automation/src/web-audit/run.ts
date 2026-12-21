@@ -3,7 +3,7 @@
  *   - per-route gzip transfer of HTML, JS and CSS against AGENTS.md §5 budgets
  *     (content pages: the approved 150 KB framework exception);
  *   - every lazily-loaded three.js chunk ≤ 320 KB gzip;
- *   - the whole export ≤ 300 MB;
+ *   - the whole export ≤ 350 MB;
  *   - no third-party resource requests in any HTML page or stylesheet.
  *
  *   node automation/src/web-audit/run.ts [dir] [--base /repo] [--site-url https://…]

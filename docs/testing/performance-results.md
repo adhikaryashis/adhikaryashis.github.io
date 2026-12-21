@@ -111,3 +111,7 @@ Path-traced at 2560 × 1440, up to 128 samples: about 285 s each for `dining-gal
 ### Known issue: EEVEE crashes during fly-throughs
 
 Blender 5.3.1 stopped several times with an access violation in `eevee::SphereProbeModule::ensure_atlas` on this card. Finished frames are kept, so running the command again resumes. The job does not notice the crash by itself and waits for its timeout. Shortly before a crash the renderer can return black frames (about 14 each time); the job now deletes them and fails, so a rerun renders them again.
+
+### Exception: whole-site budget, 300 MiB → 350 MiB
+
+With three rooms published the export is about 303 MiB: models 211 MB, fly-through videos 45 MB, lightmaps 26 MB and stills 5 MB. The models are loaded one tier at a time, so visitors download only a small part. GitHub Pages allows 1 GB. A fourth published room will need either a higher budget or a smaller Ultra tier.

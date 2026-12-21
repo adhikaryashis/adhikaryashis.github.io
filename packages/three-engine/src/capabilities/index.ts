@@ -75,16 +75,20 @@ interface NavigatorExtras {
   userAgentData?: { mobile?: boolean };
 }
 
+let probedTextureSize: number | undefined;
+
 /** Returns MAX_TEXTURE_SIZE when WebGL2 is available, otherwise null. */
 export function probeWebGL2(): number | null {
   if (typeof document === 'undefined') return null;
+  // One context per page: each probe would otherwise hold another.
+  if (probedTextureSize !== undefined) return probedTextureSize;
   try {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2');
     if (!gl) return null;
-    const size = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return size;
+    // No loseContext(): Firefox logs it as a warning, and one idle context costs next to nothing.
+    probedTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
+    return probedTextureSize;
   } catch {
     return null;
   }

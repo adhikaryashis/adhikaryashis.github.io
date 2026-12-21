@@ -23,9 +23,17 @@ export interface SiteOptions {
  *  - Chromium's GPU driver performance notices: headless browsers render WebGL
  *    with SwiftShader (software), which reports pixel read-backs as "GPU stall".
  *    They are informational driver messages, not page console output.
+ *  - Firefox on a machine without a GPU (the CI runner) warns when it cannot
+ *    create a WebGL context; the site then shows its poster, which tests assert.
+ *  - Firefox's notice about depth-texture filtering in the software/driver path.
+ *  - "WebGL context was lost": three.js deliberately releases its context when a
+ *    3D view unmounts on navigation, and Firefox reports that as a warning.
  */
 const ENVIRONMENT_NOISE: RegExp[] = [
   /^\[\.WebGL-[0-9a-fx]+\]GL Driver Message \(OpenGL, Performance,/,
+  /^\[JavaScript Warning: "Failed to create WebGL context/,
+  /^\[JavaScript Warning: "WebGL context was lost\./,
+  /^\[JavaScript Warning: "WebGL warning: drawArraysInstanced: Depth texture comparison/,
 ];
 
 interface SiteFixtures {
